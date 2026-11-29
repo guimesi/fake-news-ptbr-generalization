@@ -116,9 +116,9 @@ def plot_length_per_class_combined(
 ) -> None:
     """Plota distribuição de tokens por classe em Abstrativa e Extrativa lado a lado.
 
-    Corresponde à Figura 2 do Cap. 5 da dissertação. Cada subplot mostra,
-    para uma variante, dois histogramas (uma cor por classe) compartilhando
-    o mesmo eixo de tokens (clipado em 1500 para excluir outliers).
+    Cada subplot mostra, para uma variante, dois histogramas (uma cor por
+    classe) compartilhando o mesmo eixo de tokens (clipado em 1500 para
+    excluir outliers).
     """
     fig, axes = plt.subplots(1, 2, figsize=(14, 4.8), sharey=True)
     for ax, df, name in [

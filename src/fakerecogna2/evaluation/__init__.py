@@ -29,6 +29,7 @@ from .confusion_matrices import (
     save_cm,
 )
 from .cross_dataset import (
+    calibration_confidence_ood,
     encode_external_labels,
     error_diagnosis_cross_dataset,
     evaluate_on_external_corpus,
@@ -95,6 +96,7 @@ __all__ = [
     "consolidate_xai_errors",
     "encode_external_labels",
     "evaluate_on_external_corpus",
+    "calibration_confidence_ood",
     "error_diagnosis_cross_dataset",
     "save_polarity_audit_log",
     "train_on_fakebr_eval_main",

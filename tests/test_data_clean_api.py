@@ -191,7 +191,7 @@ def test_source_class_analysis_no_source_column():
 
 
 def test_length_by_class_adds_columns(synth_df, monkeypatch):
-    # Não gravar a figura sintética em outputs/figures (auditoria §37: o PNG
+    # Não gravar a figura sintética em outputs/figures (o PNG
     # "03_length_per_class_test.png" renascia a cada pytest).
     monkeypatch.setattr(
         "fakerecogna2.data.integrity_checks.save_plot", lambda *a, **k: None

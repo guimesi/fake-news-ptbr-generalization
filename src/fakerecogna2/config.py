@@ -42,7 +42,7 @@ def _g(*keys: str, default=None):
 
 # --- Determinismo ------------------------------------------------------------
 SEED: int = int(_g("experiment", "seed", default=42))
-SEEDS_MULTI: list[int] = list(_g("experiment", "seeds_multi", default=[42, 123, 2024]))
+SEEDS_MULTI: list[int] = list(_g("experiment", "seeds_multi", default=[42, 7, 2024]))
 
 # --- Dataset -----------------------------------------------------------------
 DATASET_HF_ID_TEMPLATE: str = _g(
@@ -100,7 +100,7 @@ ADV_SWAP_RATE: float = float(_g("adversarial", "swap_rate", default=0.05))
 ADV_PERTURB_SAMPLE_SIZE: int = int(_g("adversarial", "perturb_sample_size", default=500))
 ADV_BT_SAMPLE_SIZE: int = int(_g("adversarial", "bt_sample_size", default=100))
 
-# --- Deduplicação e XAI (centralizados na auditoria §37) --------------------
+# --- Deduplicação e XAI -----------------------------------------------------
 DEDUP_THRESHOLD: float = float(_g("dedup", "threshold", default=0.85))
 DEDUP_NUM_PERM: int = int(_g("dedup", "num_perm", default=128))
 DEDUP_SHINGLE_SIZE: int = int(_g("dedup", "shingle_size", default=5))

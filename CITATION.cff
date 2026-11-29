@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite both the repository (below) and the associated paper accepted at ENIAC 2026 (see preferred-citation)."
+message: "If you use this software, please cite both the repository (below) and the associated paper published at ENIAC 2026 (see preferred-citation)."
 title: "Detecção de fake news em português brasileiro: generalização, atalhos e robustez"
 authors:
   - family-names: "Silva"
     given-names: "Guilherme de Oliveira"
 version: "1.0.0"
-date-released: "2026-08-16"
+date-released: "2026-11-29"
 url: "https://github.com/guimesi/fake-news-ptbr-generalization"
 license: MIT
 preferred-citation:
@@ -16,6 +16,14 @@ preferred-citation:
       given-names: "Guilherme de Oliveira"
     - family-names: "Bianchi"
       given-names: "Reinaldo Augusto da Costa"
-  collection-title: "Anais do Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)"
+  collection-title: "Anais do Encontro Nacional de Inteligência Artificial e Computacional (ENIAC)"
+  conference:
+    name: "23º Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)"
+    city: "Cuiabá"
+    country: "BR"
+  publisher:
+    name: "Sociedade Brasileira de Computação"
   year: 2026
-  notes: "Aceito para publicação; a referência definitiva (páginas/DOI) será atualizada após a publicação dos anais."
+  start: 503
+  end: 514
+  doi: "10.5753/eniac.2026.30035"

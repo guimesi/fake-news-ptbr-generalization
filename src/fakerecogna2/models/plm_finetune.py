@@ -65,20 +65,28 @@ def fine_tune_plm(
 
     model = PLMClassifier(plm, num_classes).to(device)
 
-    def _make_loader(X, y, bs=batch_size):
+    def _make_loader(X, y, bs=batch_size, shuffle=False):
         enc = tok(
             list(X), padding="max_length", truncation=True,
             max_length=max_seq_len, return_tensors="pt",
         )
+        gen = None
+        if shuffle:
+            gen = torch.Generator()
+            gen.manual_seed(seed)
         return DataLoader(
             TensorDataset(
                 enc["input_ids"], enc["attention_mask"],
                 torch.tensor(np.asarray(y), dtype=torch.long),
             ),
             batch_size=bs,
+            shuffle=shuffle,
+            generator=gen,
         )
 
-    loader_tr = _make_loader(X_train, y_train)
+    # shuffle no treino: sem ele, a ordem dos lotes era idêntica entre épocas
+    # e sementes.
+    loader_tr = _make_loader(X_train, y_train, shuffle=True)
     loader_vl = _make_loader(X_val, y_val)
     loader_te = _make_loader(X_test, y_test)
 

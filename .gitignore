@@ -35,7 +35,9 @@ ENV/
 .idea/
 *.swp
 
-# --- Artefatos do experimento (recriáveis) ---
+# --- Saídas de execução (recriáveis; os resultados da dissertação estão em outputs/freeze/) ---
+outputs/metrics/*
+outputs/figures/*
 outputs/models/*
 outputs/logs/*
 outputs/explanations/*
@@ -55,23 +57,6 @@ data/external/
 # --- Cache de modelos HF ---
 .cache/
 ~/.cache/huggingface/
-
-# --- Word ---
-~$*.docx
-*.docx.bak
-*.docx.figures_backup
-*.docx.reclassify_backup
-*.docx.renumber_backup
-*.docx.bibmerge_backup
-*.docx.add_refs_backup
-*.docx.remove_refs_backup
-*.docx.precap3postrun_backup
-
-# --- Backups intermediários da dissertação (reproduzíveis via scripts) ---
-docs/dissertation/_backups/intermediarios/
-
-# --- PDFs de artigos-fonte (terceiros; ~272MB; manter apenas localmente) ---
-docs/dissertation/articles/
 
 # --- OS ---
 .DS_Store

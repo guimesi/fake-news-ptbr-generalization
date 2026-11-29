@@ -1,0 +1,9 @@
+fatia,N,N_real,N_fake,Accuracy,F1
+"Abstrativa teste (IID, referência)",10471,5245,5226,0.9321,0.9321
+Extrativa inteira (protocolo atual),52285,26153,26132,0.9532,0.9532
+Extrativa: original no treino,36570,18334,18236,0.9595,0.9595
+Extrativa: texto idêntico ao treino,26273,8036,18237,0.958,0.9513
+"Extrativa: original no treino, texto diferente",10310,10310,0,0.9634,0.4907
+Extrativa: original no teste (pareado),10491,5274,5217,0.9359,0.9359
+Extrativa: avaliação limpa (fora de treino/val),10516,5225,5291,0.9359,0.9359
+Extrativa: limpa e sem quase-duplicata do treino,10466,5203,5263,0.9361,0.9361

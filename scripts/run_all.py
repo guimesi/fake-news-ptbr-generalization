@@ -103,7 +103,7 @@ def main() -> int:
     ctx.extras["baseline_configs"] = trained_baselines
 
     # 3b. Baselines multi-seed (3 sementes) - mean+/-std para sustentar
-    # afirmacoes de estabilidade no Cap. 5
+    # afirmacoes de estabilidade
     _section("3b. Baselines multi-seed (3 sementes)")
     df_bl_ms = train_baselines_multiseed(
         ctx.X_train_tfidf, ctx.X_test_tfidf,
@@ -142,6 +142,21 @@ def main() -> int:
     _section(f"5. BERTimbau Fine-Tuned (seeds={args.trans_seeds})")
     train_bert_classifier(ctx, seeds=args.trans_seeds)
 
+    # Persiste o checkpoint limpo da seed principal: insumo da triangulação
+    # XAI (scripts/21) e da reprodutibilidade.
+    import torch as _torch
+    from sklearn.metrics import f1_score as _f1
+    _models_dir = Path("outputs/models")
+    _models_dir.mkdir(parents=True, exist_ok=True)
+    _ckpt = _models_dir / f"bertimbau_ft_clean_seed{args.trans_seeds[0]}.pt"
+    _torch.save(
+        {"state_dict": ctx.bert_clf.state_dict(), "seed": args.trans_seeds[0],
+         "f1_iid": float(_f1(ctx.y_test, ctx.predictions["BERTimbau FT"],
+                             average="macro", zero_division=0))},
+        _ckpt,
+    )
+    print(f"[run_all] checkpoint BERT FT salvo: {_ckpt}")
+
     # Helpers de predict pra etapas seguintes (batched)
     _predict_ens3 = make_predict_ens3(ctx, batch_size=32)
     _predict_bert_ft = make_predict_bert_ft(ctx, batch_size=32)
@@ -160,7 +175,7 @@ def main() -> int:
 
     bootstrap_table(ctx.y_test, ctx.predictions)
 
-    # 6b. Matrizes de confusao IID + metricas por classe (Cap. 5.3)
+    # 6b. Matrizes de confusao IID + metricas por classe
     # Gera cm_iid_<model>_cm.csv/png e _per_class.csv para os 17 modelos
     save_all_cms(
         ctx.y_test, ctx.predictions, class_names,
@@ -168,8 +183,8 @@ def main() -> int:
     )
 
     # McNemar pareado na FAMÍLIA PRÉ-DEFINIDA de 7 configurações (escolha
-    # metodológica declarada no Cap. 4 §4.4 da dissertação: uma por
-    # representação de interesse; 21 pares). A composição vive em
+    # metodológica: uma por representação de interesse; 21 pares).
+    # A composição vive em
     # `fakerecogna2.statistics.MCNEMAR_FAMILY` (fonte única, usada também
     # pelos scripts 05/06) — não mover esta chamada para depois da etapa
     # 12 sem revisar o protocolo declarado.
@@ -262,7 +277,7 @@ def main() -> int:
             baseline_label="Random", variant_label="By-Source",
             save_as="14_source_split",
         )
-        # CM do split by-source (Cap. 5.4)
+        # CM do split by-source
         save_cm(
             ys_te, src_res["y_pred"], model_name="Ens2 (CNN+LSTM)",
             class_names=class_names, save_as_prefix="cm_source",
@@ -300,7 +315,7 @@ def main() -> int:
             baseline_label="Random", variant_label="Temporal",
             save_as="14_temporal_split",
         )
-        # CM do split temporal (Cap. 5.4)
+        # CM do split temporal
         save_cm(
             yt_te, tmp_res["y_pred"], model_name="Ens2 (CNN+LSTM)",
             class_names=class_names, save_as_prefix="cm_temporal",
@@ -308,8 +323,8 @@ def main() -> int:
         )
 
     # 8d. Split anti-vies (categoria x periodo)
-    # Cap. 6 secao 7.4: 'particionamento que reduza diferencas sistematicas
-    # entre classes' por topico e periodo.
+    # Particionamento que reduz diferencas sistematicas entre classes
+    # por topico e periodo.
     if "category" in ctx.df.columns or "date_parsed" in ctx.df.columns:
         _section("8d. Split anti-vies (categoria x periodo)")
         from fakerecogna2.data import make_anti_bias_splits
@@ -355,7 +370,7 @@ def main() -> int:
 
     ens3_preds = ctx.predictions["Ens3 (CNN+LSTM+ConvLSTM)"]
 
-    # 9. XAI - TP/TN/FP/FN (Secao 5.10 do Cap. 5) + tokens agregados
+    # 9. XAI - TP/TN/FP/FN + tokens agregados
     if not args.skip_xai:
         _section("9. XAI: LIME + IG + Attention Rollout (TP/TN/FP/FN)")
         from fakerecogna2.explainability import (
@@ -363,7 +378,7 @@ def main() -> int:
             compare_xai_for_examples, lime_stability,
             run_lime_explanations, select_lime_targets_4cells,
         )
-        # 4 celulas x 3 exemplos = 12 (Cap. 5.10: amplia para TP/TN/FP/FN)
+        # 4 celulas x 3 exemplos = 12 (amplia para TP/TN/FP/FN)
         targets = select_lime_targets_4cells(
             ctx.y_test, ens3_preds, class_names,
             positive_class_idx=0, n_per_bucket=3,
@@ -412,7 +427,7 @@ def main() -> int:
                     )
                 )
 
-        # CM cross-dataset (Cap. 5.6) - antes de remover y_true/y_pred para CSV.
+        # CM cross-dataset - antes de remover y_true/y_pred para CSV.
         # Nomes semânticos na convenção canônica (0=real, 1=fake).
         for r in results:
             if "y_true" in r and "y_pred" in r:
@@ -424,15 +439,19 @@ def main() -> int:
                     title_suffix="cross-dataset",
                 )
 
-        # Remove y_true/y_pred antes de salvar como CSV (sao arrays)
+        # Remove y_true/y_pred/y_probs antes de salvar como CSV (sao arrays)
         results_csv = [
-            {k: v for k, v in r.items() if k not in ("y_true", "y_pred")}
+            {k: v for k, v in r.items() if k not in ("y_true", "y_pred", "y_probs")}
             for r in results
         ]
         df_ood = pd.DataFrame(results_csv)
         save_table(df_ood, "17_cross_dataset_ood")
 
-        # Audit trail da salvaguarda de polaridade (Seção 4.7).
+        # Calibração/confiança OOD
+        from fakerecogna2.evaluation import calibration_confidence_ood
+        calibration_confidence_ood(results, save_as="17_calibration_ood_direct")
+
+        # Audit trail da salvaguarda de polaridade.
         save_polarity_audit_log(results_csv)
 
         # Delta IID vs OOD
@@ -468,7 +487,7 @@ def main() -> int:
         )
 
         # 10b. Cross-dataset INVERSO: treina em Fake.br, avalia em FakeRecogna
-        # (Cap. 4.E - cross-dataset bidirecional)
+        # (cross-dataset bidirecional)
         from fakerecogna2.evaluation import train_on_fakebr_eval_main
         train_on_fakebr_eval_main(
             df_fakebr=df_fbr,
@@ -519,8 +538,8 @@ def main() -> int:
         )
 
     # 12c. Analise de erros estratificada (fonte/categoria/ano/confianca)
-    # Cap. 5.9: 'distribuicao de erros por classe, fonte, ano, comprimento
-    # e confianca preditiva'.
+    # Distribuicao de erros por classe, fonte, ano, comprimento
+    # e confianca preditiva.
     if "df_test_meta" in ctx.extras:
         _section("12c. Analise de erros por fonte/categoria/ano/confianca")
         from fakerecogna2.evaluation import error_distribution_full
@@ -539,7 +558,7 @@ def main() -> int:
                 save_as_prefix="error_distrib_bert_ft",
             )
 
-    # 12d. Integracao XAI <-> erros (item 60 do STATUS.md)
+    # 12d. Integracao XAI <-> erros
     # Cruza TP/TN/FP/FN com categoria/fonte/ano + tokens LIME agregados.
     if "df_test_meta" in ctx.extras and not args.skip_xai:
         _section("12d. Integracao XAI <-> erros")
@@ -630,7 +649,6 @@ def main() -> int:
     })
 
     # 14b. Auditoria de parametros para todos os modelos disponiveis
-    # (Cap. 5.11 - auditar coluna de parametros na versao final)
     audit_models = {
         "CNN": ctx.models.get("CNN"),
         "LSTM": ctx.models.get("LSTM"),

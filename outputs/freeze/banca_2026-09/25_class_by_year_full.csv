@@ -1,0 +1,63 @@
+versao,particao,ano,N_verdadeira,N_fake,N,ambas_classes
+abstrativa,total,2013,0,19,19,False
+abstrativa,total,2014,0,211,211,False
+abstrativa,total,2015,0,144,144,False
+abstrativa,total,2016,0,485,485,False
+abstrativa,total,2017,0,1236,1236,False
+abstrativa,total,2018,0,2017,2017,False
+abstrativa,total,2019,23,2420,2443,True
+abstrativa,total,2020,9786,3216,13002,True
+abstrativa,total,2021,9071,2489,11560,True
+abstrativa,total,2022,155,3240,3395,True
+abstrativa,total,2023,0,1740,1740,False
+abstrativa,total,2026,1,0,1,False
+abstrativa,total,sem data,7189,8910,16099,True
+abstrativa,train,2013,0,13,13,False
+abstrativa,train,2014,0,146,146,False
+abstrativa,train,2015,0,95,95,False
+abstrativa,train,2016,0,334,334,False
+abstrativa,train,2017,0,843,843,False
+abstrativa,train,2018,0,1421,1421,False
+abstrativa,train,2019,14,1683,1697,True
+abstrativa,train,2020,6880,2277,9157,True
+abstrativa,train,2021,6354,1738,8092,True
+abstrativa,train,2022,107,2292,2399,True
+abstrativa,train,2023,0,1222,1222,False
+abstrativa,train,2026,1,0,1,False
+abstrativa,train,sem data,5001,6224,11225,True
+abstrativa,val,2013,0,3,3,False
+abstrativa,val,2014,0,17,17,False
+abstrativa,val,2015,0,15,15,False
+abstrativa,val,2016,0,50,50,False
+abstrativa,val,2017,0,128,128,False
+abstrativa,val,2018,0,212,212,False
+abstrativa,val,2019,3,248,251,True
+abstrativa,val,2020,944,317,1261,True
+abstrativa,val,2021,914,247,1161,True
+abstrativa,val,2022,18,315,333,True
+abstrativa,val,2023,0,168,168,False
+abstrativa,val,sem data,744,893,1637,True
+abstrativa,test,2013,0,3,3,False
+abstrativa,test,2014,0,48,48,False
+abstrativa,test,2015,0,34,34,False
+abstrativa,test,2016,0,101,101,False
+abstrativa,test,2017,0,265,265,False
+abstrativa,test,2018,0,384,384,False
+abstrativa,test,2019,6,489,495,True
+abstrativa,test,2020,1962,622,2584,True
+abstrativa,test,2021,1803,504,2307,True
+abstrativa,test,2022,30,633,663,True
+abstrativa,test,2023,0,350,350,False
+abstrativa,test,sem data,1444,1793,3237,True
+extrativa,total,2013,0,19,19,False
+extrativa,total,2014,0,210,210,False
+extrativa,total,2015,0,144,144,False
+extrativa,total,2016,0,367,367,False
+extrativa,total,2017,0,951,951,False
+extrativa,total,2018,0,913,913,False
+extrativa,total,2019,0,1475,1475,False
+extrativa,total,2020,0,1324,1324,False
+extrativa,total,2021,0,1108,1108,False
+extrativa,total,2022,0,1146,1146,False
+extrativa,total,2023,0,801,801,False
+extrativa,total,sem data,26153,17674,43827,True

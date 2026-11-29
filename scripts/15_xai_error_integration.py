@@ -1,4 +1,4 @@
-"""Relatorio consolidado de integracao XAI <-> erros (item 60 do STATUS.md).
+"""Relatorio consolidado de integracao XAI <-> erros.
 
 Modo standalone: usa os CSVs ja gerados pelo `run_all.py` em
 `outputs/metrics/`. Nao requer recarregar modelos ou re-executar predicoes.

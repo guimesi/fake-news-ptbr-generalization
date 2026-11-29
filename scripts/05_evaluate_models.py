@@ -47,7 +47,7 @@ def main() -> int:
     bootstrap_table(ctx.y_test, ctx.predictions)
 
     # 13.2 McNemar — restrito à família pré-definida de 7 configurações do
-    # protocolo (Cap. 4 §4.4), como no run_all; evita sobrescrever o CSV
+    # protocolo, como no run_all; evita sobrescrever o CSV
     # oficial com uma família diferente da declarada.
     mcnemar_pairwise_holm(
         ctx.y_test,

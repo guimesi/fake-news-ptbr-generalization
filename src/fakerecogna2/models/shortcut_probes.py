@@ -1,6 +1,6 @@
 """Sondas de atalho: classificadores triviais que quantificam sinal superficial.
 
-Motivação (Revisor 1, ENIAC 2026): a forma mais direta de expor um atalho é
+Motivação: a forma mais direta de expor um atalho é
 mostrar que um classificador *trivial*, sem acesso ao conteúdo semântico,
 recupera grande parte do desempenho. Três famílias de sondas, todas
 Regressão Logística sobre o MESMO split oficial (70/10/20, SEED):

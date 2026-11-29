@@ -1,0 +1,5 @@
+condicao,anos,N,N_real,N_fake,razao_real_fake
+window_unbalanced,"2020, 2021",24562,18857,5705,3.31
+window_balanced,"2020, 2021",11410,5705,5705,1.0
+control_unbalanced,todos,24562,18857,5705,3.31
+control_balanced,todos,11410,5705,5705,1.0

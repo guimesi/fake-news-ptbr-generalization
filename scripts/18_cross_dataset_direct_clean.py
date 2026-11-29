@@ -1,15 +1,20 @@
 """Etapa 18 — Reexecução limpa da direção direta do Ens3 (→ Fake.br e → Extrativa).
 
-Motivação (auditoria da qualificação + CHANGELOG §16): no run original, a
+Motivação: no run original, a
 avaliação OOD do Ens3 extraía embeddings com o backbone BERTimbau já mutado
 pelo fine-tuning (`BERTClassifier` não copiava o modelo). Este script
 retreina o ensemble profundo e reavalia a direção direta com o backbone
 pré-treinado intocado (nenhum fine-tuning acontece no processo).
 
-As linhas do BERTimbau FT em `17_cross_dataset_ood.csv` NÃO são tocadas
-(o predict do BERT FT usa o próprio modelo fim-a-fim e já era limpo):
+As linhas do BERTimbau FT em `17_cross_dataset_ood.csv` NÃO são tocadas:
 apenas as linhas do Ens3 são regravadas, junto com `cm_ood_ens3_*`,
 `17_cross_dataset_delta.csv` e `17_polarity_audit_log.csv`.
+
+ATENÇÃO: ao contrário do que este cabeçalho dizia
+originalmente, as linhas do BERTimbau FT direto NÃO eram limpas — derivam do
+modelo de maio, afetado pela não independência multi-semente (cabeça da
+seed 42 sobre backbone restaurado da seed 7). A reexecução limpa dessas
+linhas é feita por `scripts/20_bert_ft_clean_multiseed.py`.
 
 Backup prévio: `outputs/metrics/_pre_rerun_direto_2026-08/`.
 """
@@ -99,8 +104,12 @@ def main() -> int:
         )
 
     # Merge nas tabelas canônicas: substitui só as linhas do Ens3
-    rows_new = [{k: v for k, v in r.items() if k not in ("y_true", "y_pred")}
+    rows_new = [{k: v for k, v in r.items() if k not in ("y_true", "y_pred", "y_probs")}
                 for r in results]
+
+    # Calibração/confiança OOD do Ens3 direto
+    from fakerecogna2.evaluation import calibration_confidence_ood
+    calibration_confidence_ood(results, save_as="17_calibration_ood_direct_ens3")
     ood = pd.read_csv(METRICS / "17_cross_dataset_ood.csv")
     ood = ood[~ood["model"].isin([r["model"] for r in rows_new])]
     ood = pd.concat([pd.DataFrame(rows_new), ood], ignore_index=True)

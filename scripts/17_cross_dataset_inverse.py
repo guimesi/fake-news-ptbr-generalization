@@ -1,12 +1,11 @@
 """Etapa 17 — Reexecução oficial do ramo inverso (Fake.br → FakeRecogna).
 
-Correções em relação ao run original (ago/2026; ver CHANGELOG §14 e §16 do
-artigo ENIAC):
+Correções em relação ao run original (ago/2026):
 - rótulos na convenção canônica (0=real, 1=fake) fixados antes do treino;
 - pré-processamento uniformizado (Fake.br passa pelo mesmo `preprocess_base`
   do corpus principal; antes o treino usava texto cru);
 - backbone BERTimbau carregado limpo (sem reaproveitar backbone ajustado de
-  execuções anteriores — fragilidade apontada na auditoria da qualificação).
+  execuções anteriores).
 
 Regrava `17_cross_dataset_inverse_ood.csv`, `cm_ood_inverse_*` e a chave
 `BERTimbau FT [Fake.br->Main]` do cache RESULTS. Backup prévio em
@@ -61,4 +60,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from _pipeline import exit_hard
+
+    exit_hard(main())

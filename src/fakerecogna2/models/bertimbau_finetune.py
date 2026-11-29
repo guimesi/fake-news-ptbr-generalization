@@ -47,9 +47,16 @@ class BERTClassifier(nn.Module):
 
 
 def make_bert_loader(
-    tokenizer, texts: list[str], labels, batch_size: int = 16, max_seq_len: int = MAX_LEN
+    tokenizer, texts: list[str], labels, batch_size: int = 16, max_seq_len: int = MAX_LEN,
+    shuffle: bool = False, seed: int | None = None,
 ) -> DataLoader:
-    """Tokeniza + monta DataLoader pro fine-tuning."""
+    """Tokeniza + monta DataLoader pro fine-tuning.
+
+    `shuffle=True` (com `generator` semeado por `seed`) é usado no loader de
+    TREINO: sem embaralhamento, a ordem dos lotes era idêntica em todas as
+    épocas e sementes, e a única variação entre sementes era a inicialização
+    da cabeça + dropout.
+    """
     enc = tokenizer(
         list(texts),
         padding="max_length",
@@ -57,6 +64,11 @@ def make_bert_loader(
         max_length=max_seq_len,
         return_tensors="pt",
     )
+    gen = None
+    if shuffle:
+        gen = torch.Generator()
+        if seed is not None:
+            gen.manual_seed(seed)
     return DataLoader(
         TensorDataset(
             enc["input_ids"],
@@ -64,6 +76,8 @@ def make_bert_loader(
             torch.tensor(np.asarray(labels), dtype=torch.long),
         ),
         batch_size=batch_size,
+        shuffle=shuffle,
+        generator=gen,
     )
 
 
@@ -91,13 +105,15 @@ def train_bertimbau_finetune(
     últimas camadas de `bert_model` eram mutadas in-place e qualquer etapa
     posterior que reutilizasse o mesmo objeto para extrair embeddings (p.ex.
     `make_predict_ens3` nas avaliações OOD) usava um encoder diferente do
-    que gerou os embeddings de treino (fragilidade apontada na auditoria da
-    qualificação; isolamento previsto na Tarefa 2 do Cap. 6).
+    que gerou os embeddings de treino.
     """
     import copy
 
     set_seed(seed)
-    b_tr = make_bert_loader(tokenizer, X_train, y_train, batch_size, max_seq_len)
+    b_tr = make_bert_loader(
+        tokenizer, X_train, y_train, batch_size, max_seq_len,
+        shuffle=True, seed=seed,
+    )
     b_vl = make_bert_loader(tokenizer, X_val, y_val, batch_size, max_seq_len)
     b_te = make_bert_loader(tokenizer, X_test, y_test, batch_size, max_seq_len)
 

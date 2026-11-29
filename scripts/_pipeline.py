@@ -128,8 +128,28 @@ def prepare_through_features(
     return ctx
 
 
+def exit_hard(code: int = 0) -> None:
+    """Encerra o processo sem o teardown do interpretador.
+
+    No Windows, a liberação de objetos CUDA/torch no encerramento pode abortar
+    o processo com 0xC0000409 (STATUS_STACK_BUFFER_OVERRUN) depois de todo o
+    trabalho concluído, sobretudo com stdout redirecionado (cadeias noturnas).
+    Chamar isto no `__main__` preserva o código de saída real do script.
+    """
+    import os
+    import sys
+
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.flush()
+        except Exception:
+            pass
+    os._exit(int(code))
+
+
 __all__ = [
     "setup_context",
+    "exit_hard",
     "prepare_through_data",
     "prepare_through_preprocessing",
     "prepare_through_features",

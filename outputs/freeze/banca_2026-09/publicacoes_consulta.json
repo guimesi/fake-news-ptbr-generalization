@@ -1,0 +1,61 @@
+{
+  "data_extracao": "2026-09-29",
+  "anos": [
+    2015,
+    2026
+  ],
+  "ano_parcial": 2026,
+  "consultas": {
+    "estrita": {
+      "openalex": "\"fake news\" portuguese",
+      "crossref": "\"fake news\" portuguese",
+      "semanticscholar": "\"fake news\" portuguese",
+      "dblp": "fake news portuguese",
+      "arxiv": "all:\"fake news\" AND all:portuguese"
+    },
+    "ampla": {
+      "openalex": "\"fake news\" (portuguese OR brazil OR brazilian)",
+      "crossref": "\"fake news\" portuguese brazil brazilian",
+      "semanticscholar": "\"fake news\" portuguese | brazil | brazilian",
+      "dblp": "fake news portuguese|brazil|brazilian",
+      "arxiv": "all:\"fake news\" AND (all:portuguese OR all:brazil OR all:brazilian)"
+    }
+  },
+  "bases": {
+    "openalex/estrita": {
+      "query": "\"fake news\" portuguese",
+      "status": "ok"
+    },
+    "openalex/ampla": {
+      "query": "\"fake news\" (portuguese OR brazil OR brazilian)",
+      "status": "ok"
+    },
+    "arxiv/estrita": {
+      "query": "all:\"fake news\" AND all:portuguese",
+      "status": "ok"
+    },
+    "arxiv/ampla": {
+      "query": "all:\"fake news\" AND (all:portuguese OR all:brazil OR all:brazilian)",
+      "status": "ok"
+    },
+    "crossref/estrita": {
+      "query": "\"fake news\" portuguese",
+      "status": "ok"
+    },
+    "crossref/ampla": {
+      "query": "\"fake news\" portuguese brazil brazilian",
+      "status": "ok"
+    }
+  },
+  "observacoes": {
+    "openalex": "filtro title_and_abstract.search (título e resumo); é a base da figura",
+    "crossref": "query.bibliographic é casamento difuso (dezenas de milhares por ano): registrado no CSV, fora da figura",
+    "dblp": "API protegida por verificação anti-bot em 30/09/2026 (resposta HTML); consultar manualmente em https://dblp.org/search?q=fake+news+portuguese",
+    "arxiv": "só pré-publicações; contagens pequenas, registradas para completude"
+  },
+  "nao_consultadas": {
+    "scopus": "TITLE-ABS-KEY(\"fake news\" AND (portuguese OR brazil*)) por ano; exige chave institucional",
+    "ieee_xplore": "\"fake news\" AND (portuguese OR brazil*) por ano; exige chave",
+    "web_of_science": "TS=(\"fake news\" AND (portuguese OR brazil*)); exige acesso institucional"
+  }
+}

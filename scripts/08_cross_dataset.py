@@ -65,7 +65,7 @@ def main() -> int:
     save_table(df_ood, "17_cross_dataset_ood")
     print(df_ood.to_string(index=False))
 
-    # Audit trail da salvaguarda de polaridade (Seção 4.7).
+    # Audit trail da salvaguarda de polaridade.
     save_polarity_audit_log(results)
 
     # 17.6 Diagnóstico de erros — usando BERT FT (ou ens3 como fallback).

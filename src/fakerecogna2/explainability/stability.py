@@ -37,8 +37,8 @@ def lime_stability(
     n_wrong: int = 5,
     k_runs: int = 5,
     top_n: int = 10,
-    # NOTA (§37): a estabilidade usa 300 perturbações por execução — menos que
-    # as 400 das explicações principais; divergência documentada na Seção 4.6.
+    # NOTA: a estabilidade usa 300 perturbações por execução — menos que
+    # as 400 das explicações principais.
     num_samples: int = LIME_STABILITY_NUM_SAMPLES,
     save_as: str | None = "I_lime_stability",
     seed: int = SEED,

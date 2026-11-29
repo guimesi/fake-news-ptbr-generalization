@@ -73,7 +73,7 @@ def get_spacy_pt_ner():
     Uso: mascaramento de entidades nomeadas (`stress_tests.mask_named_entities`).
     O pipeline rápido de limpeza (`get_spacy_pt`) mantém o NER desabilitado;
     até ago/2026 o mascaramento reutilizava esse pipeline e era um no-op
-    silencioso (CHANGELOG §25) — por isso a variante dedicada.
+    silencioso — por isso a variante dedicada.
     """
     global _NLP_PT_NER
     if _NLP_PT_NER is None:

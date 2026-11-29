@@ -1,0 +1,8 @@
+tipo,particao_fakerecogna,n_fakerecogna,n_fakebr,n_sobrepostos
+"exata (SHA-1, texto normalizado)",train,36645,7200,1
+"exata (SHA-1, texto normalizado)",val,5236,7200,0
+"exata (SHA-1, texto normalizado)",test,10471,7200,0
+"exata (SHA-1, texto normalizado)",total,52352,7200,1
+near-dup (MinHashLSH thr=0.85),train,36645,7200,2
+near-dup (MinHashLSH thr=0.85),val,5236,7200,0
+near-dup (MinHashLSH thr=0.85),test,10471,7200,0

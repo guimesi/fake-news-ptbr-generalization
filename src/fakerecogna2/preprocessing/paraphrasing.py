@@ -62,7 +62,7 @@ def estimate_n_sentences(
 
     Args:
         train_idx: se fornecido, restringe a estimativa às linhas de treino
-            (evita estatística calculada sobre o corpus completo — Cap. 2 §2.1).
+            (evita estatística calculada sobre o corpus completo).
     """
     if train_idx is not None:
         df = df.iloc[train_idx]
@@ -89,8 +89,8 @@ def build_equalized_dataset(
 
     Convenção canônica: 0 = verdadeira, 1 = fake. Até 2026-08 o default era
     fake_label=0, o que sumarizava a classe VERDADEIRA (já sumarizada por
-    construção do corpus) — o run da qualificação foi feito nessa condição e
-    está documentado como "equalização de comprimento" (CHANGELOG §25).
+    construção do corpus) — a execução anterior a essa correção foi feita
+    nessa condição.
 
     Retorna df com colunas extras `out_col` (texto sumarizado) e
     `out_proc_col` (texto sumarizado + pré-processado), filtrando textos

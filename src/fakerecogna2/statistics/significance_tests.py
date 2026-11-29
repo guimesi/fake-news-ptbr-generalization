@@ -11,7 +11,7 @@ from tabulate import tabulate
 
 from ..utils.io_utils import save_table
 
-# Família PRÉ-DEFINIDA do protocolo de McNemar (Cap. 4 §4.4 da dissertação):
+# Família PRÉ-DEFINIDA do protocolo de McNemar:
 # uma configuração por representação de interesse — 7 modelos, 21 pares.
 # PLMs/WEns/BERT[CLS] ficam fora por definição da família. Todo caller que
 # grave o CSV oficial (13_mcnemar_pairwise_holm) deve filtrar as predições

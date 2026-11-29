@@ -1,0 +1,4 @@
+classe,N_extrativa,n_orig_in_train,pct_orig_in_train,n_orig_in_val,pct_orig_in_val,n_orig_in_test,pct_orig_in_test,n_orig_absent,pct_orig_absent,n_text_identical_train,pct_text_identical_train,n_clean_eval,pct_clean_eval,n_neardup_train,pct_neardup_train
+total,52285,36570,69.94,5247,10.04,10491,20.07,124,0.24,26273,50.25,10516,20.11,26320,50.34
+real,26153,18334,70.1,2642,10.1,5274,20.17,42,0.16,8036,30.73,5225,19.98,8054,30.8
+fake,26132,18236,69.78,2605,9.97,5217,19.96,82,0.31,18237,69.79,5291,20.25,18266,69.9

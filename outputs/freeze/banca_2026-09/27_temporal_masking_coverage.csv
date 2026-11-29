@@ -1,0 +1,7 @@
+particao,classe,n_docs,docs_com_substituicao,pct_docs_com_substituicao,substituicoes_total,substituicoes_por_doc
+train,real,18357,12154,66.21,24072,1.311
+train,fake,18288,6803,37.2,12989,0.71
+val,real,2623,1725,65.76,3337,1.272
+val,fake,2613,967,37.01,1831,0.701
+test,real,5245,3479,66.33,6976,1.33
+test,fake,5226,1997,38.21,3760,0.719

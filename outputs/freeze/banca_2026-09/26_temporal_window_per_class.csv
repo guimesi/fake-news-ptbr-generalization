@@ -1,0 +1,13 @@
+cond,modelo,F1_real,F1_fake,Rec_fake,Prec_fake,N_fake_teste
+window_unbalanced,TFIDF+LogReg,0.9474,0.7907,0.6836,0.9375,1141
+window_unbalanced,Ens2,0.9715,0.9044,0.8957,0.9133,1141
+window_unbalanced,BERT FT,0.9755,0.917,0.901,0.9337,1141
+control_unbalanced,TFIDF+LogReg,0.9549,0.8279,0.7397,0.9399,1141
+control_unbalanced,Ens2,0.9731,0.9087,0.8896,0.9286,1141
+control_unbalanced,BERT FT,0.9772,0.9243,0.9202,0.9284,1141
+window_balanced,TFIDF+LogReg,0.9075,0.9067,0.9027,0.9107,1141
+window_balanced,Ens2,0.9447,0.9449,0.9465,0.9432,1141
+window_balanced,BERT FT,0.9511,0.9516,0.9571,0.9463,1141
+control_balanced,TFIDF+LogReg,0.9152,0.9139,0.9071,0.9208,1141
+control_balanced,Ens2,0.9459,0.9454,0.9413,0.9496,1141
+control_balanced,BERT FT,0.9495,0.9506,0.9614,0.94,1141

@@ -97,11 +97,19 @@ def train_ensemble_on_variant(
     suffix: str = "ext",
     save_as: str | None = None,
     seed: int = SEED,
+    extra_eval: dict[str, tuple[DataLoader, np.ndarray]] | None = None,
 ) -> dict[str, Any]:
     """Treina CNN+LSTM em loaders alternativos (ex.: extrativa, equalizada).
 
+    Args:
+        extra_eval: avaliações adicionais {nome: (loader, y)} feitas com os
+            MESMOS modelos treinados, antes de liberá-los (ex.: fatia interna
+            de teste do Fake.br na direção inversa).
+
     Returns:
-        dict com Accuracy, F1 (float) e y_pred (np.ndarray) do ensemble.
+        dict com Accuracy, F1 (float), y_pred (np.ndarray) e probs
+        (torch.Tensor [N, C]) do ensemble; se `extra_eval`, inclui
+        "extra": {nome: {Accuracy, F1, y_pred, probs}}.
     """
     cnn = cnn_cls(**cnn_kwargs)
     cnn, _ = train_model(
@@ -117,9 +125,24 @@ def train_ensemble_on_variant(
     )
     _, _, _, lstm_p = evaluate_model(lstm, te_loader, device=device, name=f"LSTM_{suffix}")
 
-    ens_preds = ((cnn_p + lstm_p) / 2).argmax(1).numpy()
+    ens_probs = (cnn_p + lstm_p) / 2
+    ens_preds = ens_probs.argmax(1).numpy()
     acc = accuracy_score(y_test, ens_preds)
     f1 = f1_score(y_test, ens_preds, average="macro", zero_division=0)
+
+    extra: dict[str, dict[str, Any]] = {}
+    if extra_eval:
+        for name, (loader, y_extra) in extra_eval.items():
+            _, _, _, cp = evaluate_model(cnn, loader, device=device, name=f"CNN_{suffix}_{name}")
+            _, _, _, lp = evaluate_model(lstm, loader, device=device, name=f"LSTM_{suffix}_{name}")
+            p = (cp + lp) / 2
+            yp = p.argmax(1).numpy()
+            extra[name] = {
+                "Accuracy": float(accuracy_score(y_extra, yp)),
+                "F1": float(f1_score(y_extra, yp, average="macro", zero_division=0)),
+                "y_pred": yp,
+                "probs": p,
+            }
 
     # Liberar GPU
     del cnn, lstm
@@ -128,7 +151,13 @@ def train_ensemble_on_variant(
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
-    return {"Accuracy": float(acc), "F1": float(f1), "y_pred": ens_preds}
+    out: dict[str, Any] = {
+        "Accuracy": float(acc), "F1": float(f1),
+        "y_pred": ens_preds, "probs": ens_probs,
+    }
+    if extra:
+        out["extra"] = extra
+    return out
 
 
 __all__ = [

@@ -3,8 +3,6 @@
 Cruza explicabilidade local (LIME por exemplo, agregada por TP/TN/FP/FN) com
 estratificacao de erros por dimensao (fonte, categoria, ano, confianca).
 
-Cobre o item 60 do STATUS.md: 'integracao XAI <-> erros consolidada'.
-
 Artefatos gerados:
   - `xai_err_cell_per_example.csv`: tabela por exemplo (idx, true, pred, cell,
     source, category, year, confidence).
@@ -39,7 +37,7 @@ def build_cell_per_example(
 ) -> np.ndarray:
     """Retorna ndarray de strings 'TP'/'TN'/'FP'/'FN' por exemplo.
 
-    Convencao canonica do corpus: 0 = verdadeira, 1 = fake (CHANGELOG §14);
+    Convencao canonica do corpus: 0 = verdadeira, 1 = fake;
     `positive_class_idx` define a classe tabulada como positiva (default 0).
     """
     pos = positive_class_idx

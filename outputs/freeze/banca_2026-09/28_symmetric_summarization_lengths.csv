@@ -1,0 +1,5 @@
+particao,classe,N,tokens_bruto_original,tokens_bruto_simetrico,tokens_proc_original,tokens_proc_simetrico
+train,real,18357,96.3,96.3,54.6,54.6
+train,fake,18288,69.0,56.9,38.1,31.4
+test,real,5245,95.6,95.6,54.2,54.2
+test,fake,5226,68.2,56.3,37.7,31.1

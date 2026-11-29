@@ -1,0 +1,9 @@
+sonda,n_atributos,N_treino,N_teste,F1_macro,acuracia
+indicador de data ausente,1,36645,10471,0.5165,0.5342
+ano de publicação e indicador de ausência,2,36645,10471,0.5165,0.5342
+categoria temática (10 mais frequentes e outros),10,36645,10471,0.9611,0.9611
+categoria e ano (sonda original),12,36645,10471,0.9611,0.9611
+categoria e ano; teste restrito a 2020-2021,12,36645,4891,1.0,1.0
+categoria; teste restrito a 2020-2021,10,36645,4891,1.0,1.0
+categoria e ano; treino e teste restritos a 2020-2021,12,17249,4891,1.0,1.0
+categoria; treino e teste restritos a 2020-2021,10,17249,4891,1.0,1.0

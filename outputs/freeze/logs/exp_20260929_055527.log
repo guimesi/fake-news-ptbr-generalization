@@ -1,0 +1,69 @@
+[05:55:27] INFO — Logging inicializado. Arquivo: exp_20260929_055527.log
+[05:55:28] INFO — seed=42 device=cuda max_seq_len=200
+[05:55:30] INFO — abstrativa: (52800, 10) colunas=['Unnamed: 0', 'Titulo', 'Categoria', 'Autor', 'Data', 'URL', 'Noticia', 'Label', 'Subtitulo', '_variant']
+[05:55:31] INFO — Datas parseadas: 36586/52800 (69.3%)
+[05:57:30] INFO — abstrativa: exatas=76, near=348, final=52376
+[05:57:31] INFO — Fake.br-Corpus (size_normalized_texts): (7200, 3) — fake=3600 real=3600
+[05:57:32] INFO — [Random] Tr=36645 Vl=5236 Te=10471
+[05:57:32] INFO — [Temporal] Tr=25377 Vl=3625 Te=7251
+[05:57:32] INFO —   janelas: Tr até 2021-06-09; Te a partir de 2021-10-08
+[05:57:32] INFO — [Source-split] usando 39921/52352 amostras
+[05:57:33] INFO — [Source-split] Tr=27509 Te=12412  fontes sobrepostas: 0 (deve ser 0)
+[05:57:35] INFO — Carregando neuralmind/bert-base-portuguese-cased em cuda...
+[05:57:37] INFO — EMBED_DIM=768
+[05:57:37] INFO — [cross-inv] Extraindo embeddings Fake.br Tr=5040 Vl=720 TeFbr=1440 TeMain=10471
+[05:58:09] INFO — CNN_fbr_to_main ep1: trL=0.5297 trA=0.7510 vlL=0.3756 vlA=0.8819
+[05:58:10] INFO — CNN_fbr_to_main ep2: trL=0.3930 trA=0.8887 vlL=0.4112 vlA=0.8528
+[05:58:10] INFO — CNN_fbr_to_main ep3: trL=0.3441 trA=0.9212 vlL=0.3812 vlA=0.8833
+[05:58:11] INFO — CNN_fbr_to_main ep4: trL=0.3148 trA=0.9415 vlL=0.3415 vlA=0.9153
+[05:58:11] INFO — CNN_fbr_to_main ep5: trL=0.2883 trA=0.9593 vlL=0.3363 vlA=0.9111
+[05:58:12] INFO — CNN_fbr_to_main ep6: trL=0.2729 trA=0.9685 vlL=0.3515 vlA=0.9125
+[05:58:12] INFO — CNN_fbr_to_main ep7: trL=0.2556 trA=0.9812 vlL=0.3612 vlA=0.8972
+[05:58:13] INFO — CNN_fbr_to_main ep8: trL=0.2392 trA=0.9897 vlL=0.3737 vlA=0.9042
+[05:58:13] INFO — CNN_fbr_to_main ep9: trL=0.2292 trA=0.9954 vlL=0.3348 vlA=0.9236
+[05:58:14] INFO — CNN_fbr_to_main ep10: trL=0.2208 trA=0.9988 vlL=0.3307 vlA=0.9153
+[05:58:14] INFO — CNN_fbr_to_main ep11: trL=0.2169 trA=0.9996 vlL=0.3329 vlA=0.9194
+[05:58:14] INFO — CNN_fbr_to_main ep12: trL=0.2152 trA=0.9994 vlL=0.3285 vlA=0.9194
+[05:58:15] INFO — CNN_fbr_to_main ep13: trL=0.2143 trA=1.0000 vlL=0.3319 vlA=0.9167
+[05:58:15] INFO — CNN_fbr_to_main ep14: trL=0.2132 trA=0.9998 vlL=0.3296 vlA=0.9250
+[05:58:16] INFO — CNN_fbr_to_main ep15: trL=0.2121 trA=1.0000 vlL=0.3281 vlA=0.9222
+[05:58:16] INFO — CNN_fbr_to_main: Acc=0.6754 F1=0.6753
+[05:58:18] INFO — LSTM_fbr_to_main ep1: trL=0.5240 trA=0.7675 vlL=0.4096 vlA=0.8569
+[05:58:19] INFO — LSTM_fbr_to_main ep2: trL=0.3837 trA=0.8857 vlL=0.3865 vlA=0.8653
+[05:58:20] INFO — LSTM_fbr_to_main ep3: trL=0.3247 trA=0.9286 vlL=0.3346 vlA=0.9222
+[05:58:21] INFO — LSTM_fbr_to_main ep4: trL=0.2809 trA=0.9563 vlL=0.3727 vlA=0.9014
+[05:58:22] INFO — LSTM_fbr_to_main ep5: trL=0.2651 trA=0.9667 vlL=0.3397 vlA=0.9125
+[05:58:23] INFO — LSTM_fbr_to_main ep6: trL=0.2456 trA=0.9764 vlL=0.3417 vlA=0.9181
+[05:58:24] INFO — LSTM_fbr_to_main ep7: trL=0.2182 trA=0.9937 vlL=0.3498 vlA=0.9153
+[05:58:25] INFO — LSTM_fbr_to_main ep8: trL=0.2097 trA=0.9970 vlL=0.3558 vlA=0.9042
+[05:58:25] INFO — LSTM_fbr_to_main: early stop ep 8
+[05:58:26] INFO — LSTM_fbr_to_main: Acc=0.6920 F1=0.6912
+[05:58:27] INFO — CNN_fbr_to_main_fakebr_indomain: Acc=0.9139 F1=0.9139
+[05:58:27] INFO — LSTM_fbr_to_main_fakebr_indomain: Acc=0.9118 F1=0.9118
+[05:58:27] INFO — Tabela salva: cm_ood_inverse_ens2_cm.csv
+[05:58:27] INFO — Tabela salva: cm_ood_inverse_ens2_per_class.csv
+[05:58:27] INFO — Plot salvo: cm_ood_inverse_ens2_cm.png
+[05:58:27] INFO — [CM] Ens2 (CNN+LSTM): saved cm_ood_inverse_ens2_cm.csv/png + _per_class.csv
+[05:58:40] INFO — BERT ep1: trL=0.4948 vlL=0.3867
+[05:58:52] INFO — BERT ep2: trL=0.3775 vlL=0.3463
+[05:59:04] INFO — BERT ep3: trL=0.3438 vlL=0.3316
+[05:59:16] INFO — BERT ep4: trL=0.3247 vlL=0.3185
+[05:59:27] INFO — BERT ep5: trL=0.3045 vlL=0.3210
+[05:59:44] INFO — BERTimbau FT [Fake.br->Main]: {'Accuracy': 0.673956642154522, 'Precision': 0.6762240599637503, 'Recall': 0.6738519399774611, 'F1': 0.6728206380251236, 'Inference (ms)': 1.5888341164682283}
+[05:59:44] INFO — Tabela salva: cm_ood_inverse_bert_ft_cm.csv
+[05:59:44] INFO — Tabela salva: cm_ood_inverse_bert_ft_per_class.csv
+[05:59:44] INFO — Plot salvo: cm_ood_inverse_bert_ft_cm.png
+[05:59:44] INFO — [CM] BERTimbau FT: saved cm_ood_inverse_bert_ft_cm.csv/png + _per_class.csv
+[05:59:47] INFO — Tabela salva: 17_cross_dataset_inverse_ood.csv
+[05:59:47] INFO — [cross-inv] inverse OOD:
+                             model  Accuracy  Precision  Recall      F1      N
+0  Ens2 (CNN+LSTM) [Fake.br->Main]    0.6887     0.6895  0.6886  0.6883  10471
+1     BERTimbau FT [Fake.br->Main]    0.6740     0.6762  0.6739  0.6728  10471
+[05:59:47] INFO — Tabela salva: 17_fakebr_indomain.csv
+[05:59:47] INFO — [cross-inv] Fake.br in-domain (fatia interna):
+                                 model  Accuracy  ...      F1     N
+0  Ens2 (CNN+LSTM) [Fake.br in-domain]    0.9278  ...  0.9278  1440
+1     BERTimbau FT [Fake.br in-domain]    0.9326  ...  0.9326  1440
+
+[2 rows x 6 columns]
+[05:59:47] INFO — Tabela salva: 17_calibration_ood_inverse.csv

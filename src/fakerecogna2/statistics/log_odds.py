@@ -78,8 +78,18 @@ def lex_analysis(
     name: str = "abstrativa",
     top_k: int = 25,
     save: bool = True,
+    train_idx=None,
 ) -> dict[int, pd.DataFrame] | None:
-    """Roda log-odds em uni/bi/tri-gramas pra cada classe (binário só)."""
+    """Roda log-odds em uni/bi/tri-gramas pra cada classe (binário só).
+
+    `train_idx` restringe o cálculo ao conjunto de treino. Sem ele, o cálculo
+    é sobre o `df` inteiro (uso estritamente descritivo). Ao usar `train_idx`,
+    passe também um `name` distinto (ex.: "abstrativa_train") para não
+    sobrescrever os CSVs descritivos.
+    """
+    if train_idx is not None:
+        df = df.iloc[train_idx]
+        print(f"[lex_analysis] restrito ao treino: N={len(df)}")
     class_names = sorted(df["label"].unique())
     if len(class_names) != 2:
         print("log-odds implementado pra binário; pulando.")

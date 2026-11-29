@@ -94,7 +94,11 @@ def normalize_schema(df: pd.DataFrame) -> pd.DataFrame:
 def encode_labels(
     df: pd.DataFrame, encoder: LabelEncoder | None = None
 ) -> tuple[pd.DataFrame, LabelEncoder, list[str]]:
-    """Encoda label fake/real → 0/1.
+    """Codifica a coluna `label` em inteiros 0..K-1 (coluna `label_enc`).
+
+    Usa `LabelEncoder` sobre o rótulo convertido em texto, que ordena as
+    classes em ordem lexicográfica. No FakeRecogna 2.0 o rótulo já vem
+    como 0/1 e a codificação o preserva: 0 = verdadeira, 1 = falsa.
 
     Args:
         df: DataFrame com coluna `label`.
@@ -135,7 +139,7 @@ def dedupe(
 ) -> tuple[pd.DataFrame, int, int]:
     """Remove duplicatas exatas (SHA-1) e near-duplicates (MinHashLSH).
 
-    Política de resolução (auditoria §37): a comparação é cega a rótulos e,
+    Política de resolução: a comparação é cega a rótulos e,
     em cada grupo de quase-duplicatas, sobrevive a primeira ocorrência na
     ordem do DataFrame (menor índice) — um par com rótulos distintos tem o
     membro de maior índice removido, sem regra ligada à classe.

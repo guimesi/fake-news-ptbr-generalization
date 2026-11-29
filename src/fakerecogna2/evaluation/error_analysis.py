@@ -82,9 +82,6 @@ def error_distribution_full(
 ) -> dict[str, pd.DataFrame]:
     """Distribuicao de erros por fonte, categoria, ano e confianca.
 
-    Atende Cap. 5.9: 'distribuicao de erros por classe, fonte, ano,
-    comprimento e confianca preditiva'.
-
     Args:
         df_test_meta: DataFrame de teste com colunas opcionais
             (source, category, date_parsed).

@@ -149,6 +149,10 @@ def train_multiseed(
     metrics_list, probs_list, hist_list = [], [], []
     for s in seeds:
         log.info(f"--- {model_name} seed={s} ---")
+        # set_seed ANTES da instanciação: sem isso, os pesos iniciais de cada
+        # semente dependem do estado de RNG deixado pela semente anterior e as
+        # execuções não são independentes nem reproduzíveis isoladamente.
+        set_seed(s)
         m = model_cls(**kwargs)
         m, h = train_model(
             m, loader_tr, loader_vl, device=device, epochs=epochs,

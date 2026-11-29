@@ -59,13 +59,10 @@ def select_lime_targets_4cells(
 ) -> list[tuple[int, str]]:
     """Seleciona exemplos das 4 celulas da matriz de confusao binaria.
 
-    Atende a declaracao da Secao 5.10 do Cap. 5: ampliar XAI para
-    TP/TN/FP/FN.
-
     Args:
         positive_class_idx: classe tabulada como positiva nas celulas
             TP/TN/FP/FN (default 0). Convencao canonica do corpus:
-            0 = verdadeira, 1 = fake (CHANGELOG §14).
+            0 = verdadeira, 1 = fake.
         n_per_bucket: quantos exemplos amostrar por celula (4 buckets totais).
 
     Returns:

@@ -60,7 +60,7 @@ def run(
         ctx.y_val = np.asarray(y_vl)
         ctx.y_test = np.asarray(y_te)
         # Metadata do teste (source, category, date_parsed) para analise
-        # de erros estratificada (Cap. 5.9).
+        # de erros estratificada.
         ctx.extras["df_test_meta"] = df_test_meta
 
         temporal = make_temporal_splits(ctx.df)

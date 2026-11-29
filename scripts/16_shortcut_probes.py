@@ -2,7 +2,7 @@
 
 Quantifica quanto do desempenho IID é recuperável por sinais superficiais:
 apenas comprimento, apenas top-K termos discriminativos (log-odds no treino),
-apenas metadados (categoria+ano). Motivada pela revisão do ENIAC 2026.
+apenas metadados (categoria+ano).
 
 Salva `outputs/metrics/23_shortcut_probes.csv` e
 `outputs/metrics/23_test_support_by_year.csv` (suporte classe×ano no teste,

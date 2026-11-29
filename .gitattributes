@@ -1,0 +1,3 @@
+# Arquivos congelados: guardados byte a byte, sem conversão de fim de linha,
+# para que as somas SHA-256 registradas em outputs/freeze/ confiram em qualquer sistema.
+outputs/freeze/** -text

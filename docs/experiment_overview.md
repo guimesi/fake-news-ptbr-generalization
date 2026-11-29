@@ -5,10 +5,13 @@ onde ele vive no projeto.
 
 ## Pergunta de pesquisa
 
-Avaliar, de maneira rigorosa e reprodutível, a viabilidade da detecção
-automática de **fake news em português brasileiro** sobre o corpus
-**FakeRecogna 2.0**, considerando: viés do dataset, robustez fora-da-distribuição,
-robustez adversarial, interpretabilidade e prontidão para deployment.
+Quanto do desempenho que classificadores de texto alcançam no corpus
+**FakeRecogna 2.0** (*fake news* em português brasileiro) decorre da
+capacidade de distinguir notícias falsas de verdadeiras, e quanto decorre de
+regularidades do próprio corpus. O trabalho responde em três eixos:
+desempenho em distribuição, avaliação entre corpora (FakeRecogna 2.0 e
+Fake.Br Corpus, nos dois sentidos) e experimentos que removem uma
+regularidade do corpus por vez.
 
 ## Pipeline experimental (em ordem)
 
@@ -27,17 +30,42 @@ robustez adversarial, interpretabilidade e prontidão para deployment.
 | 11    | BERTimbau fine-tuned (end-to-end)                          | `src/fakerecogna2/models/bertimbau_finetune.py`          |
 | 12    | Abstrativa vs Extrativa                                    | `src/fakerecogna2/models/ensembles.py`                   |
 | 13    | Bootstrap CI, McNemar+Holm, calibração (ECE/Brier), 5-CV   | `src/fakerecogna2/evaluation/{bootstrap,calibration,cross_validation}.py` + `statistics/significance_tests.py` |
-| 14    | Stress tests: fonte, temporal (NER masking arquivado: era no-op, spaCy com NER desabilitado) | `src/fakerecogna2/evaluation/stress_tests.py`            |
+| 14    | Stress tests: fonte, temporal (o mascaramento de nomes é o experimento do script 29) | `src/fakerecogna2/evaluation/stress_tests.py`            |
 | 15    | LIME + erros por comprimento/fonte                         | `src/fakerecogna2/explainability/lime_explainer.py`, `evaluation/error_analysis.py` |
 | 16    | Tabela consolidada + gráfico final                         | `src/fakerecogna2/reports/consolidated.py`, `evaluation/plots.py` |
 | 17    | Cross-dataset OOD (FakeRecogna → Fake.br)                  | `src/fakerecogna2/evaluation/cross_dataset.py`           |
 | 18    | XAI gradiente: Integrated Gradients + Attention Rollout    | `src/fakerecogna2/explainability/{integrated_gradients,attention_rollout,comparison}.py` |
 | 19    | Robustez adversarial (perturbações + back-translation)     | `src/fakerecogna2/adversarial/{perturbations,back_translation,runner}.py` |
 | 20    | PLMs maiores (BERTimbau-large, XLM-R, mDeBERTa)            | `src/fakerecogna2/models/plm_finetune.py`                |
-| 21    | Equalização por sumarização extrativa (classe-alvo corrigida em ago/2026; CHANGELOG §25) | `src/fakerecogna2/preprocessing/paraphrasing.py`         |
+| 21    | Equalização por sumarização extrativa (classe-alvo corrigida em ago/2026) | `src/fakerecogna2/preprocessing/paraphrasing.py`         |
 | 22    | Métricas de deployment (latência, disco, Pareto)           | `src/fakerecogna2/deployment/benchmarks.py`              |
 | 23    | Relatório consolidado (Markdown + JSON)                    | `src/fakerecogna2/reports/consolidated.py`               |
 | Ablações | Pré-proc, max_len, learning curve, faixa de comprimento, equalizador linguístico, estabilidade XAI, disk size | `src/fakerecogna2/evaluation/ablations.py`, `preprocessing/equalizer.py`, `explainability/stability.py` |
+
+Essas etapas são as de `scripts/run_all.py`. Os experimentos da versão de
+defesa estão em scripts próprios, listados abaixo.
+
+## Experimentos da versão de defesa (scripts 16 a 32)
+
+| Script | O que faz |
+|-------:|-----------|
+| 16 | Sondas de atalho: regressões logísticas que recebem só o número de palavras, só palavras associadas a cada classe ou só metadados |
+| 17 | Avaliação do Fake.Br Corpus para o FakeRecogna 2.0 (sentido inverso) |
+| 18 | *Ensemble* de três redes do FakeRecogna 2.0 para o Fake.Br Corpus e na Extrativa inteira |
+| 19 | Congelamento dos insumos em `outputs/freeze/`: posições das partições, impressão digital de cada texto, versões do ambiente, revisão do corpus |
+| 20 | BERTimbau ajustado com sementes independentes (42 e 7, por padrão) e avaliação do FakeRecogna 2.0 para o Fake.Br Corpus; grava os pesos em `outputs/models/` |
+| 21 | Concordância entre LIME, Integrated Gradients e Attention Rollout (coeficiente de Jaccard entre as listas de vinte palavras) |
+| 22 | Auditoria de sobreposição entre as versões Abstrativa e Extrativa; classe por ano no corpus inteiro |
+| 23 | Janela temporal (notícias de 2020 e 2021) e amostra de controle, nas versões desbalanceada e balanceada |
+| 24 | Mascaramento das pistas temporais (sensibilidade e retreino) |
+| 25 | Resumo das duas classes: as notícias falsas também passam por resumo automático (TextRank) |
+| 26 | Notícias que mudam de classificação com o mascaramento das pistas temporais e contexto das palavras apontadas pelo LIME |
+| 27 | Classificadores principais na Extrativa, separada pelo conjunto da partição principal em que está a notícia correspondente |
+| 28 | Amostras dos dois corpora (Apêndice C da dissertação) |
+| 29 | Mascaramento dos nomes de pessoas, organizações e locais (spaCy), com sensibilidade e retreino |
+| 30 | *Ensemble* CNN+LSTM e regressão logística do FakeRecogna 2.0 para o Fake.Br Corpus, com calibração |
+| 31 | Contagem anual de publicações sobre *fake news* em português (OpenAlex e outras bases) |
+| 32 | Figuras da dissertação |
 
 ## Métricas usadas
 
@@ -58,12 +86,15 @@ robustez adversarial, interpretabilidade e prontidão para deployment.
 - `cudnn.deterministic = True` (custo de performance assumido).
 - Splits estratificados fixos sobre `text_proc` (texto preprocessado).
 - Hiperparâmetros congelados em `configs/config.yaml`.
+- Insumos e resultados da versão de defesa congelados em `outputs/freeze/`
+  (`banca_2026-09/` e `metrics/`), com as somas SHA-256 das tabelas.
 
 ## Datasets
 
-- **FakeRecogna 2.0** — carregado do Hugging Face Hub (`FakeRecogna/FakeRecogna2`).
-- **Fake.br-Corpus** — usado em cross-dataset; espera-se cópia local em
-  `data/external/Fake.br-Corpus-master` (configurável em
+- **FakeRecogna 2.0** — carregado do Hugging Face Hub
+  (`recogna-nlp/fakerecogna2-abstrativa` e `recogna-nlp/fakerecogna2-extrativa`).
+- **Fake.Br Corpus** — usado na avaliação entre corpora; espera-se cópia local
+  em `data/external/Fake.br-Corpus-master` (configurável em
   `configs/config.yaml`). Download:
   https://github.com/roneysco/Fake.br-Corpus
 
@@ -78,27 +109,34 @@ robustez adversarial, interpretabilidade e prontidão para deployment.
 | PLMs maiores     | BERTimbau-large, XLM-RoBERTa-base, mDeBERTa-v3-base                      |
 | Back-translation | Helsinki-NLP/opus-mt (PT↔EN)                                             |
 
-## Atualizações de agosto/2026 (pós-revisão ENIAC 2026)
+## Mudanças de código de agosto de 2026
 
-Motivadas pela revisão do artigo aceito no ENIAC 2026:
+- **Alinhamento de rótulos entre corpora fixado de antemão** (convenção
+  0 = verdadeira, 1 = falsa em todo o caminho da avaliação entre corpora); a
+  verificação de polaridade apenas alerta erro de configuração, sem alterar
+  predições (`evaluation/cross_dataset.py`).
+- **Isolamento do codificador**: `train_bertimbau_finetune` copia o BERTimbau
+  antes do ajuste, e as avaliações posteriores não reutilizam um codificador
+  alterado.
+- **Sementes independentes**: a semente é aplicada antes da criação de cada
+  rede, e a ordem das notícias é sorteada no ajuste dos modelos de linguagem.
 
-- **Alinhamento de rótulos cross-dataset fixado ex-ante** (convenção canônica
-  0=real, 1=fake em todo o caminho OOD); o auto-flip de polaridade foi
-  removido — a verificação de polaridade agora apenas alerta erro de setup,
-  sem alterar predições (`evaluation/cross_dataset.py`).
-- **Isolamento do backbone**: `train_bertimbau_finetune` deepcopia o BERTimbau
-  antes do fine-tuning, evitando que avaliações posteriores reutilizem um
-  encoder mutado.
-- **Sondas de atalho** (`scripts/16_shortcut_probes.py`): Regressões
-  Logísticas usando apenas nº de tokens, apenas top-K termos (log-odds do
-  treino) ou apenas metadados (categoria+ano). Destaque: metadados sozinhos
-  atingem F1-macro 0,9611, empatando com o ensemble neural (0,9612).
-- **Reexecução limpa da avaliação cross-dataset nas duas direções**
-  (`scripts/17_cross_dataset_inverse.py` e
-  `scripts/18_cross_dataset_direct_clean.py`). Números oficiais (F1-macro):
-  FakeRecogna→Fake.br 0,6959 (Ens3) / 0,6833 (BERTimbau FT);
-  Fake.br→FakeRecogna 0,6883 (Ens2) / 0,6772 (BERTimbau FT) — queda de
-  27–28 pontos frente ao IID, simétrica nas duas direções.
-- CSVs novos em `outputs/metrics/`: `23_shortcut_probes.csv`,
-  `23_test_support_by_year.csv`; artefatos cross-dataset regravados sob o
-  alinhamento canônico.
+## Números da versão de defesa
+
+Os arquivos de origem estão em `outputs/freeze/`; o Apêndice A da dissertação
+indica o arquivo de cada tabela, figura e número.
+
+- **Em distribuição** (teste principal, 10.471 notícias): F1 macro de 0,962
+  no BERTimbau ajustado, 0,961 no *ensemble* CNN+LSTM e 0,93 na regressão
+  logística sobre TF-IDF.
+- **Entre corpora** (F1 macro): do FakeRecogna 2.0 para o Fake.Br Corpus,
+  0,680 na regressão logística, 0,687 no *ensemble* CNN+LSTM e 0,652 no
+  BERTimbau ajustado (quedas de 25,2, 27,3 e 30,8 pontos); do Fake.Br Corpus
+  para o FakeRecogna 2.0, 0,688 no *ensemble* CNN+LSTM e 0,673 no BERTimbau
+  ajustado (quedas de 24,0 e 26,0 pontos).
+- **Sondas de atalho**: a sonda que recebe só a categoria da notícia alcança
+  F1 macro de 0,961, o mesmo do *ensemble* CNN+LSTM.
+- **Experimentos de remoção**: diferenças maiores do que meio ponto só na
+  janela temporal (regressão logística, 2,2 pontos; 0,7 na janela
+  balanceada) e no mascaramento dos nomes sem retreino (0,7, 3,8 e 2,6
+  pontos); com retreino, todas ficam abaixo de meio ponto.

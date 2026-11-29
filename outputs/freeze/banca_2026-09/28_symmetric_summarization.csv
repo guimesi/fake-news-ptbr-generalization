@@ -1,0 +1,10 @@
+modelo,condicao,Accuracy,F1,Δ F1 vs original,n_sentences
+TFIDF+LogReg,original,0.9321,0.9321,0.0,4
+TFIDF+LogReg,sensitivity,0.9315,0.9315,-0.0006,4
+TFIDF+LogReg,retrain,0.9318,0.9318,-0.0003,4
+Ens2 (CNN+LSTM),original,0.9601,0.9601,0.0,4
+Ens2 (CNN+LSTM),sensitivity,0.9554,0.9554,-0.0047,4
+Ens2 (CNN+LSTM),retrain,0.9574,0.9574,-0.0027,4
+BERTimbau FT,original,0.9602,0.9602,0.0,4
+BERTimbau FT,sensitivity,0.9567,0.9567,-0.0034,4
+BERTimbau FT,retrain,0.9576,0.9576,-0.0026,4

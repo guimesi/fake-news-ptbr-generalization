@@ -56,7 +56,7 @@ def build_masked_test_loader(
     """Aplica NER masking → preprocess_base → extract_token_embs → DataLoader."""
     masked_raw = [mask_named_entities(t) for t in tqdm(X_test, desc="NER-mask")]
     # Guard-rail: se nenhum texto da amostra inicial recebeu máscara, o NER
-    # provavelmente está desabilitado no pipeline (no-op silencioso — CHANGELOG §25).
+    # provavelmente está desabilitado no pipeline (no-op silencioso).
     probe = masked_raw[:200]
     if probe and not any("[ENT]" in m for m in probe):
         log.warning(

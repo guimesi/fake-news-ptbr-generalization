@@ -1,0 +1,184 @@
+[02:19:27] INFO — Logging inicializado. Arquivo: exp_20260929_021927.log
+[02:19:28] INFO — seed=42 device=cuda max_seq_len=200
+[02:19:30] INFO — abstrativa: (52800, 10) colunas=['Unnamed: 0', 'Titulo', 'Categoria', 'Autor', 'Data', 'URL', 'Noticia', 'Label', 'Subtitulo', '_variant']
+[02:19:31] INFO — Datas parseadas: 36586/52800 (69.3%)
+[02:21:38] INFO — abstrativa: exatas=76, near=348, final=52376
+[02:21:39] INFO — [Random] Tr=36645 Vl=5236 Te=10471
+[02:21:39] INFO — [Temporal] Tr=25377 Vl=3625 Te=7251
+[02:21:39] INFO —   janelas: Tr até 2021-06-09; Te a partir de 2021-10-08
+[02:21:39] INFO — [Source-split] usando 39921/52352 amostras
+[02:21:39] INFO — [Source-split] Tr=27509 Te=12412  fontes sobrepostas: 0 (deve ser 0)
+[02:21:39] INFO — [janela] window_unbalanced: N=24562 classes={0: 18857, 1: 5705}
+[02:21:39] INFO — [janela] window_balanced: N=11410 classes={0: 5705, 1: 5705}
+[02:21:39] INFO — [janela] control_unbalanced: N=24562 classes={0: 18857, 1: 5705}
+[02:21:39] INFO — [janela] control_balanced: N=11410 classes={0: 5705, 1: 5705}
+[02:21:39] INFO — Tabela salva: 26_temporal_window_conditions.csv
+[02:21:42] INFO — Carregando neuralmind/bert-base-portuguese-cased em cuda...
+[02:21:44] INFO — EMBED_DIM=768
+[02:21:50] INFO — [janela] window_unbalanced TFIDF+LogReg F1=0.8690
+[02:22:52] INFO — CNN_tw_window_unbalanced ep1: trL=0.3829 trA=0.8916 vlL=0.3267 vlA=0.9292
+[02:22:54] INFO — CNN_tw_window_unbalanced ep2: trL=0.3102 trA=0.9425 vlL=0.3089 vlA=0.9373
+[02:22:56] INFO — CNN_tw_window_unbalanced ep3: trL=0.2857 trA=0.9567 vlL=0.2990 vlA=0.9430
+[02:22:58] INFO — CNN_tw_window_unbalanced ep4: trL=0.2727 trA=0.9644 vlL=0.2965 vlA=0.9394
+[02:23:00] INFO — CNN_tw_window_unbalanced ep5: trL=0.2569 trA=0.9730 vlL=0.2989 vlA=0.9394
+[02:23:02] INFO — CNN_tw_window_unbalanced ep6: trL=0.2471 trA=0.9801 vlL=0.3067 vlA=0.9394
+[02:23:04] INFO — CNN_tw_window_unbalanced ep7: trL=0.2424 trA=0.9806 vlL=0.3003 vlA=0.9402
+[02:23:06] INFO — CNN_tw_window_unbalanced ep8: trL=0.2258 trA=0.9912 vlL=0.2968 vlA=0.9463
+[02:23:08] INFO — CNN_tw_window_unbalanced ep9: trL=0.2192 trA=0.9948 vlL=0.3019 vlA=0.9426
+[02:23:08] INFO — CNN_tw_window_unbalanced: early stop ep 9
+[02:23:08] INFO — CNN_tw_window_unbalanced: Acc=0.9450 F1=0.9219
+[02:23:12] INFO — LSTM_tw_window_unbalanced ep1: trL=0.3420 trA=0.9183 vlL=0.3129 vlA=0.9328
+[02:23:16] INFO — LSTM_tw_window_unbalanced ep2: trL=0.2974 trA=0.9458 vlL=0.3148 vlA=0.9324
+[02:23:20] INFO — LSTM_tw_window_unbalanced ep3: trL=0.2840 trA=0.9540 vlL=0.3290 vlA=0.9312
+[02:23:24] INFO — LSTM_tw_window_unbalanced ep4: trL=0.2727 trA=0.9609 vlL=0.2999 vlA=0.9389
+[02:23:28] INFO — LSTM_tw_window_unbalanced ep5: trL=0.2600 trA=0.9668 vlL=0.3025 vlA=0.9369
+[02:23:32] INFO — LSTM_tw_window_unbalanced ep6: trL=0.2532 trA=0.9729 vlL=0.2928 vlA=0.9463
+[02:23:36] INFO — LSTM_tw_window_unbalanced ep7: trL=0.2444 trA=0.9783 vlL=0.3050 vlA=0.9418
+[02:23:40] INFO — LSTM_tw_window_unbalanced ep8: trL=0.2401 trA=0.9798 vlL=0.2983 vlA=0.9495
+[02:23:44] INFO — LSTM_tw_window_unbalanced ep9: trL=0.2381 trA=0.9802 vlL=0.3008 vlA=0.9455
+[02:23:48] INFO — LSTM_tw_window_unbalanced ep10: trL=0.2236 trA=0.9891 vlL=0.2995 vlA=0.9487
+[02:23:52] INFO — LSTM_tw_window_unbalanced ep11: trL=0.2184 trA=0.9922 vlL=0.3100 vlA=0.9438
+[02:23:52] INFO — LSTM_tw_window_unbalanced: early stop ep 11
+[02:23:53] INFO — LSTM_tw_window_unbalanced: Acc=0.9512 F1=0.9315
+[02:23:54] INFO — [janela] window_unbalanced Ens2 F1=0.9379
+[02:24:37] INFO — BERT ep1: trL=0.3396 vlL=0.2995
+[02:25:17] INFO — BERT ep2: trL=0.2859 vlL=0.2882
+[02:25:58] INFO — BERT ep3: trL=0.2675 vlL=0.2733
+[02:26:39] INFO — BERT ep4: trL=0.2547 vlL=0.2859
+[02:27:20] INFO — BERT ep5: trL=0.2426 vlL=0.2676
+[02:28:00] INFO — BERT ep6: trL=0.2353 vlL=0.2684
+[02:28:41] INFO — BERT ep7: trL=0.2284 vlL=0.2725
+[02:29:22] INFO — BERT ep8: trL=0.2225 vlL=0.2732
+[02:29:22] INFO — BERT early stop ep 8
+[02:29:30] INFO — BERTimbau FT [tw:window_unbalanced]: {'Accuracy': 0.9621412578872379, 'Precision': 0.9520267037597224, 'Recall': 0.9408054691471732, 'F1': 0.9462565210763445, 'Inference (ms)': 1.6732076120405706}
+[02:29:30] INFO — [janela] window_unbalanced BERT FT F1=0.9463
+[02:29:31] INFO — [janela] window_balanced TFIDF+LogReg F1=0.9071
+[02:29:53] INFO — CNN_tw_window_balanced ep1: trL=0.4419 trA=0.8437 vlL=0.3409 vlA=0.9229
+[02:29:54] INFO — CNN_tw_window_balanced ep2: trL=0.3439 trA=0.9211 vlL=0.3192 vlA=0.9238
+[02:29:55] INFO — CNN_tw_window_balanced ep3: trL=0.3119 trA=0.9432 vlL=0.3042 vlA=0.9448
+[02:29:56] INFO — CNN_tw_window_balanced ep4: trL=0.2909 trA=0.9566 vlL=0.3064 vlA=0.9430
+[02:29:57] INFO — CNN_tw_window_balanced ep5: trL=0.2722 trA=0.9664 vlL=0.3079 vlA=0.9299
+[02:29:58] INFO — CNN_tw_window_balanced ep6: trL=0.2631 trA=0.9733 vlL=0.3069 vlA=0.9509
+[02:29:59] INFO — CNN_tw_window_balanced ep7: trL=0.2368 trA=0.9886 vlL=0.3021 vlA=0.9457
+[02:30:00] INFO — CNN_tw_window_balanced ep8: trL=0.2281 trA=0.9930 vlL=0.2989 vlA=0.9448
+[02:30:01] INFO — CNN_tw_window_balanced ep9: trL=0.2231 trA=0.9954 vlL=0.3095 vlA=0.9281
+[02:30:02] INFO — CNN_tw_window_balanced ep10: trL=0.2192 trA=0.9965 vlL=0.3047 vlA=0.9430
+[02:30:03] INFO — CNN_tw_window_balanced ep11: trL=0.2160 trA=0.9977 vlL=0.3061 vlA=0.9430
+[02:30:04] INFO — CNN_tw_window_balanced ep12: trL=0.2130 trA=0.9981 vlL=0.3051 vlA=0.9413
+[02:30:05] INFO — CNN_tw_window_balanced ep13: trL=0.2110 trA=0.9991 vlL=0.3048 vlA=0.9404
+[02:30:05] INFO — CNN_tw_window_balanced: early stop ep 13
+[02:30:05] INFO — CNN_tw_window_balanced: Acc=0.9356 F1=0.9356
+[02:30:07] INFO — LSTM_tw_window_balanced ep1: trL=0.4096 trA=0.8668 vlL=0.3245 vlA=0.9343
+[02:30:08] INFO — LSTM_tw_window_balanced ep2: trL=0.3340 trA=0.9205 vlL=0.3242 vlA=0.9299
+[02:30:10] INFO — LSTM_tw_window_balanced ep3: trL=0.3114 trA=0.9343 vlL=0.3120 vlA=0.9378
+[02:30:12] INFO — LSTM_tw_window_balanced ep4: trL=0.2851 trA=0.9535 vlL=0.3114 vlA=0.9369
+[02:30:14] INFO — LSTM_tw_window_balanced ep5: trL=0.2689 trA=0.9634 vlL=0.3139 vlA=0.9290
+[02:30:16] INFO — LSTM_tw_window_balanced ep6: trL=0.2531 trA=0.9717 vlL=0.3120 vlA=0.9395
+[02:30:18] INFO — LSTM_tw_window_balanced ep7: trL=0.2480 trA=0.9733 vlL=0.3165 vlA=0.9334
+[02:30:20] INFO — LSTM_tw_window_balanced ep8: trL=0.2256 trA=0.9877 vlL=0.2980 vlA=0.9413
+[02:30:21] INFO — LSTM_tw_window_balanced ep9: trL=0.2150 trA=0.9939 vlL=0.3170 vlA=0.9413
+[02:30:23] INFO — LSTM_tw_window_balanced ep10: trL=0.2122 trA=0.9955 vlL=0.3075 vlA=0.9448
+[02:30:25] INFO — LSTM_tw_window_balanced ep11: trL=0.2109 trA=0.9967 vlL=0.3235 vlA=0.9395
+[02:30:27] INFO — LSTM_tw_window_balanced ep12: trL=0.2094 trA=0.9965 vlL=0.3022 vlA=0.9492
+[02:30:29] INFO — LSTM_tw_window_balanced ep13: trL=0.2066 trA=0.9986 vlL=0.2991 vlA=0.9492
+[02:30:29] INFO — LSTM_tw_window_balanced: early stop ep 13
+[02:30:29] INFO — LSTM_tw_window_balanced: Acc=0.9343 F1=0.9343
+[02:30:29] INFO — [janela] window_balanced Ens2 F1=0.9448
+[02:30:49] INFO — BERT ep1: trL=0.4068 vlL=0.3082
+[02:31:08] INFO — BERT ep2: trL=0.3297 vlL=0.2996
+[02:31:27] INFO — BERT ep3: trL=0.3025 vlL=0.2818
+[02:31:46] INFO — BERT ep4: trL=0.2829 vlL=0.2770
+[02:32:05] INFO — BERT ep5: trL=0.2681 vlL=0.2759
+[02:32:24] INFO — BERT ep6: trL=0.2577 vlL=0.2797
+[02:32:43] INFO — BERT ep7: trL=0.2457 vlL=0.2725
+[02:33:02] INFO — BERT ep8: trL=0.2384 vlL=0.2764
+[02:33:21] INFO — BERT ep9: trL=0.2293 vlL=0.2765
+[02:33:40] INFO — BERT ep10: trL=0.2264 vlL=0.2735
+[02:33:40] INFO — BERT early stop ep 10
+[02:33:43] INFO — BERTimbau FT [tw:window_balanced]: {'Accuracy': 0.9513584574934268, 'Precision': 0.9514170569219612, 'Recall': 0.9513584574934268, 'F1': 0.9513568788761281, 'Inference (ms)': 1.6013682672164609}
+[02:33:44] INFO — [janela] window_balanced BERT FT F1=0.9514
+[02:33:46] INFO — [janela] control_unbalanced TFIDF+LogReg F1=0.8914
+[02:34:30] INFO — CNN_tw_control_unbalanced ep1: trL=0.3664 trA=0.9024 vlL=0.3058 vlA=0.9369
+[02:34:32] INFO — CNN_tw_control_unbalanced ep2: trL=0.3068 trA=0.9432 vlL=0.2824 vlA=0.9499
+[02:34:34] INFO — CNN_tw_control_unbalanced ep3: trL=0.2847 trA=0.9565 vlL=0.2788 vlA=0.9532
+[02:34:35] INFO — CNN_tw_control_unbalanced ep4: trL=0.2728 trA=0.9639 vlL=0.2765 vlA=0.9536
+[02:34:37] INFO — CNN_tw_control_unbalanced ep5: trL=0.2588 trA=0.9721 vlL=0.2828 vlA=0.9479
+[02:34:38] INFO — CNN_tw_control_unbalanced ep6: trL=0.2504 trA=0.9770 vlL=0.2747 vlA=0.9540
+[02:34:40] INFO — CNN_tw_control_unbalanced ep7: trL=0.2420 trA=0.9808 vlL=0.2809 vlA=0.9471
+[02:34:42] INFO — CNN_tw_control_unbalanced ep8: trL=0.2370 trA=0.9848 vlL=0.2873 vlA=0.9495
+[02:34:43] INFO — CNN_tw_control_unbalanced ep9: trL=0.2309 trA=0.9880 vlL=0.2785 vlA=0.9565
+[02:34:45] INFO — CNN_tw_control_unbalanced ep10: trL=0.2194 trA=0.9941 vlL=0.2824 vlA=0.9516
+[02:34:47] INFO — CNN_tw_control_unbalanced ep11: trL=0.2159 trA=0.9963 vlL=0.2834 vlA=0.9548
+[02:34:47] INFO — CNN_tw_control_unbalanced: early stop ep 11
+[02:34:47] INFO — CNN_tw_control_unbalanced: Acc=0.9560 F1=0.9376
+[02:34:51] INFO — LSTM_tw_control_unbalanced ep1: trL=0.3408 trA=0.9187 vlL=0.2840 vlA=0.9491
+[02:34:55] INFO — LSTM_tw_control_unbalanced ep2: trL=0.2961 trA=0.9479 vlL=0.2728 vlA=0.9581
+[02:34:59] INFO — LSTM_tw_control_unbalanced ep3: trL=0.2797 trA=0.9563 vlL=0.2804 vlA=0.9524
+[02:35:03] INFO — LSTM_tw_control_unbalanced ep4: trL=0.2705 trA=0.9618 vlL=0.2723 vlA=0.9573
+[02:35:06] INFO — LSTM_tw_control_unbalanced ep5: trL=0.2582 trA=0.9700 vlL=0.2655 vlA=0.9621
+[02:35:10] INFO — LSTM_tw_control_unbalanced ep6: trL=0.2474 trA=0.9764 vlL=0.2684 vlA=0.9601
+[02:35:14] INFO — LSTM_tw_control_unbalanced ep7: trL=0.2408 trA=0.9791 vlL=0.2695 vlA=0.9621
+[02:35:18] INFO — LSTM_tw_control_unbalanced ep8: trL=0.2357 trA=0.9827 vlL=0.2734 vlA=0.9597
+[02:35:22] INFO — LSTM_tw_control_unbalanced ep9: trL=0.2226 trA=0.9903 vlL=0.2692 vlA=0.9626
+[02:35:26] INFO — LSTM_tw_control_unbalanced ep10: trL=0.2193 trA=0.9913 vlL=0.2764 vlA=0.9589
+[02:35:26] INFO — LSTM_tw_control_unbalanced: early stop ep 10
+[02:35:26] INFO — LSTM_tw_control_unbalanced: Acc=0.9507 F1=0.9298
+[02:35:27] INFO — [janela] control_unbalanced Ens2 F1=0.9409
+[02:36:10] INFO — BERT ep1: trL=0.3333 vlL=0.2787
+[02:36:50] INFO — BERT ep2: trL=0.2854 vlL=0.2714
+[02:37:31] INFO — BERT ep3: trL=0.2677 vlL=0.2792
+[02:38:11] INFO — BERT ep4: trL=0.2569 vlL=0.2661
+[02:38:52] INFO — BERT ep5: trL=0.2460 vlL=0.2659
+[02:39:32] INFO — BERT ep6: trL=0.2361 vlL=0.2660
+[02:40:13] INFO — BERT ep7: trL=0.2289 vlL=0.2676
+[02:40:54] INFO — BERT ep8: trL=0.2231 vlL=0.2622
+[02:41:34] INFO — BERT ep9: trL=0.2188 vlL=0.2614
+[02:42:15] INFO — BERT ep10: trL=0.2146 vlL=0.2640
+[02:42:23] INFO — BERTimbau FT [tw:control_unbalanced]: {'Accuracy': 0.9649908406269082, 'Precision': 0.952160309830034, 'Recall': 0.9493856898424946, 'F1': 0.9507631904745923, 'Inference (ms)': 1.592524202588666}
+[02:42:23] INFO — [janela] control_unbalanced BERT FT F1=0.9508
+[02:42:24] INFO — [janela] control_balanced TFIDF+LogReg F1=0.9145
+[02:42:44] INFO — CNN_tw_control_balanced ep1: trL=0.4297 trA=0.8506 vlL=0.3305 vlA=0.9308
+[02:42:45] INFO — CNN_tw_control_balanced ep2: trL=0.3347 trA=0.9265 vlL=0.3227 vlA=0.9325
+[02:42:46] INFO — CNN_tw_control_balanced ep3: trL=0.3162 trA=0.9408 vlL=0.3212 vlA=0.9238
+[02:42:47] INFO — CNN_tw_control_balanced ep4: trL=0.2919 trA=0.9562 vlL=0.3043 vlA=0.9448
+[02:42:48] INFO — CNN_tw_control_balanced ep5: trL=0.2759 trA=0.9649 vlL=0.3050 vlA=0.9483
+[02:42:48] INFO — CNN_tw_control_balanced ep6: trL=0.2571 trA=0.9767 vlL=0.3052 vlA=0.9457
+[02:42:49] INFO — CNN_tw_control_balanced ep7: trL=0.2443 trA=0.9845 vlL=0.3025 vlA=0.9430
+[02:42:50] INFO — CNN_tw_control_balanced ep8: trL=0.2371 trA=0.9869 vlL=0.3039 vlA=0.9360
+[02:42:51] INFO — CNN_tw_control_balanced ep9: trL=0.2328 trA=0.9889 vlL=0.3553 vlA=0.9141
+[02:42:51] INFO — CNN_tw_control_balanced ep10: trL=0.2286 trA=0.9914 vlL=0.3009 vlA=0.9465
+[02:42:52] INFO — CNN_tw_control_balanced ep11: trL=0.2232 trA=0.9937 vlL=0.3067 vlA=0.9343
+[02:42:53] INFO — CNN_tw_control_balanced ep12: trL=0.2209 trA=0.9951 vlL=0.2960 vlA=0.9483
+[02:42:54] INFO — CNN_tw_control_balanced ep13: trL=0.2176 trA=0.9955 vlL=0.3002 vlA=0.9465
+[02:42:55] INFO — CNN_tw_control_balanced ep14: trL=0.2140 trA=0.9970 vlL=0.2958 vlA=0.9474
+[02:42:55] INFO — CNN_tw_control_balanced ep15: trL=0.2155 trA=0.9959 vlL=0.3232 vlA=0.9387
+[02:42:55] INFO — CNN_tw_control_balanced: Acc=0.9373 F1=0.9373
+[02:42:57] INFO — LSTM_tw_control_balanced ep1: trL=0.3935 trA=0.8796 vlL=0.3570 vlA=0.8983
+[02:42:59] INFO — LSTM_tw_control_balanced ep2: trL=0.3313 trA=0.9251 vlL=0.3701 vlA=0.8940
+[02:43:01] INFO — LSTM_tw_control_balanced ep3: trL=0.3133 trA=0.9375 vlL=0.3237 vlA=0.9220
+[02:43:03] INFO — LSTM_tw_control_balanced ep4: trL=0.2858 trA=0.9522 vlL=0.3083 vlA=0.9316
+[02:43:05] INFO — LSTM_tw_control_balanced ep5: trL=0.2732 trA=0.9607 vlL=0.3164 vlA=0.9316
+[02:43:06] INFO — LSTM_tw_control_balanced ep6: trL=0.2530 trA=0.9735 vlL=0.3090 vlA=0.9351
+[02:43:08] INFO — LSTM_tw_control_balanced ep7: trL=0.2487 trA=0.9758 vlL=0.3148 vlA=0.9404
+[02:43:10] INFO — LSTM_tw_control_balanced ep8: trL=0.2303 trA=0.9854 vlL=0.2991 vlA=0.9430
+[02:43:12] INFO — LSTM_tw_control_balanced ep9: trL=0.2203 trA=0.9916 vlL=0.3019 vlA=0.9483
+[02:43:14] INFO — LSTM_tw_control_balanced ep10: trL=0.2149 trA=0.9949 vlL=0.3004 vlA=0.9483
+[02:43:15] INFO — LSTM_tw_control_balanced ep11: trL=0.2123 trA=0.9954 vlL=0.3094 vlA=0.9422
+[02:43:17] INFO — LSTM_tw_control_balanced ep12: trL=0.2102 trA=0.9964 vlL=0.3142 vlA=0.9404
+[02:43:19] INFO — LSTM_tw_control_balanced ep13: trL=0.2091 trA=0.9969 vlL=0.3127 vlA=0.9448
+[02:43:19] INFO — LSTM_tw_control_balanced: early stop ep 13
+[02:43:19] INFO — LSTM_tw_control_balanced: Acc=0.9435 F1=0.9435
+[02:43:19] INFO — [janela] control_balanced Ens2 F1=0.9457
+[02:43:39] INFO — BERT ep1: trL=0.3976 vlL=0.3284
+[02:43:58] INFO — BERT ep2: trL=0.3228 vlL=0.3215
+[02:44:17] INFO — BERT ep3: trL=0.2970 vlL=0.3103
+[02:44:36] INFO — BERT ep4: trL=0.2807 vlL=0.2983
+[02:44:55] INFO — BERT ep5: trL=0.2665 vlL=0.2980
+[02:45:13] INFO — BERT ep6: trL=0.2582 vlL=0.2928
+[02:45:32] INFO — BERT ep7: trL=0.2463 vlL=0.2926
+[02:45:51] INFO — BERT ep8: trL=0.2377 vlL=0.2990
+[02:46:10] INFO — BERT ep9: trL=0.2326 vlL=0.2887
+[02:46:29] INFO — BERT ep10: trL=0.2239 vlL=0.2974
+[02:46:32] INFO — BERTimbau FT [tw:control_balanced]: {'Accuracy': 0.9500438212094654, 'Precision': 0.9502776272762554, 'Recall': 0.9500438212094654, 'F1': 0.9500373354474723, 'Inference (ms)': 1.5952620560615132}
+[02:46:32] INFO — [janela] control_balanced BERT FT F1=0.9500
+[02:46:32] INFO — Tabela salva: 26_temporal_window.csv

@@ -1,0 +1,16 @@
+condicao,modelo,N_treino,N_teste,Accuracy,F1,obs
+full_official,TFIDF+LogReg,36645,10471,0.9321,0.9321,
+full_official,Ens2 (CNN+LSTM),36645,10471,0.9611,0.9611,cache RESULTS
+full_official,BERTimbau FT,36645,10471,0.9621,0.9621,cache RESULTS
+window_unbalanced,TFIDF+LogReg,17192,4913,0.9159,0.869,
+window_unbalanced,Ens2 (CNN+LSTM),17192,4913,0.956,0.9379,
+window_unbalanced,BERTimbau FT,17192,4913,0.9621,0.9463,
+window_balanced,TFIDF+LogReg,7987,2282,0.9071,0.9071,
+window_balanced,Ens2 (CNN+LSTM),7987,2282,0.9448,0.9448,
+window_balanced,BERTimbau FT,7987,2282,0.9514,0.9514,
+control_unbalanced,TFIDF+LogReg,17192,4913,0.9286,0.8914,
+control_unbalanced,Ens2 (CNN+LSTM),17192,4913,0.9585,0.9409,
+control_unbalanced,BERTimbau FT,17192,4913,0.965,0.9508,
+control_balanced,TFIDF+LogReg,7987,2282,0.9145,0.9145,
+control_balanced,Ens2 (CNN+LSTM),7987,2282,0.9457,0.9457,
+control_balanced,BERTimbau FT,7987,2282,0.95,0.95,

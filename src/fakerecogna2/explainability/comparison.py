@@ -52,8 +52,8 @@ def compare_xai_for_examples(
         text = X_test[idx]
         true_cls = int(y_test[idx])
         # Classe-alvo do IG = predição do PRÓPRIO BERTimbau FT (não a do
-        # modelo que selecionou os alvos, ex.: Ens3) — correção da auditoria
-        # de 2026-08; inócuo em células de acerto, relevante para FP/FN.
+        # modelo que selecionou os alvos, ex.: Ens3) — correção de 2026-08;
+        # inócuo em células de acerto, relevante para FP/FN.
         pred_cls = _bert_predict(bert_clf, tokenizer, text, device)
 
         ig_tokens, ig_scores = compute_integrated_gradients(

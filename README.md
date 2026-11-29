@@ -1,15 +1,16 @@
 # Detecção de fake news em português brasileiro: generalização, atalhos e robustez
 
-Artefato de reprodutibilidade da qualificação de mestrado do autor e da
-dissertação de mestrado em andamento sobre detecção de fake news em português
+Artefato de reprodutibilidade da dissertação de mestrado do autor (versão de
+defesa, Centro Universitário FEI) sobre detecção de fake news em português
 brasileiro com o dataset
 [FakeRecogna 2.0](https://huggingface.co/datasets/recogna-nlp/fakerecogna2-abstrativa).
-Parte dos resultados foi sistematizada em artigo **aceito para publicação no
-ENIAC 2026** (Silva & Bianchi; a publicar nos anais). O repositório implementa, de ponta a ponta, o
+Parte dos resultados foi publicada nos **anais do ENIAC 2026** (Silva & Bianchi,
+2026, p. 503-514). O repositório implementa, de ponta a ponta, o
 protocolo experimental completo: carregamento e auditoria de dados,
 pré-processamento, extração de features, treinamento de 17 configurações de
 modelo, avaliação estatística robusta, explicabilidade (XAI), robustez a
-perturbações, avaliação cross-dataset e, como eixo auxiliar, métricas de
+perturbações, avaliação cross-dataset, experimentos que removem uma
+regularidade do corpus por vez e, como eixo auxiliar, métricas de
 custo computacional (latência e memória), com geração automática de tabelas,
 figuras e relatório consolidado.
 
@@ -52,32 +53,34 @@ Para isso, o experimento combina três frentes:
 
 1. Medição cuidadosa do desempenho IID, com intervalos de confiança e testes de
    significância pareados, para 17 configurações de modelo.
-2. Diagnóstico de robustez e de generalização: splits por fonte, temporais e
-   anti-viés (categoria por período), avaliação cross-dataset com outro corpus,
-   e perturbações adversariais.
-3. Interpretabilidade: explicações locais (LIME, Integrated Gradients, Attention
-   Rollout) cruzadas com a análise de erros, para verificar se os modelos se
-   apoiam em pistas de conteúdo ou em marcas de origem e metatexto.
+2. Generalização: avaliação entre corpora nos dois sentidos (FakeRecogna 2.0 e
+   Fake.Br Corpus), splits por fonte, temporais e anti-viés (categoria por
+   período) e perturbações adversariais.
+3. Mecanismos: experimentos que removem uma regularidade do corpus por vez
+   (janela temporal, resumo das duas classes, mascaramento das pistas temporais
+   e dos nomes), sondas de atalho, auditoria lexical, auditoria de sobreposição
+   entre as versões Abstrativa e Extrativa e concordância entre três métodos de
+   explicabilidade (LIME, Integrated Gradients, Attention Rollout).
 
 ## 2. Relação com o mestrado e o artigo
 
-Este código é o artefato de reprodutibilidade da qualificação de mestrado do
-autor, concluída em agosto de 2026, e parte da dissertação de mestrado em
-andamento. Parte dos resultados foi sistematizada em artigo aceito para
-publicação no ENIAC 2026, sobre lacunas de generalização e
-aprendizado por atalho em detecção de fake news em português brasileiro. O
+Este código é o artefato de reprodutibilidade da dissertação de mestrado do
+autor (versão de defesa), que passou pela qualificação em 24 de setembro de
+2026. Parte dos resultados foi publicada nos anais do ENIAC 2026, sobre lacunas
+de generalização e aprendizado por atalho em detecção de fake news em português
+brasileiro. O
 repositório foi organizado para que um avaliador, parecerista ou pesquisador
 externo consiga reproduzir todos os experimentos relatados, inspecionar as
 decisões metodológicas e auditar os artefatos gerados.
 
-Nota: as métricas e figuras versionadas em `outputs/` correspondem à versão
-final dos experimentos (agosto/2026), que incorpora as correções realizadas
-durante a revisão do ENIAC 2026: alinhamento canônico de rótulos no
-cross-dataset (fixado antes de qualquer predição, sem inversão automática),
-isolamento do backbone BERTimbau nas avaliações a jusante do fine-tuning,
-reexecução limpa da avaliação cross-dataset nas duas direções e as novas
-sondas de atalho. O histórico dessas mudanças está descrito em
-`docs/experiment_overview.md` (seção "Atualizações de agosto/2026").
+Nota: os números da dissertação vêm dos arquivos de `outputs/freeze/`,
+congelados em setembro e novembro de 2026 (ver a seção 11). O Apêndice A da
+dissertação indica o arquivo de origem de cada tabela, figura e número. As
+pastas `outputs/metrics/` e `outputs/figures/` não são versionadas: recebem as
+saídas de quem rodar os scripts. As mudanças de código de agosto de 2026
+(alinhamento de rótulos fixado de antemão na avaliação entre corpora,
+isolamento do codificador do BERTimbau e sementes independentes) estão em
+`docs/experiment_overview.md`, junto com os números principais.
 
 ## 3. A tarefa de classificação
 
@@ -102,8 +105,8 @@ mais accuracy), de modo a não favorecer a classe majoritária.
 - Origem: Hugging Face Hub, id `recogna-nlp/fakerecogna2-abstrativa` (template
   `recogna-nlp/fakerecogna2-{variant}` em `configs/config.yaml`). Baixado
   automaticamente na primeira execução.
-- A variante `abstrativa` é usada como dataset principal; a `extrativa` é
-  carregada opcionalmente como controle (ablação C).
+- A variante `abstrativa` é usada como dataset principal; a `extrativa` entra
+  na auditoria de sobreposição entre versões (scripts 22 e 27) e na ablação C.
 - Carregamento (`src/fakerecogna2/data/loading.py`): concatena todos os splits
   do Hub, normaliza o schema para as colunas canônicas (`text`, `title`,
   `category`, `author`, `date`, `url`, `label`), deriva `source` a partir do
@@ -112,7 +115,7 @@ mais accuracy), de modo a não favorecer a classe majoritária.
   near-duplicate via MinHashLSH (`datasketch`), com shingles de 5 caracteres,
   `num_perm=128` e limiar de Jaccard 0.85.
 
-**Dataset cross-dataset: Fake.br-Corpus (opcional).**
+**Dataset da avaliação entre corpora: Fake.Br Corpus (opcional).**
 
 - Usado apenas na avaliação cross-dataset. Fonte:
   [github.com/roneysco/Fake.br-Corpus](https://github.com/roneysco/Fake.br-Corpus).
@@ -123,28 +126,35 @@ mais accuracy), de modo a não favorecer a classe majoritária.
   evitando viés de comprimento).
 
 Os diretórios `data/raw`, `data/processed`, `data/interim` e `data/external` são
-caches locais e estão no `.gitignore`. O repositório não distribui os dados; o
-FakeRecogna 2.0 é baixado do Hub e o Fake.br-Corpus precisa ser obtido à parte.
+caches locais e estão no `.gitignore`. O repositório não distribui os corpora:
+o FakeRecogna 2.0 é baixado do Hub e o Fake.Br Corpus precisa ser obtido à
+parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
+(ver a seção 18).
 
 ## 5. Estrutura do repositório
 
 ```
 .
 ├── README.md                       documentação principal (este arquivo)
-├── pyproject.toml, requirements.txt, .gitignore
+├── CITATION.cff, LICENSE
+├── pyproject.toml, requirements.txt, .gitignore, .gitattributes
 ├── configs/config.yaml             parâmetros centralizados (seeds, splits, hparams, paths)
 ├── data/{raw,processed,interim}    caches locais de dados (gitignored)
 │   └── external/                   datasets externos (Fake.br-Corpus)
-├── docs/experiment_overview.md     visão geral textual do pipeline
+├── docs/experiment_overview.md     visão geral do pipeline, dos experimentos e dos números
 ├── notebooks/demo.ipynb            tour curto da API (cerca de 5 min, sem treino pesado)
-├── outputs/                        artefatos de resultados versionados e saídas regeneráveis
-│   ├── metrics/                    CSVs centrais usados na qualificação + novas métricas do pipeline
-│   ├── figures/                    figuras centrais usadas na qualificação + novas figuras do pipeline
+├── outputs/
+│   ├── freeze/                     insumos e resultados congelados (versionados; origem dos números da dissertação)
+│   │   ├── banca_2026-09/          tabelas, respostas por notícia e figuras dos experimentos da versão de defesa
+│   │   ├── metrics/                cópia das tabelas do run_all.py usadas na dissertação, com conferência SHA-256
+│   │   └── logs/                   registros de execução citados no Apêndice A da dissertação
+│   ├── metrics/                    saídas de execução (não versionadas)
+│   ├── figures/                    figuras de execução (não versionadas)
 │   ├── logs/                       logs locais de execução (não versionados)
-│   ├── models/                     modelos treinados (não versionados)
+│   ├── models/                     pesos gravados pelo script 20 (não versionados)
 │   ├── explanations/              reservado para artefatos de XAI
 │   └── .cache/                     results.json e results_multiseed.json (PersistentDict)
-├── scripts/                        19 executáveis numerados + 2 helpers
+├── scripts/                        33 executáveis numerados (00 a 32), run_all.py, 2 helpers e run_fechamento.ps1
 │   ├── 00_validate_environment.py  valida imports, GPU e modelo spaCy
 │   ├── 01_prepare_data.py          carregamento, integridade, preprocessing, splits
 │   ├── 02_preprocess_text.py       EDA lexical + embeddings BERTimbau + TF-IDF
@@ -164,7 +174,22 @@ FakeRecogna 2.0 é baixado do Hub e o Fake.br-Corpus precisa ser obtido à parte
 │   ├── 16_shortcut_probes.py       sondas de atalho (LogReg em comprimento/top-K/metadados)
 │   ├── 17_cross_dataset_inverse.py cross-dataset inverso (Fake.br -> FakeRecogna), standalone
 │   ├── 18_cross_dataset_direct_clean.py  cross-dataset direto do Ens3 com backbone intocado
+│   ├── 19_freeze_artifacts.py      congela os insumos em outputs/freeze/
+│   ├── 20_bert_ft_clean_multiseed.py  BERTimbau ajustado com sementes independentes; avaliação no Fake.Br Corpus
+│   ├── 21_xai_triangulation.py     concordância entre LIME, Integrated Gradients e Attention Rollout
+│   ├── 22_version_leakage_audit.py auditoria de sobreposição entre as versões Abstrativa e Extrativa
+│   ├── 23_temporal_window.py       janela temporal (2020 e 2021) e amostra de controle
+│   ├── 24_temporal_masking.py      mascaramento das pistas temporais
+│   ├── 25_symmetric_summarization.py  resumo das duas classes (TextRank)
+│   ├── 26_qualitative_examples.py  notícias que mudam com o mascaramento; contexto das palavras do LIME
+│   ├── 27_extrativa_clean_eval.py  classificadores na Extrativa, por conjunto da notícia correspondente
+│   ├── 28_corpus_samples.py        amostras dos dois corpora (Apêndice C da dissertação)
+│   ├── 29_entity_masking.py        mascaramento dos nomes de pessoas, organizações e locais
+│   ├── 30_direct_fakebr_ens2_baseline.py  ensemble CNN+LSTM e regressão logística no Fake.Br Corpus
+│   ├── 31_publications_query.py    contagem anual de publicações (OpenAlex e outras bases)
+│   ├── 32_figures_defesa.py        figuras da dissertação
 │   ├── run_all.py                  pipeline completo em um único processo
+│   ├── run_fechamento.ps1          executa em sequência os scripts 19, 27, 20, 17 e 21
 │   ├── _pipeline.py                helpers de setup (não executável)
 │   └── _training.py                helpers de treino (não executável)
 ├── src/fakerecogna2/               pacote Python instalável
@@ -172,22 +197,24 @@ FakeRecogna 2.0 é baixado do Hub e o Fake.br-Corpus precisa ser obtido à parte
 │   ├── _context.py                 dataclass ExperimentContext (estado compartilhado)
 │   ├── config.py                   constantes lidas de config.yaml (SEED, MAX_LEN, paths, ...)
 │   ├── data/                       loading, integrity_checks, splits, anti_bias_splits,
-│   │                               fakebr_loader, pipeline
-│   ├── preprocessing/              text_cleaning, paraphrasing, equalizer, pipeline
+│   │                               fakebr_loader, version_leakage, pipeline
+│   ├── preprocessing/              text_cleaning, paraphrasing, equalizer, temporal_masking,
+│   │                               entity_masking, pipeline
 │   ├── features/                   embeddings (BERTimbau), dataloaders, vectorization, streaming
 │   ├── models/                     baselines, neural_models, training, ensembles,
-│   │                               bertimbau_finetune, plm_finetune
+│   │                               bertimbau_finetune, plm_finetune, shortcut_probes
 │   ├── evaluation/                 metrics, bootstrap, calibration, cross_validation,
 │   │                               stress_tests, error_analysis, cross_dataset,
-│   │                               confusion_matrices, xai_error_integration, ablations, plots
+│   │                               confusion_matrices, xai_error_integration, ablations, plots,
+│   │                               temporal_window
 │   ├── statistics/                 log_odds (prior de Dirichlet), significance_tests (McNemar + Holm)
 │   ├── explainability/             lime_explainer, integrated_gradients, attention_rollout,
-│   │                               comparison, stability
+│   │                               comparison, stability, triangulation
 │   ├── adversarial/                perturbations, back_translation, runner
 │   ├── deployment/                 benchmarks (latência, VRAM, disco, Pareto, auditoria de parâmetros)
 │   ├── reports/                    consolidated (tabela final, relatório MD e JSON)
 │   └── utils/                      seed, logging_utils, io_utils (PersistentDict), memory
-└── tests/                          pytest (43 testes, cerca de 7 s, offline e sem GPU)
+└── tests/                          pytest (59 testes, cerca de 12 s, offline e sem GPU)
 ```
 
 ### Arquitetura em uma frase
@@ -238,7 +265,21 @@ consistente. Para reproduzir o experimento inteiro sem retrabalho, use o
 | `15_xai_error_integration.py` | Relatório standalone cruzando XAI e erros | CSVs de XAI e de erros já gerados | `xai_err_consolidated_standalone.md` |
 | `16_shortcut_probes.py` | Sondas de atalho: LogReg usando apenas nº de tokens, top-K termos (log-odds do treino) ou metadados | nenhum | `23_shortcut_probes`, `23_test_support_by_year` |
 | `17_cross_dataset_inverse.py` | Cross-dataset inverso (treina no Fake.br, avalia no FakeRecogna), standalone com backbone limpo | Fake.br-Corpus local | `17_cross_dataset_inverse_ood`, `cm_ood_inverse_*` |
-| `18_cross_dataset_direct_clean.py` | Reexecução da direção direta do Ens3 com backbone intocado (regrava só linhas/CMs do Ens3) | Fake.br-Corpus local | `17_cross_dataset_ood` (linhas Ens3), `cm_ood_ens3_*` |
+| `18_cross_dataset_direct_clean.py` | Reexecução da direção direta do Ens3 com backbone intocado (regrava só linhas/CMs do Ens3) | Fake.br-Corpus local; tabelas do `08` ou do `run_all.py` | `17_cross_dataset_ood` (linhas Ens3), `cm_ood_ens3_*` |
+| `19_freeze_artifacts.py` | Congela os insumos: posições das partições, impressão digital de cada texto, versões do ambiente, revisão do corpus, sobreposição entre corpora | git e rede (revisão no Hugging Face) | `outputs/freeze/` (regrava os arquivos) |
+| `20_bert_ft_clean_multiseed.py` | BERTimbau ajustado com sementes independentes (42 e 7) e avaliação do FakeRecogna 2.0 para o Fake.Br Corpus e para a Extrativa inteira | Fake.br-Corpus local; tabelas do `08` ou do `run_all.py` | `bertimbau_ft_multiseed`, `17_cross_dataset_ood` (linhas do BERTimbau), `17_calibration_ood_direct_bert`, `cm_ood_bertimbau_ft_*`, `preds_bert_ft_clean_*`; pesos em `outputs/models/` |
+| `21_xai_triangulation.py` | Concordância entre LIME, Integrated Gradients e Attention Rollout (Jaccard entre as listas de vinte palavras) | pesos gravados pelo `20` | `24_xai_triangulation_{summary,per_example,top_tokens}` |
+| `22_version_leakage_audit.py` | Auditoria de sobreposição entre as versões Abstrativa e Extrativa; classe por ano no corpus inteiro | nenhum (CPU) | `25_version_leakage_*`, `25_class_by_year_full`, `outputs/freeze/extrativa_eval_flags.csv` |
+| `23_temporal_window.py` | Janela temporal (2020 e 2021) e amostra de controle, desbalanceadas e balanceadas | nenhum | `26_temporal_window`, `26_temporal_window_conditions`, `preds_temporal_window_*` |
+| `24_temporal_masking.py` | Mascaramento das pistas temporais (sensibilidade e retreino) | nenhum | `27_temporal_masking`, `27_temporal_masking_coverage`, `preds_temporal_masking` |
+| `25_symmetric_summarization.py` | Resumo das duas classes: as notícias falsas também passam por TextRank | nenhum | `28_symmetric_summarization`, `28_symmetric_summarization_lengths`, `preds_symmetric_summarization` |
+| `26_qualitative_examples.py` | Notícias que mudam de classificação com o mascaramento e contexto das palavras apontadas pelo LIME | respostas gravadas pelo `24` (CPU) | `x12_flips_masking`, `x12_token_context`, `x12_token_frequency` (em `outputs/freeze/banca_2026-09/`) |
+| `27_extrativa_clean_eval.py` | Classificadores principais na Extrativa, separada pelo conjunto da partição principal em que está a notícia correspondente | `outputs/freeze/extrativa_eval_flags.csv` (do `22`) | `29_extrativa_clean_eval`, `preds_extrativa_clean_eval` |
+| `28_corpus_samples.py` | Amostras dos dois corpora (Apêndice C da dissertação) e contagem das fórmulas de checagem | Fake.br-Corpus local (CPU) | `outputs/freeze/banca_2026-09/apendice_c_amostras.csv` |
+| `29_entity_masking.py` | Mascaramento dos nomes de pessoas, organizações e locais (spaCy), com sensibilidade e retreino | modelo spaCy `pt_core_news_sm` | `30_entity_masking`, `30_entity_masking_coverage`, `preds_entity_masking` |
+| `30_direct_fakebr_ens2_baseline.py` | *Ensemble* CNN+LSTM e regressão logística do FakeRecogna 2.0 para o Fake.Br Corpus, com calibração | Fake.br-Corpus local | `31_direct_fakebr_ens2_baseline`, `31_calibration_ood_direct_ens2_baseline`, `cm_ood_{ens2,tfidf_logreg}_fakebr_*`, `preds_direct_fakebr_ens2_baseline` |
+| `31_publications_query.py` | Contagem anual de publicações sobre fake news em português (OpenAlex, Crossref, Semantic Scholar, DBLP, arXiv) | rede; e-mail de contato opcional em `FAKERECOGNA_CONTACT_EMAIL` | `publicacoes_por_ano`, `publicacoes_consulta.json` (em `outputs/freeze/banca_2026-09/`) |
+| `32_figures_defesa.py` | Figuras da dissertação, a partir dos arquivos congelados | nenhum (CPU) | `outputs/figures/defesa/` e cópia em `outputs/freeze/banca_2026-09/figuras/` |
 | `run_all.py` | Pipeline completo em um processo | nenhum | todas as saídas acima |
 
 Diferenças importantes entre os scripts isolados e o `run_all.py` estão
@@ -248,8 +289,10 @@ documentadas nas docstrings de cada script. As mais relevantes:
   fonte, temporal e anti-viés rodam somente no `run_all.py` (etapas 8b a 8d).
 - `08_cross_dataset.py` faz apenas a direção direta (FakeRecogna para Fake.br); a
   direção inversa fica no `run_all.py` (etapa 10b) ou no standalone
-  `17_cross_dataset_inverse.py`. Os números oficiais de cross-dataset foram
-  gerados pelos standalones `17` e `18` (backbone limpo).
+  `17_cross_dataset_inverse.py`. Os números da avaliação entre corpora na
+  dissertação vêm dos scripts `20` (BERTimbau ajustado), `30` (*ensemble*
+  CNN+LSTM e regressão logística) e `17` (sentido inverso); o `18` dá o
+  *ensemble* de três redes na Extrativa inteira.
 - `10_plm_finetune.py` usa uma seed quando rodado isolado; o `run_all.py` roda
   multi-seed via `--trans-seeds`.
 - `12_deployment_metrics.py`, rodado isolado, não treina o baseline TF-IDF + MLP,
@@ -271,6 +314,7 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e .
 python -m spacy download pt_core_news_sm
+python -m nltk.downloader stopwords rslp
 ```
 
 ```bash
@@ -279,12 +323,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -e .
 python -m spacy download pt_core_news_sm
+python -m nltk.downloader stopwords rslp
 ```
 
 O `pip install -e .` instala o pacote `fakerecogna2` em modo editável (a partir
 de `src/`) e todas as dependências declaradas em `pyproject.toml`. O modelo
-spaCy `pt_core_news_sm` precisa ser baixado à parte (não é uma dependência pip
-comum). Ferramentas de desenvolvimento (pytest e ruff) podem ser instaladas
+spaCy `pt_core_news_sm` e os dados `stopwords` e `rslp` do NLTK precisam ser
+baixados à parte (não são dependências pip comuns). Ferramentas de desenvolvimento (pytest e ruff) podem ser instaladas
 com `pip install -e .[dev]`. Em seguida, valide o ambiente:
 
 ```powershell
@@ -342,6 +387,22 @@ Atenção: rodar `14_generate_report.py` ou `15_xai_error_integration.py` sem te
 gerado os CSVs de entrada produz relatórios parciais (campos ausentes são
 marcados como tal, sem erro). Para um relatório completo, prefira o `run_all.py`.
 
+**Experimentos da versão de defesa (scripts 16 a 32).** Rode da raiz do
+repositório, porque os caminhos de `configs/config.yaml` são relativos. Há
+quatro dependências entre eles:
+
+- `18` e `20` acrescentam as suas linhas às tabelas da avaliação entre corpora
+  gravadas pelo `08` ou pelo `run_all.py`; rode um dos dois antes;
+- `21` usa os pesos gravados pelo `20`;
+- `27` usa `outputs/freeze/extrativa_eval_flags.csv`, gravado pelo `22`;
+- `26` usa as respostas gravadas pelo `24`.
+
+Os scripts gravam em `outputs/metrics/`. As cópias em `outputs/freeze/` foram
+feitas à parte, salvo nos scripts `19`, `22`, `26`, `28`, `31` e `32`, que
+gravam direto lá: rodá-los regrava arquivos congelados (o `git diff` mostra o
+que mudou). O `run_fechamento.ps1` executa em sequência os scripts 19, 27, 20,
+17 e 21, com um registro por etapa e um resumo no fim.
+
 ## 10. Como reproduzir os experimentos
 
 ```powershell
@@ -361,7 +422,9 @@ Flags do `run_all.py`: `--quick`, `--skip-plm`, `--skip-bt`, `--skip-cross`,
 `--epochs`, `--trans-seeds`.
 
 Para gerar uma etapa específica (métricas, matrizes de confusão, calibração,
-XAI, etc.), use o script numerado correspondente; todos aceitam `--help`:
+XAI, etc.), use o script numerado correspondente. Os scripts com opções
+aceitam `--help`; `00`, `03`, `15` e `32` não leem opções e, chamados com
+`--help`, rodam por inteiro:
 
 ```powershell
 python scripts/05_evaluate_models.py --help
@@ -378,13 +441,40 @@ e `outputs/.cache/results_multiseed.json` ou defina a variável de ambiente
 Os artefatos são roteados por três funções utilitárias
 (`src/fakerecogna2/utils/io_utils.py`): `save_table` grava CSV em
 `outputs/metrics/`, `save_plot` grava PNG em `outputs/figures/`, e `save_json`
-grava JSON em `outputs/metrics/`. As métricas centrais da qualificação
-(`outputs/metrics/`, 110 CSVs) e as figuras (`outputs/figures/`) estão
-versionadas neste repositório. Modelos treinados, logs pesados, caches e
-dados brutos continuam fora do Git; novos outputs são regenerados ao rodar
-o pipeline.
+grava JSON em `outputs/metrics/`. Essas pastas não são versionadas: recebem
+as saídas de quem rodar o pipeline.
 
-Tabelas e relatórios principais (`outputs/metrics/`):
+**Arquivos congelados (`outputs/freeze/`, versionados).** São a origem dos
+números da dissertação; o Apêndice A dela indica o arquivo de cada tabela,
+figura e número.
+
+- Raiz: insumos gravados pelo script 19 em 29/09/2026 (`freeze_manifest.json`,
+  `split_indices_official.csv`, `dataset_fingerprint.csv`,
+  `partition_distribution.csv`, `overlap_fakerecogna_fakebr.csv`,
+  `checksums_fakebr.csv`, `checksums_metrics.csv`,
+  `requirements.freeze.txt`), `extrativa_eval_flags.csv` (script 22) e
+  `checksums_fakebr_size_normalized.csv` (SHA-256 de cada texto da versão
+  truncada do Fake.Br Corpus, gravado em 28/11/2026).
+- `banca_2026-09/`: tabelas e respostas por notícia dos experimentos da
+  versão de defesa (`preds_*.csv`) e as figuras da dissertação em `figuras/`.
+- `metrics/`: cópia das tabelas do `run_all.py` e dos demais arquivos de
+  origem usados na dissertação, com a conferência das somas SHA-256 em
+  `metrics/_conferencia.csv`.
+- `logs/`: registros de execução citados no Apêndice A.
+
+As somas SHA-256 foram tiradas dos arquivos com o fim de linha do Windows. O
+`.gitattributes` guarda `outputs/freeze/` byte a byte, para que elas confiram
+em qualquer sistema.
+
+Figuras da dissertação (`outputs/freeze/banca_2026-09/figuras/`): Figura 2.1
+`fig_2_1_representacoes.png`; Figura 3.1 `fig_1_1_publicacoes.png`; Figura 4.1
+`fig_4_1_fluxograma.png`; Figura 4.2 `fig_4_2_classe_ano.png`; Figura 4.3
+`fig_4_3_configuracoes.png`; Figura 5.1 `fig_5_1_matrizes_ood.png`; Figura 5.2
+`fig_5_2_controles.png`; Figura 5.3 `fig_5_4_exemplos_mascara.png`. O arquivo
+`fig_5_3_xai_celulas.png` não é usado no texto.
+
+Tabelas e relatórios do pipeline (gravados em `outputs/metrics/`; os usados na
+dissertação têm cópia em `outputs/freeze/metrics/`):
 
 | Artefato | Conteúdo |
 |---|---|
@@ -420,12 +510,12 @@ Relatórios consolidados:
 - `outputs/relatorio_final.md`: narrativa em Markdown reunindo os principais
   resultados.
 - `outputs/resultados.json`: os mesmos números em formato estruturado.
-- `outputs/manifest.txt`: manifesto da execução.
 
 Outros:
 
-- `outputs/models/`: vazio por padrão. Os modelos não são persistidos entre
-  execuções; eles vivem em memória durante o `run_all.py`.
+- `outputs/models/`: não versionado. Os modelos do `run_all.py` vivem em
+  memória durante a execução; o script 20 grava os pesos do BERTimbau ajustado
+  (`bertimbau_ft_clean_seed42.pt`), usados pelo script 21.
 - `outputs/.cache/results.json` e `results_multiseed.json`: dicionários
   auto-persistentes (`PersistentDict`) com as métricas agregadas. São lidos no
   import e regravados a cada escrita.
@@ -487,15 +577,21 @@ As 17 configurações de modelo:
 - [x] Protocolo de avaliação explícito (bootstrap, McNemar com correção de Holm,
   calibração, validação cruzada).
 - [x] Multi-seed com média e desvio para os modelos sensíveis a inicialização.
-- [x] Versões de dependências fixadas em `pyproject.toml` e `requirements.txt`.
+- [x] Limites de versão das dependências em `pyproject.toml` e
+  `requirements.txt`; versões exatas do ambiente usado em
+  `outputs/freeze/requirements.freeze.txt`.
+- [x] Insumos e resultados congelados em `outputs/freeze/`, com as somas SHA-256
+  das tabelas e as respostas de cada classificador para cada notícia nos
+  experimentos da versão de defesa.
 - [x] Pipeline de ponta a ponta em um comando (`run_all.py`).
 - [x] Geração automática de tabelas, figuras e relatório consolidado.
 - [x] Testes automatizados (offline, sem GPU) cobrindo importação, config, API
   de dados, métricas e persistência.
-- [ ] Pesos dos modelos treinados: não são versionados nem persistidos entre
-  execuções (reproduzíveis ao rodar o pipeline).
-- [ ] Dados: não são versionados (FakeRecogna 2.0 vem do Hugging Face; o
-  Fake.br-Corpus precisa ser baixado à parte).
+- [ ] Pesos dos modelos treinados: não são versionados (o script 20 grava os
+  do BERTimbau ajustado em `outputs/models/`; os demais são reproduzíveis ao
+  rodar o pipeline).
+- [ ] Dados: os corpora não são versionados (FakeRecogna 2.0 vem do Hugging
+  Face; o Fake.Br Corpus precisa ser baixado à parte).
 - [ ] Determinismo absoluto em GPU: pequenas variações numéricas entre hardwares
   e versões de CUDA/cuDNN são possíveis mesmo com seeds fixas.
 
@@ -530,6 +626,13 @@ As 17 configurações de modelo:
   pacote instalado; alternativamente, defina `PYTHONPATH` apontando para `src/`.
 - **`spaCy pt_core_news_sm AUSENTE`.** Rode
   `python -m spacy download pt_core_news_sm`.
+- **`LookupError` do NLTK (`stopwords` ou `rslp`).** Rode
+  `python -m nltk.downloader stopwords rslp`; sem os dados, o pacote tenta
+  baixá-los na primeira chamada.
+- **Código de saída -1073740791 no Windows.** Com a saída redirecionada,
+  scripts que usam CUDA podem terminar com esse código depois de gravar todas
+  as saídas. Os scripts 17, 20, 21, 23, 24, 25, 27, 29 e 30 terminam por
+  `os._exit`, que preserva o código real.
 - **Caracteres quebrados no terminal Windows.** O pacote reconfigura a saída
   para UTF-8 ao importar. Para reforçar, defina
   `$env:PYTHONIOENCODING = "utf-8"` antes de rodar.
@@ -558,36 +661,47 @@ As 17 configurações de modelo:
 pytest tests/ -v
 ```
 
-São 43 testes que rodam offline, sem GPU, em cerca de 7 segundos. Cobrem:
+São 59 testes que rodam offline, sem GPU, em cerca de 12 segundos. Cobrem:
 importabilidade dos subpacotes, carregamento de `config.py`, instanciação do
 `ExperimentContext`, funções da API de `data/` com DataFrames sintéticos,
-métricas básicas (`standard_report`), as sondas de atalho (dados sintéticos)
-e a persistência do `PersistentDict`. Os
+métricas básicas (`standard_report`), as sondas de atalho, os mascaramentos das
+pistas temporais e dos nomes, a janela temporal, a auditoria de sobreposição
+entre versões (dados sintéticos) e a persistência do `PersistentDict`. Três
+testes precisam dos dados `stopwords` do NLTK (ver a seção 7). Os
 dois testes que abrem subprocessos exigem o pacote instalado (`pip install -e .`)
 ou `PYTHONPATH` apontando para `src/`.
 
 ## 17. Citação acadêmica
 
-O artigo associado foi **aceito para publicação no ENIAC 2026** (Encontro
-Nacional de Inteligência Artificial e Computacional). Enquanto os anais não
-são publicados, cite como aceito/a publicar:
+O artigo associado foi publicado nos anais do ENIAC 2026 (Encontro Nacional de
+Inteligência Artificial e Computacional):
 
 > SILVA, Guilherme O.; BIANCHI, Reinaldo A. C. Desempenho alto, generalização
 > frágil: lacunas de generalização e aprendizado por atalho em detecção de
-> fake news em português brasileiro. In: Anais do Encontro Nacional de
-> Inteligência Artificial e Computacional (ENIAC 2026). SBC, 2026. Aceito
-> para publicação.
+> fake news em português brasileiro. In: ENCONTRO NACIONAL DE INTELIGÊNCIA
+> ARTIFICIAL E COMPUTACIONAL (ENIAC), 23., 2026, Cuiabá. Anais [...]. Porto
+> Alegre: Sociedade Brasileira de Computação, 2026. p. 503-514. DOI:
+> https://doi.org/10.5753/eniac.2026.30035.
 
-Para citar o software, use o `CITATION.cff` deste repositório. Após a
-publicação nos anais, a referência definitiva (páginas/DOI) será atualizada
-aqui.
+Para citar o software, use o `CITATION.cff` deste repositório.
 
 ## 18. Licença e uso acadêmico
 
-Distribuído sob a licença MIT (ver `LICENSE`). O uso para fins
+O código é distribuído sob a licença MIT (ver `LICENSE`). O uso para fins
 acadêmicos e de pesquisa é livre; ao reutilizar, mantenha a atribuição e cite o
-trabalho associado. Os datasets têm licenças próprias: consulte os termos do
-FakeRecogna 2.0 (Hugging Face) e do Fake.br-Corpus em suas respectivas fontes.
+trabalho associado.
+
+Os corpora têm condições próprias. O FakeRecogna 2.0 é distribuído sob a
+licença MIT no Hugging Face, e os autores do Fake.Br Corpus pedem a citação dos
+seus artigos (Monteiro et al., PROPOR 2018; Silva et al., Expert Systems with
+Applications, 2020). Alguns arquivos congelados trazem títulos e trechos curtos
+de notícias dos dois corpora: `outputs/freeze/extrativa_eval_flags.csv`
+(títulos de notícias verdadeiras do FakeRecogna 2.0, usados como chave de
+correspondência), `outputs/freeze/banca_2026-09/x12_*.csv` e
+`apendice_c_amostras.csv` (trechos de até 420 caracteres) e a Figura 5.3. Esses
+textos pertencem aos veículos e às agências que os publicaram e seguem as
+condições dos corpora de origem; a licença MIT deste repositório cobre o
+código.
 
 ## 19. Autoria e contato
 

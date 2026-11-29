@@ -33,7 +33,7 @@ models:
   bertimbau: "neuralmind/bert-base-portuguese-cased"
   max_len: 200
   # batch_size abastece redes neurais, embeddings, CV e streaming (32).
-  # ATENÇÃO (auditoria experimental §37): o fine-tuning NÃO lê os campos
+  # ATENÇÃO: o fine-tuning NÃO lê os campos
   # abaixo — usa defaults hardcoded nos módulos (lote 16, épocas 10,
   # lr 2e-5, paciência 3; PLMs: 4 épocas/paciência 2, large com lote 8).
   # Mantidos aqui como registro documental do protocolo.
@@ -58,16 +58,16 @@ evaluation:
   cv_folds: 5
 
 dedup:
-  # Parâmetros da deduplicação (centralizados na auditoria §37; valores
-  # idênticos aos defaults históricos — comportamento inalterado).
+  # Parâmetros da deduplicação (centralizados aqui; valores idênticos
+  # aos defaults históricos — comportamento inalterado).
   threshold: 0.85        # limiar Jaccard do MinHashLSH
   num_perm: 128          # permutações do MinHash
   shingle_size: 5        # shingles de caracteres
   min_text_length: 10    # descarta textos pré-processados com <= N chars
 
 explainability:
-  # Parâmetros de XAI (centralizados na auditoria §37; valores idênticos
-  # aos defaults históricos — comportamento inalterado).
+  # Parâmetros de XAI (centralizados aqui; valores idênticos aos
+  # defaults históricos — comportamento inalterado).
   lime_num_samples: 400            # perturbações por explicação (LIME)
   lime_stability_num_samples: 300  # perturbações por execução na estabilidade
   ig_n_steps: 50                   # passos do Integrated Gradients
@@ -84,7 +84,7 @@ adversarial:
   swap_rate: 0.05
   # Tamanhos de amostra para os experimentos adversariais.
   perturb_sample_size: 500     # típos, deleção e swap
-  bt_sample_size: 300          # retrotradução (Cap. 5.8: ampliada de 100 -> 300 para defesa)
+  bt_sample_size: 300          # retrotradução (ampliada de 100 -> 300)
 
 paths:
   artifacts_dir: "outputs"

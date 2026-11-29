@@ -1,0 +1,18 @@
+{
+  "git_commit": "5afa18956e2837484beac5381e9a8cabf39b1d33",
+  "git_dirty": true,
+  "hf_dataset_revision_abstrativa": "0247b2ef7133d77d2dcceecbd4f8e26f40a1a713",
+  "dataset_sha256_abstrativa_posdedup": "32b8b47b478048df5133f6870d937cb4a8f9559ef594ec988c1d44c67758706b",
+  "n_amostras_posdedup": 52352,
+  "splits": {
+    "train": 36645,
+    "val": 5236,
+    "test": 10471
+  },
+  "seed": 42,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.11.0+cu128",
+  "cuda_disponivel": true,
+  "cuda_device": "NVIDIA GeForce RTX 5080"
+}

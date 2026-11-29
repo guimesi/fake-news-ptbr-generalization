@@ -1,0 +1,17 @@
+classe,label,tipo,n_docs,docs_com_pista,pct
+verdadeira,0,dia da semana,26229,7284,27.8
+verdadeira,0,deitico,26229,5429,20.7
+verdadeira,0,mes (nome),26229,7197,27.4
+verdadeira,0,ano numerico,26229,4449,17.0
+verdadeira,0,data numerica,26229,658,2.5
+verdadeira,0,data por extenso,26229,2995,11.4
+verdadeira,0,hora,26229,1172,4.5
+verdadeira,0,qualquer,26229,17360,66.2
+falsa,1,dia da semana,26147,1515,5.8
+falsa,1,deitico,26147,1786,6.8
+falsa,1,mes (nome),26147,5115,19.6
+falsa,1,ano numerico,26147,5792,22.2
+falsa,1,data numerica,26147,773,3.0
+falsa,1,data por extenso,26147,2208,8.4
+falsa,1,hora,26147,200,0.8
+falsa,1,qualquer,26147,9770,37.4

@@ -139,13 +139,16 @@ def evaluate_on_external_corpus(
         "N": len(y_ext),
         "model": model_name,
         # Verificação de sanidade de polaridade (registro auditável; nunca
-        # altera as predições). Ver Seção 4.7 da dissertação.
+        # altera as predições).
         "polarity_alert": polarity_alert,
         "polarity_acc_direct": polarity_acc_direct,
         "polarity_acc_flipped": polarity_acc_flipped,
-        # Predicoes para gerar matriz de confusao downstream (Cap. 5.6).
+        # Predicoes para gerar matriz de confusao downstream.
         "y_true": y_ext,
         "y_pred": yp,
+        # Probabilidades (quando predict_fn as fornece): insumo da calibração
+        # e confiança sob mudança de distribuição.
+        "y_probs": preds if preds.ndim == 2 else None,
     }
     log.info(
         f'[OOD] {metrics["model"]}: N={metrics["N"]} '
@@ -171,7 +174,7 @@ def train_on_fakebr_eval_main(
     """Cross-dataset INVERSO: treina Ens2(CNN+LSTM) + BERTimbau FT no Fake.br
     e avalia no test set principal (FakeRecogna abstrativa).
 
-    Atende Cap. 4.E (cross-dataset bidirecional). Salva CSV
+    Direção inversa do cross-dataset bidirecional. Salva CSV
     `17_cross_dataset_inverse_ood.csv` + CM correspondentes.
 
     Args:
@@ -223,16 +226,23 @@ def train_on_fakebr_eval_main(
     Xtr, Xtmp, ytr, ytmp = train_test_split(
         Xfbr, yfbr, test_size=0.30, stratify=yfbr, random_state=seed,
     )
-    Xvl, _Xte_fbr, yvl, _yte_fbr = train_test_split(
+    Xvl, Xte_fbr, yvl, yte_fbr = train_test_split(
         Xtmp, ytmp, test_size=2 / 3, stratify=ytmp, random_state=seed,
     )
 
     # 3) Extrai embeddings com o BERTimbau (mesmo backbone usado no FakeRecogna)
-    log.info(f"[cross-inv] Extraindo embeddings Fake.br Tr={len(Xtr)} Vl={len(Xvl)} TeMain={len(X_main_test)}")
+    log.info(
+        f"[cross-inv] Extraindo embeddings Fake.br Tr={len(Xtr)} Vl={len(Xvl)} "
+        f"TeFbr={len(Xte_fbr)} TeMain={len(X_main_test)}"
+    )
     e_tr = extractor.extract_token_embs(Xtr)
     e_vl = extractor.extract_token_embs(Xvl)
     e_te = extractor.extract_token_embs(list(X_main_test))
     ld_tr, ld_vl, ld_te = make_loaders(e_tr, e_vl, e_te, ytr, yvl, y_main_test)
+    # Fatia interna de teste do Fake.br (baseline in-domain da direção
+    # inversa; antes era computada e descartada).
+    e_te_fbr = extractor.extract_token_embs(Xte_fbr)
+    _, _, ld_te_fbr = make_loaders(e_tr, e_vl, e_te_fbr, ytr, yvl, yte_fbr)
 
     embed_dim = e_tr.shape[-1] if hasattr(e_tr, "shape") else 768
 
@@ -244,6 +254,7 @@ def train_on_fakebr_eval_main(
              num_classes=2, dropout=0.4),
         ld_tr, ld_vl, ld_te, y_main_test,
         device=device, epochs=epochs_deep, suffix="fbr_to_main", seed=seed,
+        extra_eval={"fakebr_indomain": (ld_te_fbr, yte_fbr)},
     )
     yp_ens = res_ens["y_pred"]
     save_cm(
@@ -269,6 +280,21 @@ def train_on_fakebr_eval_main(
         save_as_prefix="cm_ood_inverse_bert_ft",
         title_suffix="Fake.br -> FakeRecogna",
     )
+
+    # 5b) Baseline in-domain do BERTimbau FT na fatia interna do Fake.br
+    #     (antes de liberar o modelo).
+    import torch
+    from ..models.bertimbau_finetune import make_bert_loader
+    ld_bert_fbr = make_bert_loader(tokenizer, Xte_fbr, yte_fbr, batch_size=16)
+    bert_clf_fbr.eval()
+    _chunks = []
+    with torch.no_grad():
+        for ids, mask, _lab in ld_bert_fbr:
+            out = bert_clf_fbr(ids.to(device), mask.to(device))
+            _chunks.append(torch.softmax(out, dim=1).cpu())
+    probs_bert_fbr = torch.cat(_chunks)
+    yp_bert_fbr = probs_bert_fbr.argmax(1).numpy()
+
     del bert_clf_fbr
     import gc; gc.collect()
     try:
@@ -293,10 +319,77 @@ def train_on_fakebr_eval_main(
             "N": int(len(y_main_test)),
         })
     df_inv = pd.DataFrame(rows).round(4)
-    from ..utils.io_utils import save_table
     save_table(df_inv, "17_cross_dataset_inverse_ood")
     log.info(f"[cross-inv] inverse OOD:\n{df_inv}")
+
+    # 7) Baseline in-domain do Fake.br (fatia interna de teste): quantifica a
+    #    QUEDA da direção inversa (in-domain -> OOD), e não apenas o nível OOD.
+    ens_in = res_ens["extra"]["fakebr_indomain"]
+    rows_in = []
+    for name, yp_in in [
+        ("Ens2 (CNN+LSTM) [Fake.br in-domain]", ens_in["y_pred"]),
+        ("BERTimbau FT [Fake.br in-domain]", yp_bert_fbr),
+    ]:
+        rows_in.append({
+            "model": name,
+            "Accuracy": float(accuracy_score(yte_fbr, yp_in)),
+            "Precision": float(precision_score(yte_fbr, yp_in, average="macro", zero_division=0)),
+            "Recall": float(recall_score(yte_fbr, yp_in, average="macro", zero_division=0)),
+            "F1": float(f1_score(yte_fbr, yp_in, average="macro", zero_division=0)),
+            "N": int(len(yte_fbr)),
+        })
+    df_in = pd.DataFrame(rows_in).round(4)
+    save_table(df_in, "17_fakebr_indomain")
+    log.info(f"[cross-inv] Fake.br in-domain (fatia interna):\n{df_in}")
+
+    # 8) Calibração/confiança OOD da direção inversa
+    calibration_confidence_ood(
+        [
+            {"model": "Ens2 (CNN+LSTM) [Fake.br->Main]", "y_true": y_main_test,
+             "y_probs": res_ens["probs"].numpy()},
+            {"model": "BERTimbau FT [Fake.br->Main]", "y_true": y_main_test,
+             "y_probs": probs_bert.numpy()},
+        ],
+        save_as="17_calibration_ood_inverse",
+    )
     return df_inv
+
+
+def calibration_confidence_ood(
+    results: list[dict],
+    save_as: str | None = "17_calibration_ood",
+) -> pd.DataFrame:
+    """ECE, Brier e confiança média sob mudança de distribuição.
+
+    Aceita dicts com `model`, `y_true` e `y_probs` (formato retornado por
+    `evaluate_on_external_corpus` quando o predict_fn fornece probabilidades).
+    Entradas sem probabilidades 2-D binárias são ignoradas.
+    """
+    from sklearn.metrics import brier_score_loss
+    from .calibration import expected_calibration_error
+
+    rows = []
+    for r in results:
+        P, y = r.get("y_probs"), r.get("y_true")
+        if P is None or y is None:
+            continue
+        P, y = np.asarray(P), np.asarray(y)
+        if P.ndim != 2 or P.shape[1] != 2:
+            continue
+        pred, conf = P.argmax(1), P.max(1)
+        err = pred != y
+        rows.append({
+            "model": r.get("model", "?"),
+            "N": int(len(y)),
+            "ECE": expected_calibration_error(P, y),
+            "Brier": float(brier_score_loss(y, P[:, 1])),
+            "mean_confidence": float(conf.mean()),
+            "mean_conf_on_errors": float(conf[err].mean()) if err.any() else float("nan"),
+        })
+    df = pd.DataFrame(rows).round(4)
+    if save_as is not None and len(df) > 0:
+        save_table(df, save_as)
+    return df
 
 
 def error_diagnosis_cross_dataset(
@@ -364,7 +457,7 @@ def save_polarity_audit_log(
     Espera receber a lista de dicts retornada por `evaluate_on_external_corpus`.
     Cada linha resume, para uma execução cross-dataset: modelo, N, acurácia
     direta, acurácia sob inversão hipotética, delta e se o alerta de setup
-    disparou (nunca há flip aplicado). Ver Seção 4.7 da dissertação.
+    disparou (nunca há flip aplicado).
     """
     rows = []
     for r in ood_results:
@@ -396,6 +489,8 @@ def save_polarity_audit_log(
 __all__ = [
     "encode_external_labels",
     "evaluate_on_external_corpus",
+    "train_on_fakebr_eval_main",
     "error_diagnosis_cross_dataset",
+    "calibration_confidence_ood",
     "save_polarity_audit_log",
 ]
