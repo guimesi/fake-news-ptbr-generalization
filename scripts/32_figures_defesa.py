@@ -87,8 +87,8 @@ def fig_publicacoes():
     df = _read("publicacoes_por_ano.csv")
     df = df[(df["base"] == "openalex") & (df["ano"] >= 2017)]
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
-    for qname, col, mk, ls, label in (("estrita", C["base"], "o", "-", 'consulta estrita ("fake news" e "portuguese")'),
-                                     ("ampla", C["ens"], "s", "--", 'consulta ampla (+ "brazil", "brazilian")')):
+    for qname, col, mk, ls, label in (("estrita", C["base"], "o", "-", "consulta estrita (“" + it("fake news") + "” e “portuguese”)"),
+                                     ("ampla", C["ens"], "s", "--", "consulta ampla (+ “brazil”, “brazilian”)")):
         g = df[df["consulta"] == qname].sort_values("ano")
         ax.plot(g["ano"], g["n"], color=col, marker=mk, ls=ls, lw=2, ms=6, label=label, clip_on=False)
         ax.annotate(f"{int(g['n'].iloc[-1])}", (g["ano"].iloc[-1], g["n"].iloc[-1]), xytext=(6, 0),
@@ -106,50 +106,52 @@ def fig_publicacoes():
 def fig_representacoes():
     tokens = ["circula", "redes", "sociais", "mensagem", "diz", "lula", "autorizado", "dar", "entrevista", "dia", "sábado"]
     rng = np.random.default_rng(7)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6), gridspec_kw={"width_ratios": [1.15, 1]})
+    # Largura próxima da impressa (16 cm, 6,3 pol): as letras saem no PDF quase no tamanho em que são desenhadas.
+    # Sem textos que repetem a legenda (as onze dimensões) ou o parágrafo anterior à figura.
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.6, 3.55), gridspec_kw={"width_ratios": [1.1, 1]})
     # esquerda: vetor esparso
     V = 60; vals = np.zeros(V); pos = rng.choice(V, size=len(tokens), replace=False)
     rng_pos = np.random.default_rng(7)
-    while np.diff(np.sort(pos)).min() < 3:  # distância mínima entre as barras, para os rótulos não se sobreporem
+    while np.diff(np.sort(pos)).min() < 4:  # distância mínima entre as barras, para os rótulos não se sobreporem
         pos = rng_pos.choice(V, size=len(tokens), replace=False)
     w = rng.uniform(0.15, 0.9, size=len(tokens)); vals[pos] = w
     ax1.bar(range(V), vals, width=0.85, color=[C["base"] if v > 0 else C["grid"] for v in vals], edgecolor="none")
-    for p_, t in zip(sorted(zip(pos, tokens)), tokens):
-        pass
     for p_, t, ww in zip(pos, tokens, w):
-        ax1.text(p_, ww + 0.04, t, rotation=90, ha="center", va="bottom", fontsize=7, color=C["ink"])
-    ax1.set_ylim(0, 1.45); ax1.set_yticks([]); ax1.set_xticks([0, V - 1]); ax1.set_xticklabels(["dimensão 1", "… 30.000"])
-    ax1.set_title("Representação esparsa (TF-IDF)\num vetor por texto, com um peso por termo", fontsize=9, color=C["ink"])
-    ax1.text(V / 2, 1.3, "onze dimensões não nulas entre 30.000", ha="center", fontsize=7.5, color=C["ink2"])
+        ax1.text(p_, ww + 0.04, t, rotation=90, ha="center", va="bottom", fontsize=7.6, color=C["ink"])
+    ax1.set_ylim(0, 1.55); ax1.set_yticks([]); ax1.set_xticks([0, V - 1])
+    ax1.set_xticklabels(["dimensão 1", "… 30.000"], fontsize=7.6)
+    ax1.set_title("Representação esparsa (TF-IDF)\num vetor por texto,\ncom um peso por termo", fontsize=8.4, color=C["ink"])
     # direita: matriz contextual
     D = 24; M = rng.normal(0, 1, size=(len(tokens), D))
     M[1, :] = M[1, :] * 0.6 + np.linspace(-1, 1, D)  # "redes" com padrão próprio
-    im = ax2.imshow(M, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("seq", SEQ), aspect="auto")
-    ax2.set_yticks(range(len(tokens))); ax2.set_yticklabels(tokens, fontsize=8)
-    ax2.set_xticks([0, D - 1]); ax2.set_xticklabels(["dimensão 1", "… 768"])
-    ax2.set_title("Representação contextual (BERTimbau)\num vetor por " + it("token") + ", que depende das demais palavras do texto",
-                  fontsize=9, color=C["ink"])
-    ax2.annotate('"redes" em "redes sociais" recebe um vetor\ndiferente do que receberia em um texto\nsobre redes de saúde',
-                 xy=(D - 1, 1), xytext=(D + 1.5, 4.5), fontsize=7, color=C["ink2"],
-                 arrowprops=dict(arrowstyle="-", color=C["muted"], lw=0.8), annotation_clip=False)
+    ax2.imshow(M, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("seq", SEQ), aspect="auto")
+    ax2.set_yticks(range(len(tokens))); ax2.set_yticklabels(tokens, fontsize=7.6)
+    ax2.set_xticks([0, D - 1]); ax2.set_xticklabels(["dimensão 1", "… 768"], fontsize=7.6)
+    ax2.set_title("Representação contextual (BERTimbau)\num vetor por " + it("token") + ", que depende\ndas demais palavras do texto",
+                  fontsize=8.4, color=C["ink"])
+    ax2.add_patch(matplotlib.patches.Rectangle((-0.5, 0.5), D, 1, fill=False, ec=C["ink"], lw=1.1))  # linha de "redes"
+    ax2.text(D / 2 - 0.5, len(tokens) + 1.6, "linha destacada: “redes” em “redes sociais” recebe\num vetor diferente do que receberia em um\n"
+             "texto sobre redes de saúde", ha="center", va="top", fontsize=7.6, color=C["ink2"], linespacing=1.25)
     for ax in (ax1, ax2):
         ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
-    fig.text(0.5, -0.02, "Os classificadores sobre a representação esparsa recebem o vetor da esquerda, as redes treinadas sobre os vetores dos "
-             + it("tokens") + "\nrecebem a matriz da direita, e o ajuste altera o codificador que a produz.",
-             ha="center", va="top", fontsize=8, color=C["ink2"], linespacing=1.3)
-    fig.tight_layout(w_pad=4)
+    fig.tight_layout(w_pad=2.2)
     save(fig, "fig_2_1_representacoes.png")
 
 
 # 4.1 ---------------------------------------------------------------------
 def fig_fluxograma():
     """Lógica do método: pergunta, corpora e três eixos (o que faz, o que mede, o que responde)."""
-    W, H = 8.6, 8.25
-    fig, ax = plt.subplots(figsize=(W, H)); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+    # Largura próxima da impressa (16 cm, 6,3 pol): letras de 7,8 a 8,4 pt no desenho saem com 7,2 a 7,8 pt no PDF.
+    # Texto das caixas distribuído em linhas curtas, para caber na largura impressa.
+    W, H = 6.85, 9.05
+    # eixos ocupando a figura inteira: uma unidade de desenho = uma polegada (com as margens padrão, as caixas saíam
+    # cerca de 22% mais estreitas do que o planejado, e o texto passava das bordas)
+    fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+    FS = 7.8
 
-    def box(x, y, w, h, text, fc="white", ec=C["axis"], fs=8.0, bold=False, color=None, ha="center"):
+    def box(x, y, w, h, text, fc="white", ec=C["axis"], fs=FS, bold=False, color=None, ha="center"):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc=fc, ec=ec, lw=1))
-        tx = x + w / 2 if ha == "center" else x + 0.12
+        tx = x + w / 2 if ha == "center" else x + 0.1
         ax.text(tx, y + h / 2, text, ha=ha, va="center", fontsize=fs, color=color or C["ink"],
                 fontweight="bold" if bold else "normal", linespacing=1.25)
 
@@ -157,48 +159,54 @@ def fig_fluxograma():
         ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>", mutation_scale=11, color=C["ink2"], lw=1.1))
 
     # pergunta
-    box(0.1, 7.3, W - 0.2, 0.8,
-        "Pergunta central: quanto do desempenho que classificadores de texto alcançam em um corpus\n"
-        "de " + it("fake news", bold=True) + " em português brasileiro decorre da capacidade de distinguir notícias falsas\n"
-        "de verdadeiras, e quanto decorre de regularidades do próprio corpus?", fc="#f4f7fb", ec=C["base"], fs=8.6, bold=True)
-    arrow(W / 2, 7.3, W / 2, 7.08)
+    box(0.1, 8.05, W - 0.2, 0.9,
+        "Pergunta central: quanto do desempenho que classificadores de texto alcançam\nem um corpus de "
+        + it("fake news", bold=True) + " em português brasileiro decorre da capacidade de\ndistinguir notícias falsas de "
+        "verdadeiras, e quanto decorre de regularidades do\npróprio corpus?", fc="#f4f7fb", ec=C["base"], fs=8.2, bold=True)
+    arrow(W / 2, 8.05, W / 2, 7.86)
     # corpora
-    box(0.1, 6.05, 2.75, 1.0, "FakeRecogna 2.0, versão Abstrativa\ncorpus principal:\ntreinamento, validação e teste", fc="#f4f7fb", fs=8.0)
-    box(2.95, 6.05, 2.7, 1.0, "Fake.Br Corpus\ncorpus externo (com partição\nprópria no sentido inverso)", fc="#f4f7fb", fs=7.8)
-    box(5.75, 6.05, 2.75, 1.0, "FakeRecogna 2.0, versão Extrativa\nmesmas notícias, com outro resumo\nna classe verdadeira (auditoria de\nsobreposição e Apêndice B)",
-        fc="#f4f7fb", fs=7.8)
-    ax.text(W / 2, 5.82, "deduplicação antes do particionamento · mesmo pré-processamento para todos os classificadores\n"
-            "partições estratificadas 70/10/20 com semente fixa", ha="center", va="center", fontsize=7.0, color=C["ink2"],
+    cwid = (W - 0.2 - 0.2) / 3
+    corpora = ["FakeRecogna 2.0, versão Abstrativa\ncorpus principal: treinamento,\nvalidação e teste",
+               "Fake.Br Corpus\ncorpus externo, com partição\nprópria no sentido inverso",
+               "FakeRecogna 2.0, versão Extrativa\nmesmas notícias, com outro resumo\nna classe verdadeira (auditoria de\nsobreposição e Apêndice B)"]
+    for k, t in enumerate(corpora):
+        box(0.1 + k * (cwid + 0.1), 6.78, cwid, 1.05, t, fc="#f4f7fb", fs=7.6)
+    ax.text(W / 2, 6.48, "deduplicação antes do particionamento · mesmo pré-processamento para todos os\nclassificadores · "
+            "partições estratificadas 70/10/20 com semente fixa", ha="center", va="center", fontsize=7.6, color=C["ink2"],
             linespacing=1.3)
     # colunas
-    X = [(0.1, 1.5), (1.7, 3.2), (5.0, 1.7), (6.8, 1.7)]
+    X = [(0.1, 1.1), (1.3, 2.7), (4.1, 1.35), (5.55, 1.2)]   # borda direita em W - 0,1, como as faixas
     for (x, w), t in zip(X, ("eixo", "o que faz", "o que mede", "o que responde")):
-        ax.text(x + w / 2, 5.55, t, ha="center", va="center", fontsize=8.2, color=C["ink2"], fontweight="bold")
+        ax.text(x + w / 2, 6.12, t, ha="center", va="center", fontsize=8.2, color=C["ink2"], fontweight="bold")
     rows = [
-        (4.35, 1.0, "#f4f7fb", "Eixo 1\ndesempenho em\ndistribuição",
+        (4.88, 1.08, "#f4f7fb", "Eixo 1\ndesempenho\nem distribuição",
          "treina e testa na Abstrativa, na partição\nprincipal, e compara os classificadores\nentre si",
-         "F1 macro, com\nintervalos de\nconfiança;\nteste de McNemar;\ncalibração",
-         "o F1 macro a ser\nexplicado, e se\na escolha do\nclassificador\no altera"),
-        (3.0, 1.15, "#f4f7fb", "Eixo 2\ngeneralização",
-         "treina em um corpus e testa no outro, nos\ndois sentidos (do FakeRecogna 2.0 para o\nFake.Br Corpus e o inverso), e compara\ncom o resultado em distribuição do corpus\nde treinamento",
-         "queda de F1 macro em\nrelação ao resultado\nem distribuição;\ncalibração no\noutro corpus",
-         "quanto do resultado\ndependia do corpus\nde treinamento"),
-        (0.8, 2.0, "#fff5ef", "Eixo 3\nmecanismos",
-         "experimentos de remoção, que alteram uma\nregularidade por vez (janela temporal,\nresumo das duas classes, mascaramento das\npistas temporais e dos nomes). Nos três\nque alteram o texto, as condições de\nsensibilidade (o classificador depende\nda regularidade?) e de retreino (que\nresultado alcança sem ela?). Sem alterar\no corpus, sondas de atalho, auditoria\nlexical, comparação entre três métodos\nde explicabilidade e auditoria de\nsobreposição entre versões",
-         "diferença de F1 macro\nem cada experimento\ne condição;\nF1 macro das sondas;\nlog-odds;\ncoeficiente de Jaccard\nentre os métodos;\nnotícias repetidas\nentre as versões",
-         "se os classificadores\ndependem de cada\nregularidade, e que\nresultado alcançam\nquando são treinados\nsem ela"),
+         "F1 macro, com\nintervalos de\nconfiança; teste de\nMcNemar; calibração",
+         "o F1 macro a ser\nexplicado, e se a\nescolha do\nclassificador\no altera"),
+        (3.38, 1.18, "#f4f7fb", "Eixo 2\ngeneralização",
+         "treina em um corpus e testa no outro, nos\ndois sentidos (do FakeRecogna 2.0 para o\nFake.Br Corpus e o inverso), e compara com\n"
+         "o resultado em distribuição do corpus de\ntreinamento",
+         "queda de F1 macro\nem relação ao\nresultado em\ndistribuição;\ncalibração no\noutro corpus",
+         "quanto do\nresultado dependia\ndo corpus de\ntreinamento"),
+        (0.98, 2.08, "#fff5ef", "Eixo 3\nmecanismos",
+         "experimentos de remoção, que alteram uma\nregularidade por vez (janela temporal,\nresumo das duas classes, mascaramento das\n"
+         "pistas temporais e dos nomes). Nos três\nque alteram o texto, as condições de\nsensibilidade (o classificador depende da\n"
+         "regularidade?) e de retreino (que resultado\nalcança sem ela?). Sem alterar o corpus,\nsondas de atalho, auditoria lexical,\n"
+         "comparação entre três métodos de\nexplicabilidade e auditoria de\nsobreposição entre versões",
+         "diferença de F1\nmacro em cada\nexperimento e\ncondição; F1 macro\ndas sondas;\nlog-odds; coeficiente\nde Jaccard entre\nos métodos; notícias\nrepetidas entre as\nversões",
+         "se os\nclassificadores\ndependem de cada\nregularidade, e que\nresultado alcançam\nquando são\ntreinados sem ela"),
     ]
     for y, h, fc, c0, c1, c2, c3 in rows:
-        box(X[0][0], y, X[0][1], h, c0, fc=fc, fs=8.0, bold=True)
-        box(X[1][0], y, X[1][1], h, c1, fc="white", fs=7.4, ha="left")
-        box(X[2][0], y, X[2][1], h, c2, fc="white", fs=7.4)
-        box(X[3][0], y, X[3][1], h, c3, fc=fc, fs=7.6)
-    arrow(0.85, 4.35, 0.85, 4.19); arrow(0.85, 3.0, 0.85, 2.84)
-    ax.text(1.02, 4.27, "o que resta em aberto", fontsize=6.6, color=C["muted"], va="center")
-    ax.text(1.02, 2.92, "o que resta em aberto", fontsize=6.6, color=C["muted"], va="center")
+        box(X[0][0], y, X[0][1], h, c0, fc=fc, fs=7.8, bold=True)
+        box(X[1][0], y, X[1][1], h, c1, fc="white", ha="left")
+        box(X[2][0], y, X[2][1], h, c2, fc="white")
+        box(X[3][0], y, X[3][1], h, c3, fc=fc)
+    for ytop in (4.88, 3.38):  # do eixo de cima para o de baixo
+        arrow(0.65, ytop, 0.65, ytop - 0.30)
+        ax.text(0.8, ytop - 0.15, "o que resta em aberto", fontsize=7.6, color=C["ink2"], va="center")
     # faixa dos classificadores
-    ax.add_patch(FancyBboxPatch((0.1, 0.1), W - 0.2, 0.52, boxstyle="round,pad=0.02,rounding_size=0.08", fc="#eef8f3", ec=C["bert"], lw=1))
-    ax.text(W / 2, 0.36, "os três classificadores principais, usados nos três eixos\nregressão logística sobre TF-IDF · " + it("ensemble")
+    ax.add_patch(FancyBboxPatch((0.1, 0.12), W - 0.2, 0.62, boxstyle="round,pad=0.02,rounding_size=0.08", fc="#eef8f3", ec=C["bert"], lw=1))
+    ax.text(W / 2, 0.43, "os três classificadores principais, usados nos três eixos\nregressão logística sobre TF-IDF · " + it("ensemble")
             + " CNN+LSTM sobre " + it("embeddings") + " congelados · BERTimbau ajustado",
             ha="center", va="center", fontsize=7.8, color=C["ink"], linespacing=1.25)
     save(fig, "fig_4_1_fluxograma.png")
@@ -357,43 +365,55 @@ def fig_exemplos_mascara():
         sub = df[df["titulo"].str.contains(key, regex=False) | df["trecho"].str.contains(key, regex=False)]
         if len(sub):
             picks.append(sub.iloc[0])
-    fig, axes = plt.subplots(len(picks), 1, figsize=(8.6, 1.9 * len(picks)))
-    axes = np.atleast_1d(axes)
+    # Largura próxima da impressa (16 cm, 6,3 pol); sem a linha interna que repetia a legenda da figura.
+    import textwrap
+    PH = 1.5  # altura de cada painel, em polegadas
+    fig = plt.figure(figsize=(6.6, PH * len(picks)))
+    # posição de cada painel fixada antes de distribuir as palavras (as larguras medidas valem para a escala final)
+    axes = [fig.add_axes([0.0, 1 - (k + 1) / len(picks), 1.0, 1 / len(picks)]) for k in range(len(picks))]
     rot = {0: "verdadeira", 1: "falsa"}
+    lh = lambda pt: pt * 1.55 / 72 / PH  # altura de uma linha, em fração do painel
     for ax, r in zip(axes, picks):
         ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(0, 1)
         head = (f"Notícia {rot[int(r['y_true'])]}, classificada como {rot[int(r['pred_original'])]} com o texto original "
                 f"e como {rot[int(r['pred_mascarado'])]} com o texto mascarado")
-        ax.text(0, 0.95, head, fontsize=8, color=C["ink2"], va="top")
-        ax.text(0, 0.78, str(r["titulo"]).strip(), fontsize=8.5, color=C["ink"], va="top", fontweight="bold")
-        text = str(r["trecho"]); x, y, line_h = 0.0, 0.58, 0.19
+        y = 0.98
+        ax.text(0, y, "\n".join(textwrap.wrap(head, 112)), fontsize=7.8, color=C["ink2"], va="top", linespacing=1.3)
+        y -= lh(7.8) * (len(textwrap.wrap(head, 112))) + 0.03
+        tit = textwrap.wrap(str(r["titulo"]).strip(), 82)
+        ax.text(0, y, "\n".join(tit), fontsize=8.2, color=C["ink"], va="top", fontweight="bold", linespacing=1.3)
+        y -= lh(8.2) * len(tit) + 0.06
+        text = str(r["trecho"]); x, line_h = 0.0, lh(8.6)
         renderer = fig.canvas.get_renderer()
         spans = [m.span() for m in TEMPORAL_RE.finditer(text)]  # os mesmos trechos que o mascaramento troca
         fim = 0
+        GAP = 0.0085  # espaço entre palavras, em fração da largura
         for tok in re.split(r"(\s+)", text):
             ini, fim = fim, fim + len(tok)
-            if not tok:
+            if not tok.strip():   # o espaço entre palavras é o GAP abaixo, e não um item desenhado
                 continue
             masked = any(a < fim and ini < b for a, b in spans)
             t = ax.text(x, y, tok, fontsize=8, va="top", color=C["ink"],
                         bbox=dict(boxstyle="round,pad=0.12", fc="#fde3d7", ec="none") if masked and tok.strip() else None)
             bb = t.get_window_extent(renderer=renderer).transformed(ax.transData.inverted())
-            x = bb.x1 + 0.004
+            x = bb.x1 + GAP
             if x > 0.98:
                 t.remove(); x = 0.0; y -= line_h
                 t = ax.text(x, y, tok, fontsize=8, va="top", color=C["ink"],
                             bbox=dict(boxstyle="round,pad=0.12", fc="#fde3d7", ec="none") if masked and tok.strip() else None)
-                bb = t.get_window_extent(renderer=renderer).transformed(ax.transData.inverted()); x = bb.x1 + 0.004
-    fig.text(0.5, 0.005, "Em destaque, as palavras e os números das pistas temporais trocadas pelo marcador. Começo do texto bruto de cada notícia.",
-             ha="center", fontsize=7.5, color=C["ink2"])
-    fig.tight_layout(rect=(0, 0.03, 1, 1))
+                bb = t.get_window_extent(renderer=renderer).transformed(ax.transData.inverted()); x = bb.x1 + GAP
     save(fig, "fig_5_4_exemplos_mascara.png")
 
 
 def fig_configuracoes():
     """Figura 4.3: os três classificadores principais lado a lado (entrada, representação, classificador, saída)."""
-    W, H = 8.8, 6.6
-    fig, ax = plt.subplots(figsize=(W, H)); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+    # Largura próxima da impressa (16 cm, 6,3 pol). Toda caixa é de um dos dois tipos da legenda: fundo colorido e borda
+    # contínua (pesos treinados nesta tarefa) ou fundo branco e borda tracejada (pesos fixos, ou etapa sem pesos),
+    # inclusive a entrada comum e a saída.
+    W, H = 6.8, 7.15
+    # eixos ocupando a figura inteira: uma unidade de desenho = uma polegada (com as margens padrão, as caixas saíam
+    # cerca de 22% mais estreitas do que o planejado, e o texto passava das bordas)
+    fig = plt.figure(figsize=(W, H)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
 
     def box(x, y, w, h, text, fc="white", ec=C["axis"], fs=7.8, bold=False, ls="-", color=None):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08", fc=fc, ec=ec, lw=1.1, ls=ls))
@@ -407,55 +427,56 @@ def fig_configuracoes():
         r, g, b = int(hexcolor[1:3], 16), int(hexcolor[3:5], 16), int(hexcolor[5:7], 16)
         return (1 - a * (1 - r / 255), 1 - a * (1 - g / 255), 1 - a * (1 - b / 255))
 
-    # entrada comum
-    box(0.15, 5.72, W - 0.3, 0.62, "Entrada comum: texto pré-processado (minúsculas, só letras, sem " + it("stopwords")
-        + ")\nnos classificadores com o BERTimbau, dividido em até 200 " + it("tokens"), fc=C["shade"], fs=8.2)
+    # entrada comum (etapa sem pesos: fundo branco e borda tracejada)
+    box(0.12, 6.4, W - 0.24, 0.62, "Entrada comum: texto pré-processado (minúsculas, só letras, sem " + it("stopwords")
+        + "),\ndividido em até 200 " + it("tokens") + " nos classificadores com o BERTimbau", fc="white", ec=C["ink2"], fs=7.8, ls="--")
+    gap = 0.15
+    cw = (W - 0.24 - 2 * gap) / 3
     cols = [
-        (0.15, C["base"], "Regressão logística sobre TF-IDF", "sem codificador",
+        (0.12, C["base"], "Regressão logística\nsobre TF-IDF", "sem codificador",
          [("vetor TF-IDF esparso\n30.000 dimensões\n(unigramas e bigramas)", False),
           ("regressão logística\n(um peso por termo)", True)]),
-        (3.0, C["ens"], it("Ensemble", bold=True) + " CNN+LSTM", "codificador congelado",
-         [("BERTimbau-base congelado\n(doze camadas, pesos fixos)", False),
+        (0.12 + cw + gap, C["ens"], it("Ensemble", bold=True) + "\nCNN+LSTM", "codificador congelado",
+         [("BERTimbau-base congelado\n(doze camadas,\npesos fixos)", False),
           (it("embeddings") + " por " + it("token") + "\nmatriz 200 × 768", False),
           "PAR",
-          ("média das probabilidades\ndas duas redes", False)]),
-        (5.85, C["bert"], "BERTimbau ajustado", "codificador ajustado em parte",
-         [("BERTimbau-base (doze camadas)\ndez camadas e parte da\npenúltima congeladas", False),
-          ("última camada e maior parte\nda penúltima ajustadas\n(11,9% dos pesos)", True),
+          ("média das\nprobabilidades\ndas duas redes", False)]),
+        (0.12 + 2 * (cw + gap), C["bert"], "BERTimbau\najustado", "codificador ajustado em parte",
+         [("BERTimbau-base (doze\ncamadas): dez camadas e\nparte da penúltima\ncongeladas", False),
+          ("última camada e maior\nparte da penúltima\najustadas (11,9%\ndos pesos)", True),
           ("vetor [CLS]\n768 dimensões", False),
-          ("cabeça de classificação\n(" + it("dropout") + " de 0,1 e camada linear)", True)]),
+          ("cabeça de classificação\n(" + it("dropout") + " de 0,1 e\ncamada linear)", True)]),
     ]
-    cw = 2.8
     for x, col, title, regime, steps in cols:
-        ax.text(x + cw / 2, 5.45, title, ha="center", va="center", fontsize=8.8, fontweight="bold", color=col)
-        ax.text(x + cw / 2, 5.22, regime, ha="center", va="center", fontsize=7.6, color=C["ink2"], style="italic")
-        arrow(x + cw / 2, 5.72, x + cw / 2, 5.6)
-        y = 5.05
+        ax.text(x + cw / 2, 5.98, title, ha="center", va="center", fontsize=8.4, fontweight="bold", color=col, linespacing=1.15)
+        ax.text(x + cw / 2, 5.58, regime, ha="center", va="center", fontsize=7.6, color=C["ink2"], style="italic")
+        arrow(x + cw / 2, 6.4, x + cw / 2, 6.24)
+        y = 5.42
         for st in steps:
             if st == "PAR":
-                h = 0.95; yb = y - h
-                box(x, yb, cw / 2 - 0.05, h, "CNN\nduas camadas,\n64 e 128 filtros,\n" + it("pooling") + " máximo", fc=tint(col), ec=col, fs=6.9)
-                box(x + cw / 2 + 0.05, yb, cw / 2 - 0.05, h, "LSTM bidirecional\nduas camadas,\n128 unidades em\ncada direção", fc=tint(col), ec=col, fs=6.9)
-                arrow(x + cw / 4, yb, x + cw / 2 - 0.15, yb - 0.18); arrow(x + 3 * cw / 4, yb, x + cw / 2 + 0.15, yb - 0.18)
-                y = yb - 0.2; continue
+                h = 1.0; yb = y - h
+                box(x, yb, cw / 2 - 0.04, h, "CNN\nduas camadas,\n64 e 128\nfiltros, " + it("pooling") + "\nmáximo", fc=tint(col), ec=col, fs=7.4)
+                box(x + cw / 2 + 0.04, yb, cw / 2 - 0.04, h, "LSTM\nbidirecional,\nduas camadas,\n128 unidades\nem cada direção",
+                    fc=tint(col), ec=col, fs=7.4)
+                arrow(x + cw / 4, yb, x + cw / 2 - 0.15, yb - 0.17); arrow(x + 3 * cw / 4, yb, x + cw / 2 + 0.15, yb - 0.17)
+                y = yb - 0.19; continue
             text, trained = st
-            h = 0.62 if text.count("\n") <= 1 else (0.78 if text.count("\n") == 2 else 0.95)
+            n = text.count("\n") + 1
+            h = {1: 0.42, 2: 0.52, 3: 0.68, 4: 0.84}[n]
             yb = y - h
-            if trained == "MIX":
-                box(x, yb, cw, h, text, fc="white", ec=col, fs=7.4, ls="--")
-                ax.add_patch(FancyBboxPatch((x + 0.06, yb + 0.06), cw - 0.12, 0.26, boxstyle="round,pad=0.01,rounding_size=0.05", fc=tint(col), ec="none"))
-            else:
-                box(x, yb, cw, h, text, fc=tint(col) if trained else "white", ec=col, fs=7.4, ls="-" if trained else "--")
+            box(x, yb, cw, h, text, fc=tint(col) if trained else "white", ec=col, fs=7.8, ls="-" if trained else "--")
             if st is not steps[-1]:
-                arrow(x + cw / 2, yb, x + cw / 2, yb - 0.18)
-            y = yb - 0.2
-        arrow(x + cw / 2, y + 0.2, x + cw / 2, 0.95)
-        box(x, 0.36, cw, 0.56, "probabilidade da classe falsa\n(a classe prevista é a de\nmaior probabilidade)", fc="white", ec=C["axis"], fs=7.4)
-    # legenda
-    ax.add_patch(FancyBboxPatch((0.15, 0.05), 0.3, 0.2, boxstyle="round,pad=0.01", fc=tint(C["ink2"], 0.25), ec=C["ink2"], lw=0.8))
-    ax.text(0.55, 0.15, "pesos treinados nesta tarefa", fontsize=7.2, va="center", color=C["ink2"])
-    ax.add_patch(FancyBboxPatch((3.2, 0.05), 0.3, 0.2, boxstyle="round,pad=0.01", fc="white", ec=C["ink2"], lw=0.8, ls="--"))
-    ax.text(3.6, 0.15, "pesos fixos, ou etapa sem pesos", fontsize=7.2, va="center", color=C["ink2"])
+                arrow(x + cw / 2, yb, x + cw / 2, yb - 0.17)
+            y = yb - 0.19
+        arrow(x + cw / 2, y + 0.19, x + cw / 2, 1.18)
+        box(x, 0.5, cw, 0.66, "probabilidade da classe\nfalsa (a classe prevista é\na de maior probabilidade)", fc="white", ec=C["ink2"],
+            fs=7.6, ls="--")
+    # legenda: as amostras usam as cores das caixas
+    for k, col in enumerate((C["base"], C["ens"], C["bert"])):
+        ax.add_patch(FancyBboxPatch((0.14 + k * 0.22, 0.1), 0.17, 0.2, boxstyle="round,pad=0.01", fc=tint(col), ec=col, lw=0.8))
+    ax.text(0.86, 0.2, "fundo colorido: pesos treinados nesta tarefa", fontsize=7.6, va="center", color=C["ink2"])
+    ax.add_patch(FancyBboxPatch((3.85, 0.1), 0.3, 0.2, boxstyle="round,pad=0.01", fc="white", ec=C["ink2"], lw=0.8, ls="--"))
+    ax.text(4.25, 0.2, "tracejado: pesos fixos, ou etapa sem pesos", fontsize=7.6, va="center", color=C["ink2"])
     save(fig, "fig_4_3_configuracoes.png")
 
 
