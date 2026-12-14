@@ -87,8 +87,8 @@ def fig_publicacoes():
     df = _read("publicacoes_por_ano.csv")
     df = df[(df["base"] == "openalex") & (df["ano"] >= 2017)]
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
-    for qname, col, mk, ls, label in (("estrita", C["base"], "o", "-", "consulta estrita (“" + it("fake news") + "” e “portuguese”)"),
-                                     ("ampla", C["ens"], "s", "--", "consulta ampla (+ “brazil”, “brazilian”)")):
+    for qname, col, mk, ls, label in (("estrita", C["base"], "o", "-", "consulta estrita (“" + it("fake news") + "” e “" + it("portuguese") + "”)"),
+                                     ("ampla", C["ens"], "s", "--", "consulta ampla (+ “" + it("brazil") + "”, “" + it("brazilian") + "”)")):
         g = df[df["consulta"] == qname].sort_values("ano")
         ax.plot(g["ano"], g["n"], color=col, marker=mk, ls=ls, lw=2, ms=6, label=label, clip_on=False)
         ax.annotate(f"{int(g['n'].iloc[-1])}", (g["ano"].iloc[-1], g["n"].iloc[-1]), xytext=(6, 0),
@@ -170,7 +170,7 @@ def fig_fluxograma():
                "Fake.Br Corpus\ncorpus externo, com partição\nprópria no sentido inverso",
                "FakeRecogna 2.0, versão Extrativa\nmesmas notícias, com outro resumo\nna classe verdadeira (auditoria de\nsobreposição e Apêndice B)"]
     for k, t in enumerate(corpora):
-        box(0.1 + k * (cwid + 0.1), 6.78, cwid, 1.05, t, fc="#f4f7fb", fs=7.6)
+        box(0.1 + k * (cwid + 0.1), 6.78, cwid, 1.05, t, fc="#fff5ef", ec=C["ens"], fs=7.6)
     ax.text(W / 2, 6.48, "deduplicação antes do particionamento · mesmo pré-processamento para todos os\nclassificadores · "
             "partições estratificadas 70/10/20 com semente fixa", ha="center", va="center", fontsize=7.6, color=C["ink2"],
             linespacing=1.3)
@@ -182,18 +182,20 @@ def fig_fluxograma():
         (4.88, 1.08, "#f4f7fb", "Eixo 1\ndesempenho\nem distribuição",
          "treina e testa na Abstrativa, na partição\nprincipal, e compara os classificadores\nentre si",
          "F1 macro, com\nintervalos de\nconfiança; teste de\nMcNemar; calibração",
-         "o F1 macro a ser\nexplicado, e se a\nescolha do\nclassificador\no altera"),
+         "o resultado que\nserve de referência\naos outros eixos, e\nse a escolha do\nclassificador\no altera"),
         (3.38, 1.18, "#f4f7fb", "Eixo 2\ngeneralização",
          "treina em um corpus e testa no outro, nos\ndois sentidos (do FakeRecogna 2.0 para o\nFake.Br Corpus e o inverso), e compara com\n"
          "o resultado em distribuição do corpus de\ntreinamento",
          "queda de F1 macro\nem relação ao\nresultado em\ndistribuição;\ncalibração no\noutro corpus",
          "quanto do\nresultado dependia\ndo corpus de\ntreinamento"),
-        (0.98, 2.08, "#fff5ef", "Eixo 3\nmecanismos",
+        (0.98, 2.08, "#f4f7fb", "Eixo 3\nmecanismos",
          "experimentos de remoção, que alteram uma\nregularidade por vez (janela temporal,\nresumo das duas classes, mascaramento das\n"
-         "pistas temporais e dos nomes). Nos três\nque alteram o texto, as condições de\nsensibilidade (o classificador depende da\n"
-         "regularidade?) e de retreino (que resultado\nalcança sem ela?). Sem alterar o corpus,\nsondas de atalho, auditoria lexical,\n"
-         "comparação entre três métodos de\nexplicabilidade e auditoria de\nsobreposição entre versões",
-         "diferença de F1\nmacro em cada\nexperimento e\ncondição; F1 macro\ndas sondas;\nlog-odds; coeficiente\nde Jaccard entre\nos métodos; notícias\nrepetidas entre as\nversões",
+         "pistas temporais e dos nomes). Nos três\nexperimentos que alteram o texto, as\ncondições de sensibilidade (o classificador\n"
+         "depende da regularidade?) e de retreino\n(que resultado alcança sem ela?). Sem\nalterar o corpus, sondas de atalho,\n"
+         "auditoria lexical, comparação entre três\nmétodos de explicabilidade e auditoria de\nsobreposição entre versões",
+         # "log-odds" em itálico, como no texto; o hífen fica fora do mathtext, onde viraria sinal de menos
+         "diferença de F1\nmacro em cada\nexperimento e\ncondição; F1 macro\ndas sondas;\n" + it("log") + "-" + it("odds")
+         + "; coeficiente\nde Jaccard entre\nos métodos; notícias\nrepetidas entre as\nversões",
          "se os\nclassificadores\ndependem de cada\nregularidade, e que\nresultado alcançam\nquando são\ntreinados sem ela"),
     ]
     for y, h, fc, c0, c1, c2, c3 in rows:
@@ -359,6 +361,7 @@ def fig_xai_celulas():
 def fig_exemplos_mascara():
     from fakerecogna2.preprocessing.temporal_masking import TEMPORAL_RE
     df = _read("x12_flips_masking.csv")
+    corte = int(df["trecho"].str.len().max())  # o trecho gravado são os primeiros caracteres do texto bruto
     df = df[df["modelo"] == "BERTimbau FT"]
     picks = []
     for key in ("1,1 milhão de", "Robert Ray Redfield"):
@@ -384,6 +387,10 @@ def fig_exemplos_mascara():
         ax.text(0, y, "\n".join(tit), fontsize=8.2, color=C["ink"], va="top", fontweight="bold", linespacing=1.3)
         y -= lh(8.2) * len(tit) + 0.06
         text = str(r["trecho"]); x, line_h = 0.0, lh(8.6)
+        if len(text) >= corte:  # trecho cortado: sai a palavra partida no fim e "[...]" marca que o texto continua
+            if not text[-1].isspace():
+                text = text[: text.rstrip().rfind(" ") + 1]
+            text = text.rstrip() + " [...]"
         renderer = fig.canvas.get_renderer()
         spans = [m.span() for m in TEMPORAL_RE.finditer(text)]  # os mesmos trechos que o mascaramento troca
         fim = 0
@@ -445,7 +452,7 @@ def fig_configuracoes():
          [("BERTimbau-base (doze\ncamadas): dez camadas e\nparte da penúltima\ncongeladas", False),
           ("última camada e maior\nparte da penúltima\najustadas (11,9%\ndos pesos)", True),
           ("vetor [CLS]\n768 dimensões", False),
-          ("cabeça de classificação\n(" + it("dropout") + " de 0,1 e\ncamada linear)", True)]),
+          ("camada de classificação\n(linear, com " + it("dropout") + "\nde 0,1)", True)]),
     ]
     for x, col, title, regime, steps in cols:
         ax.text(x + cw / 2, 5.98, title, ha="center", va="center", fontsize=8.4, fontweight="bold", color=col, linespacing=1.15)

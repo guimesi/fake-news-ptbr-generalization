@@ -4,8 +4,8 @@ title: "Detecção de fake news em português brasileiro: generalização, atalh
 authors:
   - family-names: "Silva"
     given-names: "Guilherme de Oliveira"
-version: "1.0.1"
-date-released: "2026-11-29"
+version: "1.0.2"
+date-released: "2026-12-14"
 url: "https://github.com/guimesi/fake-news-ptbr-generalization"
 license: MIT
 preferred-citation:

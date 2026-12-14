@@ -74,8 +74,9 @@ externo consiga reproduzir todos os experimentos relatados, inspecionar as
 decisões metodológicas e auditar os artefatos gerados.
 
 Nota: os números da dissertação vêm dos arquivos de `outputs/freeze/`,
-congelados em setembro e novembro de 2026 (ver a seção 11). O Apêndice A da
-dissertação indica o arquivo de origem de cada tabela, figura e número. As
+congelados em setembro e novembro de 2026 (ver a seção 11). O documento
+[`docs/origem_dos_resultados.md`](docs/origem_dos_resultados.md) indica o
+arquivo de origem de cada tabela, figura e número. As
 pastas `outputs/metrics/` e `outputs/figures/` não são versionadas: recebem as
 saídas de quem rodar os scripts. As mudanças de código de agosto de 2026
 (alinhamento de rótulos fixado de antemão na avaliação entre corpora,
@@ -142,12 +143,13 @@ parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
 ├── data/{raw,processed,interim}    caches locais de dados (gitignored)
 │   └── external/                   datasets externos (Fake.br-Corpus)
 ├── docs/experiment_overview.md     visão geral do pipeline, dos experimentos e dos números
+├── docs/origem_dos_resultados.md   arquivo de origem de cada tabela, figura e número da dissertação
 ├── notebooks/demo.ipynb            tour curto da API (cerca de 5 min, sem treino pesado)
 ├── outputs/
 │   ├── freeze/                     insumos e resultados congelados (versionados; origem dos números da dissertação)
 │   │   ├── banca_2026-09/          tabelas, respostas por notícia e figuras dos experimentos da versão de defesa
 │   │   ├── metrics/                cópia das tabelas do run_all.py usadas na dissertação, com conferência SHA-256
-│   │   └── logs/                   registros de execução citados no Apêndice A da dissertação
+│   │   └── logs/                   registros de execução citados em docs/origem_dos_resultados.md
 │   ├── metrics/                    saídas de execução (não versionadas)
 │   ├── figures/                    figuras de execução (não versionadas)
 │   ├── logs/                       logs locais de execução (não versionados)
@@ -403,6 +405,11 @@ gravam direto lá: rodá-los regrava arquivos congelados (o `git diff` mostra o
 que mudou). O `run_fechamento.ps1` executa em sequência os scripts 19, 27, 20,
 17 e 21, com um registro por etapa e um resumo no fim.
 
+Os scripts 23, 24, 25, 27 e 29 aceitam `--skip-ensemble` e `--skip-bert`, para
+execução parcial. A auditoria lexical no treinamento é o script 06 com as
+opções `--logodds-only` e `--train-only`. Os dois arquivos de origem que não
+têm script próprio estão na seção 8 de [`docs/origem_dos_resultados.md`](docs/origem_dos_resultados.md).
+
 ## 10. Como reproduzir os experimentos
 
 ```powershell
@@ -445,8 +452,9 @@ grava JSON em `outputs/metrics/`. Essas pastas não são versionadas: recebem
 as saídas de quem rodar o pipeline.
 
 **Arquivos congelados (`outputs/freeze/`, versionados).** São a origem dos
-números da dissertação; o Apêndice A dela indica o arquivo de cada tabela,
-figura e número.
+números da dissertação; o documento
+[`docs/origem_dos_resultados.md`](docs/origem_dos_resultados.md) indica o
+arquivo de cada tabela, figura e número.
 
 - Raiz: insumos gravados pelo script 19 em 29/09/2026 (`freeze_manifest.json`,
   `split_indices_official.csv`, `dataset_fingerprint.csv`,
@@ -460,18 +468,19 @@ figura e número.
 - `metrics/`: cópia das tabelas do `run_all.py` e dos demais arquivos de
   origem usados na dissertação, com a conferência das somas SHA-256 em
   `metrics/_conferencia.csv`.
-- `logs/`: registros de execução citados no Apêndice A.
+- `logs/`: registros de execução citados em `docs/origem_dos_resultados.md`.
 
 As somas SHA-256 foram tiradas dos arquivos com o fim de linha do Windows. O
 `.gitattributes` guarda `outputs/freeze/` byte a byte, para que elas confiram
 em qualquer sistema.
 
-Figuras da dissertação (`outputs/freeze/banca_2026-09/figuras/`): Figura 2.1
-`fig_2_1_representacoes.png`; Figura 3.1 `fig_1_1_publicacoes.png`; Figura 4.1
-`fig_4_1_fluxograma.png`; Figura 4.2 `fig_4_2_classe_ano.png`; Figura 4.3
-`fig_4_3_configuracoes.png`; Figura 5.1 `fig_5_1_matrizes_ood.png`; Figura 5.2
-`fig_5_2_controles.png`; Figura 5.3 `fig_5_4_exemplos_mascara.png`. O arquivo
-`fig_5_3_xai_celulas.png` não é usado no texto.
+Figuras da dissertação (`outputs/freeze/banca_2026-09/figuras/`), na numeração
+da versão final do texto: Figura 1 `fig_2_1_representacoes.png`; Figura 2
+`fig_1_1_publicacoes.png`; Figura 3 `fig_4_1_fluxograma.png`; Figura 4
+`fig_4_2_classe_ano.png`; Figura 5 `fig_4_3_configuracoes.png`; Figura 6
+`fig_5_1_matrizes_ood.png`; Figura 7 `fig_5_2_controles.png`; Figura 8
+`fig_5_4_exemplos_mascara.png`. O arquivo `fig_5_3_xai_celulas.png` não é
+usado no texto.
 
 Tabelas e relatórios do pipeline (gravados em `outputs/metrics/`; os usados na
 dissertação têm cópia em `outputs/freeze/metrics/`):
@@ -698,7 +707,7 @@ Applications, 2020). Alguns arquivos congelados trazem títulos e trechos curtos
 de notícias dos dois corpora: `outputs/freeze/extrativa_eval_flags.csv`
 (títulos de notícias verdadeiras do FakeRecogna 2.0, usados como chave de
 correspondência), `outputs/freeze/banca_2026-09/x12_*.csv` e
-`apendice_c_amostras.csv` (trechos de até 420 caracteres) e a Figura 5.3. Esses
+`apendice_c_amostras.csv` (trechos de até 420 caracteres) e a Figura 8. Esses
 textos pertencem aos veículos e às agências que os publicaram e seguem as
 condições dos corpora de origem; a licença MIT deste repositório cobre o
 código.

@@ -123,8 +123,9 @@ defesa estão em scripts próprios, listados abaixo.
 
 ## Números da versão de defesa
 
-Os arquivos de origem estão em `outputs/freeze/`; o Apêndice A da dissertação
-indica o arquivo de cada tabela, figura e número.
+Os arquivos de origem estão em `outputs/freeze/`; o documento
+`docs/origem_dos_resultados.md` indica o arquivo de cada tabela, figura e
+número da dissertação.
 
 - **Em distribuição** (teste principal, 10.471 notícias): F1 macro de 0,962
   no BERTimbau ajustado, 0,961 no *ensemble* CNN+LSTM e 0,93 na regressão
