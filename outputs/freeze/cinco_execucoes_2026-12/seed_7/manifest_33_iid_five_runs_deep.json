@@ -1,0 +1,106 @@
+{
+  "script": "33_iid_five_runs",
+  "parte": "deep",
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_7",
+  "argumentos": {
+    "only": [
+      "baselines",
+      "deep"
+    ],
+    "epochs": 30,
+    "plm_epochs": 4,
+    "plm_patience": 2,
+    "train_seed": 7,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T16:27:25",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "abstrativa_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "abstrativa_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "abstrativa_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    }
+  },
+  "geradores": {
+    "antes_deep": "d31ca7c10c8c400d"
+  },
+  "valores": {
+    "sementes_dos_tres_treinamentos": [
+      7,
+      107,
+      207
+    ],
+    "f1": {
+      "cnn": 0.958838,
+      "lstm": 0.960366,
+      "convlstm": 0.958075,
+      "ens2": 0.961416,
+      "ens3": 0.962372,
+      "wens2": 0.961321,
+      "wens3": 0.961608
+    },
+    "ensembles_ponderados": {
+      "wens2": "WEns2 (α=0.55)",
+      "wens3": "WEns3 (0.6/0.0/0.4)"
+    },
+    "epocas_rodadas": {
+      "CNN": {
+        "7": 13,
+        "107": 11,
+        "207": 16
+      },
+      "LSTM": {
+        "7": 9,
+        "107": 15,
+        "207": 15
+      },
+      "ConvLSTM": {
+        "7": 11,
+        "107": 12,
+        "207": 15
+      }
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T16:43:56",
+  "duracao_min": 16.53
+}

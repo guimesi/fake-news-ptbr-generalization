@@ -24,6 +24,10 @@ Saídas:
 
 GPU recomendada (~2–3 h com BERT). `--skip-ensemble --skip-bert` roda só o
 baseline em CPU (a sumarização de ~26 mil textos leva alguns minutos).
+
+Execução por semente: `--train-seed S` troca só o sorteio do treinamento (a
+partição continua na semente 42) e grava tudo em
+`outputs/metrics/cinco_execucoes/seed_S/`, com manifesto da execução.
 """
 
 from __future__ import annotations
@@ -35,9 +39,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_preprocessing
-
-PRED_DIR = ROOT / "outputs" / "metrics" / "predictions"
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    cached_texts,
+    in_run_mode,
+    prepare_through_preprocessing,
+    run_pred_dir,
+    train_seed_of,
+)
 
 
 def main() -> int:
@@ -50,6 +60,7 @@ def main() -> int:
     p.add_argument("--bert-batch", type=int, default=16)
     p.add_argument("--skip-ensemble", action="store_true")
     p.add_argument("--skip-bert", action="store_true")
+    add_run_args(p)
     args = p.parse_args()
 
     import numpy as np
@@ -64,9 +75,12 @@ def main() -> int:
     from fakerecogna2.utils import get_logger, save_table
 
     log = get_logger()
-    ctx = prepare_through_preprocessing()
+    ctx = prepare_through_preprocessing(train_seed=args.train_seed, run_root=args.run_root)
+    man = RunManifest(ctx, "25_symmetric_summarization", args)
+    tseed = train_seed_of(ctx)  # semente do treinamento; a partição usa ctx.seed
     df = ctx.df
     idx_tr, idx_vl, idx_te = official_split_indices(df, seed=ctx.seed)
+    man.check_partition(df, idx_tr, idx_vl, idx_te)
     y = df["label_enc"].to_numpy()
     y_tr, y_vl, y_te = y[idx_tr], y[idx_vl], y[idx_te]
     fake = y == 1
@@ -74,9 +88,26 @@ def main() -> int:
     # Sumarização da classe falsa, linhas preservadas ----------------------------
     n_sent = args.n_sentences or estimate_n_sentences(df, train_idx=idx_tr)
     raw = df["text"].astype(str).tolist()
-    sym_raw = list(raw)
-    for i in tqdm(np.flatnonzero(fake), desc="TextRank (classe falsa)"):
-        sym_raw[i] = extractive_summarize(raw[i], n_sent)
+    def _summarize_fake() -> list[str]:
+        out_ = list(raw)
+        for i in tqdm(np.flatnonzero(fake), desc="TextRank (classe falsa)"):
+            out_[i] = extractive_summarize(raw[i], n_sent)
+        return out_
+
+    if in_run_mode(ctx):
+        # Execução por semente: o resumo roda uma vez e é reutilizado, para os
+        # textos resumidos serem os mesmos em todas.
+        from fakerecogna2.utils.runs import sha256_array, sha256_texts
+        payload, cinfo = cached_texts(
+            "resumo_classe_falsa",
+            {"n_sentences": int(n_sent), "sha256_textos": sha256_texts(raw),
+             "sha256_classe_falsa": sha256_array(np.flatnonzero(fake))},
+            lambda: {"sym_raw": _summarize_fake()},
+        )
+        sym_raw = payload["sym_raw"]
+        man.note("cache_de_textos", cinfo)
+    else:
+        sym_raw = _summarize_fake()
     sym_proc = [preprocess_base(t) for t in sym_raw]
     orig_proc = df["text_proc"].astype(str).tolist()
     n_empty = sum(1 for i in np.flatnonzero(fake) if len(sym_proc[i]) < 10)
@@ -104,6 +135,11 @@ def main() -> int:
 
     X = {"orig": (sl(orig_proc, idx_tr), sl(orig_proc, idx_vl), sl(orig_proc, idx_te)),
          "sym": (sl(sym_proc, idx_tr), sl(sym_proc, idx_vl), sl(sym_proc, idx_te))}
+    for vname, parts in X.items():
+        for pname, txts in zip(("treino", "validacao", "teste"), parts):
+            man.hash_texts(f"{vname}_{pname}", txts)
+    man.hash_labels("rotulos_teste", y_te)
+    epochs: dict = {}
     preds = pd.DataFrame({"pos_full": idx_te, "y_true": y_te})
     rows: list[dict] = []
 
@@ -119,10 +155,14 @@ def main() -> int:
         vec.transform(X["orig"][0]), y_tr)
     yp_o = clf.predict(vec.transform(X["orig"][2]))
     yp_s = clf.predict(vec.transform(X["sym"][2]))
+    pf_o = clf.predict_proba(vec.transform(X["orig"][2]))[:, 1]
+    pf_s = clf.predict_proba(vec.transform(X["sym"][2]))[:, 1]
     r_r = tfidf_logreg_eval(X["sym"][0], y_tr, X["sym"][2], y_te, seed=ctx.seed)
-    for cond, yp in (("original", yp_o), ("sensitivity", yp_s), ("retrain", r_r["y_pred"])):
+    for cond, yp, pf in (("original", yp_o, pf_o), ("sensitivity", yp_s, pf_s),
+                         ("retrain", r_r["y_pred"], r_r["y_prob"])):
         rows.append({"modelo": "TFIDF+LogReg", "condicao": cond, **_metrics(yp)})
         preds[f"pred_tfidf_logreg_{cond}"] = yp
+        preds[f"prob_fake_tfidf_logreg_{cond}"] = pf
     log.info(f"[sym] baseline: {[(r['condicao'], round(r['F1'], 4)) for r in rows]}")
 
     extractor = None
@@ -143,26 +183,33 @@ def main() -> int:
         emb_te_s = extractor.extract_token_embs(X["sym"][2])
         ld_tr, ld_vl, ld_te = make_loaders(emb_tr, emb_vl, emb_te, y_tr, y_vl, y_te)
         ld_te_s = make_loaders(emb_tr, emb_vl, emb_te_s, y_tr, y_vl, y_te)[2]
+        man.note_rng("antes_ens2_original")
         r = train_ensemble_on_variant(
             TextCNN, TextLSTM, cnn_kw, lstm_kw, ld_tr, ld_vl, ld_te, y_te,
-            device=ctx.device, epochs=args.epochs, suffix="ss_orig", seed=ctx.seed,
+            device=ctx.device, epochs=args.epochs, suffix="ss_orig", seed=tseed,
             extra_eval={"sym_test": (ld_te_s, y_te)},
         )
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "original", **_metrics(np.asarray(r["y_pred"]))})
         preds["pred_ens2_original"] = np.asarray(r["y_pred"])
+        preds["prob_fake_ens2_original"] = r["probs"].numpy()[:, 1]
+        epochs["ens2_original"] = r["epochs_run"]
         ex = r["extra"]["sym_test"]
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "sensitivity", **_metrics(np.asarray(ex["y_pred"]))})
         preds["pred_ens2_sensitivity"] = np.asarray(ex["y_pred"])
+        preds["prob_fake_ens2_sensitivity"] = ex["probs"].numpy()[:, 1]
         del emb_tr, emb_vl, emb_te, ld_tr, ld_vl, ld_te, ld_te_s
 
         emb_tr_s, emb_vl_s = (extractor.extract_token_embs(s) for s in X["sym"][:2])
         ld_tr, ld_vl, ld_te = make_loaders(emb_tr_s, emb_vl_s, emb_te_s, y_tr, y_vl, y_te)
+        man.note_rng("antes_ens2_retreino")
         r = train_ensemble_on_variant(
             TextCNN, TextLSTM, cnn_kw, lstm_kw, ld_tr, ld_vl, ld_te, y_te,
-            device=ctx.device, epochs=args.epochs, suffix="ss_sym", seed=ctx.seed,
+            device=ctx.device, epochs=args.epochs, suffix="ss_sym", seed=tseed,
         )
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "retrain", **_metrics(np.asarray(r["y_pred"]))})
         preds["pred_ens2_retrain"] = np.asarray(r["y_pred"])
+        preds["prob_fake_ens2_retrain"] = r["probs"].numpy()[:, 1]
+        epochs["ens2_retrain"] = r["epochs_run"]
         del emb_tr_s, emb_vl_s, emb_te_s, ld_tr, ld_vl, ld_te
         log.info("[sym] ensemble concluído")
 
@@ -178,12 +225,14 @@ def main() -> int:
             clf, probs = train_bertimbau_finetune(
                 extractor.model, extractor.tokenizer, X_tr, y_tr, X_vl, y_vl, X_te, y_te,
                 num_classes=num_classes, epochs=args.bert_epochs, batch_size=args.bert_batch,
-                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=ctx.seed,
+                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=tseed,
                 result_key=f"BERTimbau FT [ss:{variant}]",
             )
             yp = probs.argmax(1).numpy()
             rows.append({"modelo": "BERTimbau FT", "condicao": conds[0], **_metrics(yp)})
             preds[f"pred_bert_ft_{conds[0]}"] = yp
+            preds[f"prob_fake_bert_ft_{conds[0]}"] = probs[:, 1].numpy()
+            epochs[f"bert_ft_{conds[0]}"] = getattr(clf, "epochs_run", None)
             if len(conds) > 1:
                 ctx.bert_clf = clf
                 pr = make_predict_bert_ft(ctx, batch_size=32)(X["sym"][2])
@@ -203,10 +252,11 @@ def main() -> int:
     out[["Accuracy", "F1"]] = out[["Accuracy", "F1"]].round(4)
     out["n_sentences"] = n_sent
     save_table(out, "28_symmetric_summarization")
-    PRED_DIR.mkdir(parents=True, exist_ok=True)
-    preds.to_csv(PRED_DIR / "preds_symmetric_summarization.csv", index=False)
+    preds.to_csv(run_pred_dir() / "preds_symmetric_summarization.csv", index=False)
+    man.note("epocas_rodadas", epochs)
+    man.note("n_sentences", int(n_sent))
     print("\n=== Sumarização simétrica: modelo × condição ===\n" + out.to_string(index=False))
-    return 0
+    return man.finish(0)
 
 
 if __name__ == "__main__":

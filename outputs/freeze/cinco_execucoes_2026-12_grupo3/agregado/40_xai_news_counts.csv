@@ -1,0 +1,6 @@
+grupo,n_noticias,n_mais_de_20_palavras_diferentes,n_exatamente_20,n_menos_de_20,palavras_diferentes_mediana,palavras_diferentes_min,palavras_diferentes_max
+todos,100,86,1,13,38.5,3,214
+TP,25,24,0,1,47.0,18,90
+TN,25,16,0,9,25.0,5,108
+FP,25,25,0,0,42.0,22,214
+FN,25,21,1,3,41.0,3,76

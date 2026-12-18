@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1,Inference (ms),VRAM peak (MB),Params (M)
+bert-large-portuguese-cased,0.9628,0.9628,0.9627,0.9628,5.9639,4309.6115,334

@@ -1,0 +1,7 @@
+particao,classe,n_docs,pct_docs_com_nome,nomes_por_doc,pct_docs_com_pista_temporal,pistas_temporais_por_doc,palavras_media_original,palavras_media_resumo,palavras_media_conjunta
+train,verdadeira,18357,96.8,4.305,64.0,1.236,54.6,54.6,52.4
+train,falsa,18288,73.38,1.975,34.3,0.61,38.1,31.4,30.7
+val,verdadeira,2623,96.84,4.315,63.63,1.192,53.9,53.9,51.7
+val,falsa,2613,72.83,1.93,33.75,0.613,37.7,30.9,30.3
+test,verdadeira,5245,96.99,4.217,64.06,1.255,54.2,54.2,52.1
+test,falsa,5226,73.08,1.901,35.21,0.621,37.7,31.1,30.5

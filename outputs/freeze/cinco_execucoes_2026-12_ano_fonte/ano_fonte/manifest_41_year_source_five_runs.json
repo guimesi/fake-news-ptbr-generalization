@@ -1,0 +1,134 @@
+{
+  "script": "41_year_source_five_runs",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes_ano_fonte",
+  "argumentos": {
+    "seeds": [
+      42,
+      7,
+      2024,
+      123,
+      999
+    ],
+    "run_root": "cinco_execucoes",
+    "out_root": "cinco_execucoes_ano_fonte",
+    "min_n": 10,
+    "merge_years": [
+      2014,
+      2018
+    ],
+    "no_merge": false,
+    "classifiers": null
+  },
+  "inicio": "2026-12-18T04:04:25",
+  "git_commit": "5c25f7a7a15e4fb2f2e45c5a57c957c88436e9d6",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "386b86ba9b2d9ae8be78ad2b256e0289622387ca91783247d45b1228fadcffe3",
+  "codigo_n_arquivos": 128,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {},
+  "geradores": {},
+  "valores": {
+    "execucoes": [
+      7,
+      42,
+      123,
+      999,
+      2024
+    ],
+    "classificadores": [
+      "bert_ft",
+      "cls_logreg",
+      "cls_mlp",
+      "cls_svm",
+      "cnn",
+      "convlstm",
+      "ens2",
+      "ens3",
+      "lstm",
+      "plm_bert_large",
+      "plm_mdeberta",
+      "plm_xlm_r",
+      "tfidf_logreg",
+      "tfidf_mlp",
+      "tfidf_svm",
+      "wens2",
+      "wens3"
+    ],
+    "grupos_de_ano": [
+      "2014 a 2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "fontes": [
+      "noticias.uol.com.br",
+      "boatos.org",
+      "g1.globo.com",
+      "e-farsas.com",
+      "lupa.uol.com.br",
+      "aosfatos.org",
+      "checamos.afp.com",
+      "cnnbrasil.com.br",
+      "politica.estadao.com.br",
+      "extra.globo.com",
+      "projetocomprova.com.br",
+      "uol.com.br",
+      "economia.uol.com.br",
+      "gov.br",
+      "estadao.com.br"
+    ],
+    "cobertura": [
+      {
+        "dimensao": "ano de publicação",
+        "N_teste": 10471,
+        "com_o_dado": 7234,
+        "sem_o_dado": 3237,
+        "grupos": 6,
+        "nos_grupos": 7231,
+        "nos_grupos_verdadeiras": 3801,
+        "nos_grupos_falsas": 3430,
+        "com_o_dado_fora_dos_grupos": 3
+      },
+      {
+        "dimensao": "fonte",
+        "N_teste": 10471,
+        "com_o_dado": 7994,
+        "sem_o_dado": 2477,
+        "grupos": 15,
+        "nos_grupos": 7983,
+        "nos_grupos_verdadeiras": 2757,
+        "nos_grupos_falsas": 5226,
+        "com_o_dado_fora_dos_grupos": 11
+      }
+    ]
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-18T04:04:28",
+  "duracao_min": 0.04
+}

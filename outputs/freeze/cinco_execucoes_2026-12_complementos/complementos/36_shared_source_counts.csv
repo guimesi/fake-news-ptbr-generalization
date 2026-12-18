@@ -1,0 +1,3 @@
+classe,N_teste,com_endereco,com_endereco_em_comum_com_o_treinamento,com_endereco_em_comum_so_com_a_validacao,com_endereco_em_comum
+verdadeira,5245,2768,23,2,25
+falsa,5226,5226,570,9,579

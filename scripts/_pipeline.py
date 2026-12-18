@@ -17,6 +17,21 @@ use a versão mais leve::
     from _pipeline import prepare_through_preprocessing
 
     ctx = prepare_through_preprocessing()
+
+Execuções por semente (cinco execuções)
+---------------------------------------
+Com `--train-seed S` (ver `add_run_args`), só o sorteio do treinamento muda:
+
+- `ctx.seed` continua sendo a semente da PARTIÇÃO (42, do `config.yaml`) e é
+  a que vai para `official_split_indices`, `build_conditions` e afins;
+- a semente do TREINAMENTO fica em `ctx.extras["train_seed"]` (leia com
+  `train_seed_of(ctx)`) e alimenta os geradores globais desde o início do
+  processo, na mesma posição em que a semente 42 entra hoje. Assim,
+  `--train-seed 42` segue exatamente o caminho de uma execução sem a opção;
+- tabelas, figuras, predições e o cache de resultados vão para
+  `outputs/<pasta>/<run-root>/seed_S/`, sem tocar nos arquivos de nome fixo.
+
+Sem `--train-seed`, tudo se comporta como antes.
 """
 
 from __future__ import annotations
@@ -37,19 +52,88 @@ from fakerecogna2.features import (
     make_loaders,
 )
 from fakerecogna2.preprocessing import run_pipeline as preprocessing_pipeline
-from fakerecogna2.utils import get_logger, set_global_seeds
+from fakerecogna2.utils import get_logger, run_tables_dir, set_global_seeds, set_run_subdir
+from fakerecogna2.utils.runs import RunManifest, cached_texts, rng_state_digest
+
+RUN_ROOT_DEFAULT = "cinco_execucoes"
 
 
-def setup_context(seed: int | None = None) -> ExperimentContext:
-    """Cria contexto + dirs + seeds + logger."""
+def add_run_args(parser) -> None:
+    """Acrescenta ao `argparse` as opções das execuções por semente."""
+    g = parser.add_argument_group("execuções por semente")
+    g.add_argument(
+        "--train-seed", type=int, default=None,
+        help="semente do TREINAMENTO desta execução; a partição continua na semente "
+             "do config (42). Com esta opção, as saídas vão para "
+             "outputs/metrics/<run-root>/seed_<S>/ e nada de nome fixo é sobrescrito.",
+    )
+    g.add_argument(
+        "--run-root", default=RUN_ROOT_DEFAULT,
+        help=f"pasta-raiz das execuções por semente (default: {RUN_ROOT_DEFAULT})",
+    )
+
+
+def setup_context(
+    seed: int | None = None,
+    train_seed: int | None = None,
+    run_root: str = RUN_ROOT_DEFAULT,
+) -> ExperimentContext:
+    """Cria contexto + dirs + seeds + logger.
+
+    Args:
+        seed: semente da partição (default: a do config). Sem `train_seed`,
+            é também a semente do treinamento, como sempre foi.
+        train_seed: semente do treinamento de uma execução por semente.
+            Alimenta os geradores globais no lugar de `ctx.seed` e redireciona
+            as saídas para a pasta da execução.
+        run_root: pasta-raiz das execuções por semente.
+    """
     ensure_dirs()
     ctx = ExperimentContext()
     if seed is not None:
         ctx.seed = seed
-    set_global_seeds(ctx.seed)
+    if train_seed is not None:
+        train_seed = int(train_seed)
+        set_run_subdir(f"{run_root}/seed_{train_seed}")
+        ctx.extras["train_seed"] = train_seed
+        ctx.extras["run_root"] = run_root
+        set_global_seeds(train_seed)
+    else:
+        set_global_seeds(ctx.seed)
     log = get_logger()
     log.info(f"seed={ctx.seed} device={ctx.device} max_seq_len={ctx.max_seq_len}")
+    if train_seed is not None:
+        log.info(
+            f"[execução] semente do treinamento={train_seed}; semente da partição={ctx.seed}; "
+            f"saídas em {run_tables_dir()}"
+        )
     return ctx
+
+
+def train_seed_of(ctx: ExperimentContext) -> int:
+    """Semente do treinamento: a de `--train-seed` ou, sem ela, `ctx.seed`."""
+    return int(ctx.extras.get("train_seed", ctx.seed))
+
+
+def in_run_mode(ctx: ExperimentContext) -> bool:
+    """True quando o script roda como execução por semente (`--train-seed`)."""
+    return "train_seed" in ctx.extras
+
+
+def run_pred_dir() -> Path:
+    """Pasta das predições por notícia (dentro da pasta da execução, se houver)."""
+    d = run_tables_dir() / "predictions"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def run_models_dir(ctx: ExperimentContext) -> Path:
+    """Pasta dos classificadores gravados: `outputs/models[/<run-root>]`."""
+    d = ROOT / "outputs" / "models"
+    if in_run_mode(ctx):
+        d = d / ctx.extras.get("run_root", RUN_ROOT_DEFAULT)
+    d.mkdir(parents=True, exist_ok=True)
+    return d
 
 
 def prepare_through_data(
@@ -58,9 +142,11 @@ def prepare_through_data(
     do_extrativa: bool = False,
     do_ner: bool = False,
     do_fakebr: bool = False,
+    train_seed: int | None = None,
+    run_root: str = RUN_ROOT_DEFAULT,
 ) -> ExperimentContext:
     """setup + data pipeline."""
-    ctx = setup_context(seed=seed)
+    ctx = setup_context(seed=seed, train_seed=train_seed, run_root=run_root)
     data_pipeline(
         ctx,
         do_integrity_checks=do_integrity_checks,
@@ -148,7 +234,16 @@ def exit_hard(code: int = 0) -> None:
 
 
 __all__ = [
+    "RUN_ROOT_DEFAULT",
+    "add_run_args",
     "setup_context",
+    "train_seed_of",
+    "in_run_mode",
+    "run_pred_dir",
+    "run_models_dir",
+    "RunManifest",
+    "cached_texts",
+    "rng_state_digest",
     "exit_hard",
     "prepare_through_data",
     "prepare_through_preprocessing",

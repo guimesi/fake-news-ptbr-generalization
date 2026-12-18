@@ -88,6 +88,13 @@ class _PersistentDict(dict):
                 f"[RESULTS] falha ao carregar {self._persist_path}: {e}"
             )
 
+    def _repoint(self, persist_path: Path) -> None:
+        """Passa a ler e gravar em outro arquivo (usado pela subpasta de execução)."""
+        super().clear()
+        self._persist_path = persist_path
+        self._loaded = False
+        self._load_if_needed()
+
     def _save(self) -> None:
         import time
 
@@ -149,6 +156,37 @@ RESULTS_MULTISEED: _PersistentDict = _PersistentDict(
 )
 
 
+# Subpasta de execução: quando definida, `save_table`, `save_plot`, `save_json`
+# e os caches RESULTS passam a gravar em `<pasta>/<subpasta>/`. Serve às
+# execuções por semente (`--train-seed` nos scripts), que não podem sobrescrever
+# as saídas de nome fixo. Sem subpasta, o comportamento é o de sempre.
+_RUN_SUBDIR: str | None = None
+
+
+def set_run_subdir(subdir: str | None) -> None:
+    """Define (ou, com None, desfaz) a subpasta de execução."""
+    global _RUN_SUBDIR
+    _RUN_SUBDIR = subdir or None
+    cache_dir = _RESULTS_CACHE_DIR if _RUN_SUBDIR is None else _RESULTS_CACHE_DIR / _RUN_SUBDIR
+    RESULTS._repoint(cache_dir / "results.json")
+    RESULTS_MULTISEED._repoint(cache_dir / "results_multiseed.json")
+
+
+def get_run_subdir() -> str | None:
+    """Subpasta de execução em vigor (None fora das execuções por semente)."""
+    return _RUN_SUBDIR
+
+
+def run_tables_dir() -> Path:
+    """Pasta das tabelas, já com a subpasta de execução quando houver."""
+    return TABLES_DIR if _RUN_SUBDIR is None else TABLES_DIR / _RUN_SUBDIR
+
+
+def run_plots_dir() -> Path:
+    """Pasta das figuras, já com a subpasta de execução quando houver."""
+    return PLOTS_DIR if _RUN_SUBDIR is None else PLOTS_DIR / _RUN_SUBDIR
+
+
 def clear_results(also_multiseed: bool = True) -> None:
     """Limpa os dicts persistentes (memória + cache em disco).
 
@@ -176,7 +214,8 @@ def save_table(df: pd.DataFrame, name: str, subdir: str | None = None) -> Path:
     `name` pode conter separador de path (ex.: ``"lime/lime_00"``); subdirs
     intermediários são criados automaticamente.
     """
-    base = TABLES_DIR if subdir is None else TABLES_DIR / subdir
+    root = run_tables_dir()
+    base = root if subdir is None else root / subdir
     p = base / f"{name}.csv"
     p.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(p, index=False)
@@ -192,7 +231,8 @@ def save_plot(fig, name: str, subdir: str | None = None) -> Path:
     """
     import matplotlib.pyplot as plt
 
-    base = PLOTS_DIR if subdir is None else PLOTS_DIR / subdir
+    root = run_plots_dir()
+    base = root if subdir is None else root / subdir
     p = base / f"{name}.png"
     p.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(p, bbox_inches="tight", dpi=150)
@@ -206,7 +246,8 @@ def save_json(obj: Any, name: str, subdir: str | None = None) -> Path:
 
     `name` pode conter separador de path; subdirs são criados automaticamente.
     """
-    base = TABLES_DIR if subdir is None else TABLES_DIR / subdir
+    root = run_tables_dir()
+    base = root if subdir is None else root / subdir
     p = base / f"{name}.json"
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("w", encoding="utf-8") as f:
@@ -219,6 +260,10 @@ __all__ = [
     "RESULTS",
     "RESULTS_MULTISEED",
     "clear_results",
+    "set_run_subdir",
+    "get_run_subdir",
+    "run_tables_dir",
+    "run_plots_dir",
     "cleanup",
     "save_table",
     "save_plot",

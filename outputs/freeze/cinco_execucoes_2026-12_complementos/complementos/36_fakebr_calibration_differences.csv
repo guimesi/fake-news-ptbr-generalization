@@ -1,0 +1,7 @@
+classificador,medida,diferenca,n_execucoes,media,dp,ic_lo,ic_hi,t,p,n_negativas,n_positivas
+ens2,ECE,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),5,0.03804282453210568,0.03051490231322657,0.00015356892106748593,0.07593208014314387,2.787698313325855,0.049428089591929535,1,4
+bert_ft,ECE,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),5,0.07774146840319549,0.008668118023031555,0.06697857832181602,0.08850435848457495,20.05455019859094,3.648671092983058e-05,0,5
+tfidf_logreg,ECE,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),1,-0.11481607610443714,,,,,,1,0
+ens2,confianca_media_nos_erros,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),5,0.05042989751185112,0.006243520921510143,0.04267754236157999,0.05818225266212225,18.061071685745517,5.525265506916565e-05,0,5
+bert_ft,confianca_media_nos_erros,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),5,0.03745563070726028,0.004172420820065909,0.03227488598962862,0.042636375424891945,20.073079876981232,3.6353273754556644e-05,0,5
+tfidf_logreg,confianca_media_nos_erros,outro corpus (FakeRecogna 2.0) − em distribuição (Fake.Br Corpus),1,0.03178508699659388,,,,,,0,1

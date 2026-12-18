@@ -1,0 +1,9 @@
+corpus,texto,classe,N,tokens_media,tokens_mediana,fracao_cortada
+teste principal,texto original,verdadeira,5245,138.65738798856054,137.0,0.07492850333651097
+teste principal,texto original,falsa,5226,99.80673555300422,71.0,0.09892843474933027
+teste principal,texto pré-processado,verdadeira,5245,78.63489037178265,77.0,0.0
+teste principal,texto pré-processado,falsa,5226,55.79085342518179,40.0,0.025449674703406047
+Fake.Br Corpus,texto original,verdadeira,3600,262.46777777777777,227.0,0.6055555555555555
+Fake.Br Corpus,texto original,falsa,3600,265.59722222222223,230.0,0.6155555555555555
+Fake.Br Corpus,texto pré-processado,verdadeira,3600,147.91666666666666,129.0,0.18583333333333332
+Fake.Br Corpus,texto pré-processado,falsa,3600,147.64527777777778,129.0,0.18472222222222223

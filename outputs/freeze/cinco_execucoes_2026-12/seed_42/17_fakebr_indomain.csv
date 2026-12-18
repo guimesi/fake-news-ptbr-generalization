@@ -1,0 +1,3 @@
+model,Accuracy,Precision,Recall,F1,N
+Ens2 (CNN+LSTM) [Fake.br in-domain],0.9278,0.928,0.9278,0.9278,1440
+BERTimbau FT [Fake.br in-domain],0.9326,0.9331,0.9326,0.9326,1440

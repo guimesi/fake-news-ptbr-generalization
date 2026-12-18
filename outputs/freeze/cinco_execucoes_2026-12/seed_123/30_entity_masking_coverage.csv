@@ -1,0 +1,7 @@
+particao,classe,n_docs,docs_com_entidade,pct_docs_com_entidade,entidades_por_doc,n_LOC_global,n_ORG_global,n_PER_global,n_docs_global
+train,real,18357,17770,96.8,4.305,90904,27971,53443,52352
+train,fake,18288,13707,74.95,2.31,90904,27971,53443,52352
+val,real,2623,2540,96.84,4.315,90904,27971,53443,52352
+val,fake,2613,1945,74.44,2.279,90904,27971,53443,52352
+test,real,5245,5087,96.99,4.217,90904,27971,53443,52352
+test,fake,5226,3899,74.61,2.229,90904,27971,53443,52352

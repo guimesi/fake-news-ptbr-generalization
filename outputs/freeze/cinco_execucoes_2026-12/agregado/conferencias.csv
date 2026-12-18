@@ -1,0 +1,302 @@
+conferencia,alvo,resultado,detalhe
+cinco_valores,t03.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t03.tfidf_logreg,ok,
+f1_gravado_confere,t03.tfidf_logreg,ok,
+cinco_valores,t03.tfidf_svm,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.tfidf_svm,ok,
+f1_gravado_confere,t03.tfidf_svm,ok,
+cinco_valores,t03.tfidf_mlp,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.tfidf_mlp,ok,
+f1_gravado_confere,t03.tfidf_mlp,ok,
+cinco_valores,t03.cls_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.cls_logreg,ok,
+f1_gravado_confere,t03.cls_logreg,ok,
+cinco_valores,t03.cls_svm,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.cls_svm,ok,
+f1_gravado_confere,t03.cls_svm,ok,
+cinco_valores,t03.cls_mlp,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.cls_mlp,ok,
+f1_gravado_confere,t03.cls_mlp,ok,
+cinco_valores,t03.cnn,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.cnn,ok,
+f1_gravado_confere,t03.cnn,ok,
+cinco_valores,t03.lstm,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.lstm,ok,
+f1_gravado_confere,t03.lstm,ok,
+cinco_valores,t03.convlstm,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.convlstm,ok,
+f1_gravado_confere,t03.convlstm,ok,
+cinco_valores,t03.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.ens2,ok,
+f1_gravado_confere,t03.ens2,ok,
+cinco_valores,t03.ens3,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.ens3,ok,
+f1_gravado_confere,t03.ens3,ok,
+cinco_valores,t03.wens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.wens2,ok,
+f1_gravado_confere,t03.wens2,ok,
+cinco_valores,t03.wens3,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.wens3,ok,
+f1_gravado_confere,t03.wens3,ok,
+cinco_valores,t03.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.bert_ft,ok,
+f1_gravado_confere,t03.bert_ft,ok,
+cinco_valores,t03.plm_bert_large,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.plm_bert_large,ok,
+f1_gravado_confere,t03.plm_bert_large,ok,
+cinco_valores,t03.plm_xlm_r,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.plm_xlm_r,ok,
+f1_gravado_confere,t03.plm_xlm_r,ok,
+cinco_valores,t03.plm_mdeberta,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t03.plm_mdeberta,ok,
+f1_gravado_confere,t03.plm_mdeberta,ok,
+cinco_valores,t05.direto.iid.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.iid.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t05.direto.iid.tfidf_logreg,ok,
+cinco_valores,t05.direto.ood.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.ood.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t05.direto.ood.tfidf_logreg,ok,
+f1_gravado_confere,t05.direto.ood.tfidf_logreg,ok,
+cinco_valores,t05.direto.iid.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.iid.ens2,ok,
+f1_gravado_confere,t05.direto.iid.ens2,ok,
+cinco_valores,t05.direto.ood.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.ood.ens2,ok,
+f1_gravado_confere,t05.direto.ood.ens2,ok,
+cinco_valores,t05.direto.iid.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.iid.bert_ft,ok,
+f1_gravado_confere,t05.direto.iid.bert_ft,ok,
+cinco_valores,t05.direto.ood.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.direto.ood.bert_ft,ok,
+f1_gravado_confere,t05.direto.ood.bert_ft,ok,
+cinco_valores,t05.inverso.iid.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.inverso.iid.ens2,ok,
+f1_gravado_confere,t05.inverso.iid.ens2,ok,
+cinco_valores,t05.inverso.ood.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.inverso.ood.ens2,ok,
+f1_gravado_confere,t05.inverso.ood.ens2,ok,
+cinco_valores,t05.inverso.iid.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.inverso.iid.bert_ft,ok,
+f1_gravado_confere,t05.inverso.iid.bert_ft,ok,
+cinco_valores,t05.inverso.ood.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t05.inverso.ood.bert_ft,ok,
+f1_gravado_confere,t05.inverso.ood.bert_ft,ok,
+cinco_valores,t08.window_unbalanced.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_unbalanced.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t08.window_unbalanced.tfidf_logreg,ok,
+f1_gravado_confere,t08.window_unbalanced.tfidf_logreg,ok,
+cinco_valores,t08.window_unbalanced.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_unbalanced.ens2,ok,
+f1_gravado_confere,t08.window_unbalanced.ens2,ok,
+cinco_valores,t08.window_unbalanced.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_unbalanced.bert_ft,ok,
+f1_gravado_confere,t08.window_unbalanced.bert_ft,ok,
+cinco_valores,t08.control_unbalanced.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_unbalanced.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t08.control_unbalanced.tfidf_logreg,ok,
+f1_gravado_confere,t08.control_unbalanced.tfidf_logreg,ok,
+cinco_valores,t08.control_unbalanced.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_unbalanced.ens2,ok,
+f1_gravado_confere,t08.control_unbalanced.ens2,ok,
+cinco_valores,t08.control_unbalanced.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_unbalanced.bert_ft,ok,
+f1_gravado_confere,t08.control_unbalanced.bert_ft,ok,
+cinco_valores,t08.window_balanced.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_balanced.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t08.window_balanced.tfidf_logreg,ok,
+f1_gravado_confere,t08.window_balanced.tfidf_logreg,ok,
+cinco_valores,t08.window_balanced.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_balanced.ens2,ok,
+f1_gravado_confere,t08.window_balanced.ens2,ok,
+cinco_valores,t08.window_balanced.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.window_balanced.bert_ft,ok,
+f1_gravado_confere,t08.window_balanced.bert_ft,ok,
+cinco_valores,t08.control_balanced.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_balanced.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t08.control_balanced.tfidf_logreg,ok,
+f1_gravado_confere,t08.control_balanced.tfidf_logreg,ok,
+cinco_valores,t08.control_balanced.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_balanced.ens2,ok,
+f1_gravado_confere,t08.control_balanced.ens2,ok,
+cinco_valores,t08.control_balanced.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t08.control_balanced.bert_ft,ok,
+f1_gravado_confere,t08.control_balanced.bert_ft,ok,
+cinco_valores,t09.original.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.original.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t09.original.tfidf_logreg,ok,
+f1_gravado_confere,t09.original.tfidf_logreg,ok,
+cinco_valores,t09.original.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.original.ens2,ok,
+f1_gravado_confere,t09.original.ens2,ok,
+cinco_valores,t09.original.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.original.bert_ft,ok,
+f1_gravado_confere,t09.original.bert_ft,ok,
+cinco_valores,t09.sensitivity.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.sensitivity.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t09.sensitivity.tfidf_logreg,ok,
+f1_gravado_confere,t09.sensitivity.tfidf_logreg,ok,
+cinco_valores,t09.sensitivity.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.sensitivity.ens2,ok,
+f1_gravado_confere,t09.sensitivity.ens2,ok,
+cinco_valores,t09.sensitivity.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.sensitivity.bert_ft,ok,
+f1_gravado_confere,t09.sensitivity.bert_ft,ok,
+cinco_valores,t09.retrain.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.retrain.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t09.retrain.tfidf_logreg,ok,
+f1_gravado_confere,t09.retrain.tfidf_logreg,ok,
+cinco_valores,t09.retrain.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.retrain.ens2,ok,
+f1_gravado_confere,t09.retrain.ens2,ok,
+cinco_valores,t09.retrain.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t09.retrain.bert_ft,ok,
+f1_gravado_confere,t09.retrain.bert_ft,ok,
+cinco_valores,t10.original.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.original.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t10.original.tfidf_logreg,ok,
+f1_gravado_confere,t10.original.tfidf_logreg,ok,
+cinco_valores,t10.original.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.original.ens2,ok,
+f1_gravado_confere,t10.original.ens2,ok,
+cinco_valores,t10.original.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.original.bert_ft,ok,
+f1_gravado_confere,t10.original.bert_ft,ok,
+cinco_valores,t10.sensitivity.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.sensitivity.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t10.sensitivity.tfidf_logreg,ok,
+f1_gravado_confere,t10.sensitivity.tfidf_logreg,ok,
+cinco_valores,t10.sensitivity.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.sensitivity.ens2,ok,
+f1_gravado_confere,t10.sensitivity.ens2,ok,
+cinco_valores,t10.sensitivity.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.sensitivity.bert_ft,ok,
+f1_gravado_confere,t10.sensitivity.bert_ft,ok,
+cinco_valores,t10.retrain.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.retrain.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t10.retrain.tfidf_logreg,ok,
+f1_gravado_confere,t10.retrain.tfidf_logreg,ok,
+cinco_valores,t10.retrain.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.retrain.ens2,ok,
+f1_gravado_confere,t10.retrain.ens2,ok,
+cinco_valores,t10.retrain.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t10.retrain.bert_ft,ok,
+f1_gravado_confere,t10.retrain.bert_ft,ok,
+cinco_valores,t11.original.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.original.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t11.original.tfidf_logreg,ok,
+f1_gravado_confere,t11.original.tfidf_logreg,ok,
+cinco_valores,t11.original.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.original.ens2,ok,
+f1_gravado_confere,t11.original.ens2,ok,
+cinco_valores,t11.original.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.original.bert_ft,ok,
+f1_gravado_confere,t11.original.bert_ft,ok,
+cinco_valores,t11.sensitivity.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.sensitivity.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t11.sensitivity.tfidf_logreg,ok,
+f1_gravado_confere,t11.sensitivity.tfidf_logreg,ok,
+cinco_valores,t11.sensitivity.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.sensitivity.ens2,ok,
+f1_gravado_confere,t11.sensitivity.ens2,ok,
+cinco_valores,t11.sensitivity.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.sensitivity.bert_ft,ok,
+f1_gravado_confere,t11.sensitivity.bert_ft,ok,
+cinco_valores,t11.retrain.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.retrain.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t11.retrain.tfidf_logreg,ok,
+f1_gravado_confere,t11.retrain.tfidf_logreg,ok,
+cinco_valores,t11.retrain.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.retrain.ens2,ok,
+f1_gravado_confere,t11.retrain.ens2,ok,
+cinco_valores,t11.retrain.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t11.retrain.bert_ft,ok,
+f1_gravado_confere,t11.retrain.bert_ft,ok,
+cinco_valores,t15.abstrativa_test.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.abstrativa_test.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t15.abstrativa_test.tfidf_logreg,ok,
+f1_gravado_confere,t15.abstrativa_test.tfidf_logreg,ok,
+cinco_valores,t15.paired_test.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.paired_test.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t15.paired_test.tfidf_logreg,ok,
+f1_gravado_confere,t15.paired_test.tfidf_logreg,ok,
+cinco_valores,t15.clean_eval.tfidf_logreg,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.clean_eval.tfidf_logreg,ok,
+valor_unico_sem_sorteio,t15.clean_eval.tfidf_logreg,ok,
+f1_gravado_confere,t15.clean_eval.tfidf_logreg,ok,
+cinco_valores,t15.abstrativa_test.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.abstrativa_test.ens2,ok,
+f1_gravado_confere,t15.abstrativa_test.ens2,ok,
+cinco_valores,t15.paired_test.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.paired_test.ens2,ok,
+f1_gravado_confere,t15.paired_test.ens2,ok,
+cinco_valores,t15.clean_eval.ens2,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.clean_eval.ens2,ok,
+f1_gravado_confere,t15.clean_eval.ens2,ok,
+cinco_valores,t15.abstrativa_test.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.abstrativa_test.bert_ft,ok,
+f1_gravado_confere,t15.abstrativa_test.bert_ft,ok,
+cinco_valores,t15.paired_test.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.paired_test.bert_ft,ok,
+f1_gravado_confere,t15.paired_test.bert_ft,ok,
+cinco_valores,t15.clean_eval.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.clean_eval.bert_ft,ok,
+f1_gravado_confere,t15.clean_eval.bert_ft,ok,
+cinco_valores,t15.extrativa_inteira.bert_ft,ok,5 de 5 execuções
+mesmas_noticias_entre_sementes,t15.extrativa_inteira.bert_ft,ok,
+f1_gravado_confere,t15.extrativa_inteira.bert_ft,ok,
+mcnemar_em_todas_as_execucoes,tabela_04,ok,5 de 5 execuções com os sete classificadores
+condicao_original_igual_entre_scripts,"regressão logística, texto original",ok,
+condicao_original_igual_entre_scripts,"ensemble CNN+LSTM, texto original",ok,
+condicao_original_igual_entre_scripts,"BERTimbau ajustado, texto original",ok,
+execucao_concluida,30_direct_fakebr_ens2_baseline,ok,
+particao_identica_a_congelada,30_direct_fakebr_ens2_baseline,ok,
+textos_iguais_entre_sementes,30_direct_fakebr_ens2_baseline,ok,5 conjuntos de textos
+execucao_concluida,20_bert_ft_clean_multiseed,ok,
+particao_identica_a_congelada,20_bert_ft_clean_multiseed,ok,
+textos_iguais_entre_sementes,20_bert_ft_clean_multiseed,ok,3 conjuntos de textos
+execucao_concluida,17_cross_dataset_inverse,ok,
+particao_identica_a_congelada,17_cross_dataset_inverse,ok,
+textos_iguais_entre_sementes,17_cross_dataset_inverse,ok,4 conjuntos de textos
+execucao_concluida,29_entity_masking,ok,
+particao_identica_a_congelada,29_entity_masking,ok,
+textos_iguais_entre_sementes,29_entity_masking,ok,7 conjuntos de textos
+execucao_concluida,25_symmetric_summarization,ok,
+particao_identica_a_congelada,25_symmetric_summarization,ok,
+textos_iguais_entre_sementes,25_symmetric_summarization,ok,7 conjuntos de textos
+execucao_concluida,24_temporal_masking,ok,
+particao_identica_a_congelada,24_temporal_masking,ok,
+textos_iguais_entre_sementes,24_temporal_masking,ok,7 conjuntos de textos
+execucao_concluida,23_temporal_window,ok,
+particao_identica_a_congelada,23_temporal_window,ok,
+textos_iguais_entre_sementes,23_temporal_window,ok,16 conjuntos de textos
+execucao_concluida,27_extrativa_clean_eval,ok,
+particao_identica_a_congelada,27_extrativa_clean_eval,ok,
+textos_iguais_entre_sementes,27_extrativa_clean_eval,ok,7 conjuntos de textos
+execucao_concluida,33_iid_five_runs_baselines,ok,
+particao_identica_a_congelada,33_iid_five_runs_baselines,ok,
+textos_iguais_entre_sementes,33_iid_five_runs_baselines,ok,4 conjuntos de textos
+execucao_concluida,33_iid_five_runs_deep,ok,
+particao_identica_a_congelada,33_iid_five_runs_deep,ok,
+textos_iguais_entre_sementes,33_iid_five_runs_deep,ok,4 conjuntos de textos
+execucao_concluida,33_iid_five_runs_plm_bert_large,ok,
+particao_identica_a_congelada,33_iid_five_runs_plm_bert_large,ok,
+textos_iguais_entre_sementes,33_iid_five_runs_plm_bert_large,ok,4 conjuntos de textos
+execucao_concluida,33_iid_five_runs_plm_xlm_r,ok,
+particao_identica_a_congelada,33_iid_five_runs_plm_xlm_r,ok,
+textos_iguais_entre_sementes,33_iid_five_runs_plm_xlm_r,ok,4 conjuntos de textos
+execucao_concluida,33_iid_five_runs_plm_mdeberta,ok,
+particao_identica_a_congelada,33_iid_five_runs_plm_mdeberta,ok,
+textos_iguais_entre_sementes,33_iid_five_runs_plm_mdeberta,ok,4 conjuntos de textos
+execucao_concluida,21_xai_triangulation,ok,
+particao_identica_a_congelada,21_xai_triangulation,ok,
+textos_iguais_entre_sementes,21_xai_triangulation,ok,1 conjuntos de textos
+mesmo_codigo_em_todas_as_execucoes,manifestos,ok,d3f16ac5d87c: 70 manifestos
+codigo_sem_alteracao_fora_do_commit,manifestos,ok,
+mesmas_doze_noticias,24_xai_triangulation,ok,12 notícias em 5 execuções
+cinco_valores,24_xai_triangulation,ok,5 de 5 execuções
+execucao_concluida,35_cv_main_classifiers,ok,estado: ok
+mesmo_codigo_em_todas_as_execucoes,35_cv_main_classifiers,ok,d3f16ac5d87c
+cinco_valores,tabela_20.f1_tfidf_logreg,ok,5 de 5 divisões
+cinco_valores,tabela_20.f1_bert_ft,ok,5 de 5 divisões
+congelados_intactos,outputs/freeze,ok,

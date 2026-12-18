@@ -11,6 +11,10 @@ experiment:
   seed: 42
   # CRÍTICO: seeds para multi-seed averaging (CIs nos modelos deep). Não alterar.
   seeds_multi: [42, 7, 2024]
+  # Sementes de TREINAMENTO das cinco execuções (opção --train-seed dos
+  # scripts). A partição dos dados continua definida por `seed` (42).
+  # Fixadas no plano de 14/12/2026, antes de qualquer execução. Não alterar.
+  seeds_five: [42, 7, 2024, 123, 999]
 
 data:
   # Template do dataset principal (HuggingFace Hub). `{variant}` é substituído

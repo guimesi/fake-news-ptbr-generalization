@@ -1,0 +1,3 @@
+model,N,ECE,Brier,mean_confidence,mean_conf_on_errors
+BERTimbau FT → Fake.br,7200,0.2071,0.2638,0.8676,0.8389
+BERTimbau FT → Extrativa,52285,0.0396,0.0175,0.9409,0.7805

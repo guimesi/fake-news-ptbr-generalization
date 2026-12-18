@@ -1,0 +1,103 @@
+{
+  "script": "25_symmetric_summarization",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 123,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_123",
+  "argumentos": {
+    "n_sentences": null,
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "train_seed": 123,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T09:28:58",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "orig_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "orig_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "orig_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "sym_treino": {
+      "n": 36645,
+      "sha256": "6ecee954c7ce410059ace2eaecc4a0a0b404bf25918d0901d28c42c7f5c4c40c"
+    },
+    "sym_validacao": {
+      "n": 5236,
+      "sha256": "452bb021ff5c4e770683b52abb606b137af1efe077af623d4e9f2605184a1ccd"
+    },
+    "sym_teste": {
+      "n": 10471,
+      "sha256": "9d5cc251ce52a778bf7117a7844401148f622943ce2cd0e267952e2f4bf2aa18"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    }
+  },
+  "geradores": {
+    "antes_ens2_original": "315a7261d515967b",
+    "antes_ens2_retreino": "6ccfe86ce459d542"
+  },
+  "valores": {
+    "cache_de_textos": {
+      "nome": "resumo_classe_falsa",
+      "chave": "0206ed660d23f484",
+      "arquivo": "resumo_classe_falsa_0206ed660d23f484.json.gz",
+      "origem": "cache",
+      "rng_neutro": true
+    },
+    "epocas_rodadas": {
+      "ens2_original": {
+        "CNN": 10,
+        "LSTM": 9
+      },
+      "ens2_retrain": {
+        "CNN": 15,
+        "LSTM": 15
+      },
+      "bert_ft_original": 10,
+      "bert_ft_retrain": 10
+    },
+    "n_sentences": 4
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T10:09:04",
+  "duracao_min": 40.11
+}

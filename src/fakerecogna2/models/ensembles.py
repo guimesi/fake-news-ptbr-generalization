@@ -108,18 +108,19 @@ def train_ensemble_on_variant(
 
     Returns:
         dict com Accuracy, F1 (float), y_pred (np.ndarray) e probs
-        (torch.Tensor [N, C]) do ensemble; se `extra_eval`, inclui
+        (torch.Tensor [N, C]) do ensemble, mais `epochs_run` (épocas rodadas
+        por rede) e `epochs_limit`; se `extra_eval`, inclui
         "extra": {nome: {Accuracy, F1, y_pred, probs}}.
     """
     cnn = cnn_cls(**cnn_kwargs)
-    cnn, _ = train_model(
+    cnn, hist_cnn = train_model(
         cnn, tr_loader, vl_loader, device=device, epochs=epochs,
         model_name=f"CNN_{suffix}", seed=seed,
     )
     _, _, _, cnn_p = evaluate_model(cnn, te_loader, device=device, name=f"CNN_{suffix}")
 
     lstm = lstm_cls(**lstm_kwargs)
-    lstm, _ = train_model(
+    lstm, hist_lstm = train_model(
         lstm, tr_loader, vl_loader, device=device, epochs=epochs,
         model_name=f"LSTM_{suffix}", seed=seed,
     )
@@ -154,6 +155,9 @@ def train_ensemble_on_variant(
     out: dict[str, Any] = {
         "Accuracy": float(acc), "F1": float(f1),
         "y_pred": ens_preds, "probs": ens_probs,
+        # Épocas que cada rede rodou (igual a `epochs_limit` = foi até o limite).
+        "epochs_run": {"CNN": len(hist_cnn["val_loss"]), "LSTM": len(hist_lstm["val_loss"])},
+        "epochs_limit": int(epochs),
     }
     if extra:
         out["extra"] = extra

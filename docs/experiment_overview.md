@@ -43,7 +43,9 @@ regularidade do corpus por vez.
 | Ablações | Pré-proc, max_len, learning curve, faixa de comprimento, equalizador linguístico, estabilidade XAI, disk size | `src/fakerecogna2/evaluation/ablations.py`, `preprocessing/equalizer.py`, `explainability/stability.py` |
 
 Essas etapas são as de `scripts/run_all.py`. Os experimentos da versão de
-defesa estão em scripts próprios, listados abaixo.
+defesa estão em scripts próprios, listados abaixo. Os valores de desempenho da
+dissertação são médias de cinco execuções desses scripts, com as sementes de
+treinamento 42, 7, 2024, 123 e 999 e a mesma partição dos dados.
 
 ## Experimentos da versão de defesa (scripts 16 a 32)
 
@@ -67,11 +69,37 @@ defesa estão em scripts próprios, listados abaixo.
 | 31 | Contagem anual de publicações sobre *fake news* em português (OpenAlex e outras bases) |
 | 32 | Figuras da dissertação |
 
+## Cinco execuções e conferências (scripts 33 a 41)
+
+Os scripts 17, 20, 21, 23, 24, 25, 27, 29, 30, 33, 37 e 39 aceitam
+`--train-seed S`, que muda só a semente do treinamento. A partição continua a
+da semente 42. As saídas de cada semente vão para
+`outputs/metrics/<run-root>/seed_S/`, com as predições por notícia e um
+manifesto por script.
+
+| Script | O que faz |
+|-------:|-----------|
+| 33 | Desempenho em distribuição dos dezessete classificadores, por semente |
+| 34 | Agregação das cinco execuções: média, desvio-padrão, intervalos de confiança, teste *t* pareado e teste de McNemar por execução, com correção de Holm, e conferências |
+| 35 | Validação cruzada da regressão logística e do BERTimbau ajustado nas mesmas cinco divisões |
+| 36 | Seis conferências em CPU: regressão logística treinada no Fake.Br Corpus, calibração e pares de notícias no Fake.Br Corpus, notícias com a mesma URL de origem, sonda do ano como categoria, janela temporal em 50 sorteios e sentido inverso com mais épocas |
+| 37 | Remoção conjunta (resumo, pistas temporais e nomes no mesmo texto) e comprimento igualado, com sensibilidade e retreino |
+| 38 | Sondas de atalho no Fake.Br Corpus |
+| 39 | BERTimbau ajustado com o texto sem o pré-processamento |
+| 40 | Explicabilidade com cem notícias: lista das notícias, agregação da concordância entre os métodos e do teste de retirada das palavras apontadas, e comparação com duas listas sorteadas |
+| 41 | Desempenho por ano de publicação e por fonte nas cinco execuções |
+
+As cadeias `run_cinco_execucoes.ps1` e `run_grupo3.ps1` rodam os scripts
+semente por semente, com um registro por etapa, e podem ser retomadas.
+
 ## Métricas usadas
 
 - **Classificação**: accuracy, precision/recall/F1 macro, ROC-AUC
 - **Calibração**: ECE, Brier score, reliability diagram
-- **Significância**: McNemar pairwise + correção Holm
+- **Significância**: McNemar pairwise + correção Holm, em cada execução;
+  teste *t* pareado entre as cinco execuções
+- **Variação entre execuções**: desvio-padrão do F1 macro nas cinco execuções
+  e intervalo de confiança de 95% das diferenças pela distribuição *t*
 - **Robustez**: bootstrap CI (1000+ iterações), 5-fold CV sem leakage
 - **XAI**: top-k LIME, Integrated Gradients, Attention Rollout, Jaccard de
   estabilidade
@@ -83,11 +111,14 @@ defesa estão em scripts próprios, listados abaixo.
 - Seed determinística: `42` (constante `SEED` em
   `src/fakerecogna2/config.py`).
 - Seeds para IC: `[42, 7, 2024]` (`SEEDS_MULTI`).
+- Cinco execuções com as sementes de treinamento 42, 7, 2024, 123 e 999
+  (`--train-seed`); a semente da partição é sempre 42.
 - `cudnn.deterministic = True` (custo de performance assumido).
 - Splits estratificados fixos sobre `text_proc` (texto preprocessado).
 - Hiperparâmetros congelados em `configs/config.yaml`.
 - Insumos e resultados da versão de defesa congelados em `outputs/freeze/`
-  (`banca_2026-09/` e `metrics/`), com as somas SHA-256 das tabelas.
+  (`banca_2026-09/`, `metrics/` e as cinco pastas `cinco_execucoes_2026-12*`),
+  com as somas SHA-256 dos arquivos e as predições por notícia.
 
 ## Datasets
 
@@ -127,17 +158,21 @@ Os arquivos de origem estão em `outputs/freeze/`; o documento
 `docs/origem_dos_resultados.md` indica o arquivo de cada tabela, figura e
 número da dissertação.
 
-- **Em distribuição** (teste principal, 10.471 notícias): F1 macro de 0,962
-  no BERTimbau ajustado, 0,961 no *ensemble* CNN+LSTM e 0,93 na regressão
-  logística sobre TF-IDF.
-- **Entre corpora** (F1 macro): do FakeRecogna 2.0 para o Fake.Br Corpus,
-  0,680 na regressão logística, 0,687 no *ensemble* CNN+LSTM e 0,652 no
-  BERTimbau ajustado (quedas de 25,2, 27,3 e 30,8 pontos); do Fake.Br Corpus
-  para o FakeRecogna 2.0, 0,688 no *ensemble* CNN+LSTM e 0,673 no BERTimbau
-  ajustado (quedas de 24,0 e 26,0 pontos).
+- **Em distribuição** (teste principal, 10.471 notícias; média de cinco
+  execuções): F1 macro de 0,962 no BERTimbau ajustado, 0,962 no *ensemble*
+  CNN+LSTM e 0,932 na regressão logística sobre TF-IDF.
+- **Entre corpora** (F1 macro; média de cinco execuções): do FakeRecogna 2.0
+  para o Fake.Br Corpus, 0,680 na regressão logística, 0,702 no *ensemble*
+  CNN+LSTM e 0,684 no BERTimbau ajustado (quedas de 25,2, 25,8 e 27,8
+  pontos); do Fake.Br Corpus para o FakeRecogna 2.0, 0,716 na regressão
+  logística, 0,697 no *ensemble* CNN+LSTM e 0,683 no BERTimbau ajustado
+  (quedas de 20,9, 23,6 e 24,4 pontos).
 - **Sondas de atalho**: a sonda que recebe só a categoria da notícia alcança
-  F1 macro de 0,961, o mesmo do *ensemble* CNN+LSTM.
-- **Experimentos de remoção**: diferenças maiores do que meio ponto só na
-  janela temporal (regressão logística, 2,2 pontos; 0,7 na janela
-  balanceada) e no mascaramento dos nomes sem retreino (0,7, 3,8 e 2,6
-  pontos); com retreino, todas ficam abaixo de meio ponto.
+  F1 macro de 0,961, contra 0,962 do *ensemble* CNN+LSTM.
+- **Experimentos de remoção** (diferença média das cinco execuções): na janela
+  temporal, só a regressão logística passa de meio ponto (2,2 pontos; 0,7 na
+  janela balanceada). Com a alteração só no teste, passam de meio ponto o
+  mascaramento dos nomes, a remoção conjunta e o comprimento igualado, nos
+  três classificadores (de 0,7 a 12,9 pontos). Com retreino, passam de meio
+  ponto o comprimento igualado, nos três classificadores (de 2,1 a 2,8
+  pontos), e a remoção conjunta no *ensemble* CNN+LSTM (0,54 ponto).

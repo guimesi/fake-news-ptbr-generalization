@@ -1,0 +1,4 @@
+classificador,medida,diferenca,n_execucoes,media,dp,ic_lo,ic_hi,t,p,n_negativas,n_positivas
+ens2,F1_macro,par no treinamento − par fora do treinamento,5,0.016898474664913142,0.0023383940696074437,0.013994974935068393,0.019801974394757893,16.159012100619588,8.57994196072485e-05,0,5
+bert_ft,F1_macro,par no treinamento − par fora do treinamento,5,0.0041245437486116645,0.003374081812560382,-6.493216503866261e-05,0.00831401966226199,2.73341332854905,0.05225880080337591,0,5
+tfidf_logreg,F1_macro,par no treinamento − par fora do treinamento,1,-0.018365509938090607,,,,,,1,0

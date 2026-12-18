@@ -1,0 +1,93 @@
+{
+  "script": "39_bert_ft_original_text",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes_grupo3/seed_7",
+  "argumentos": {
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "aggregate": false,
+    "seeds": [
+      42,
+      7,
+      2024,
+      123,
+      999
+    ],
+    "reference_root": "cinco_execucoes",
+    "train_seed": 7,
+    "run_root": "cinco_execucoes_grupo3"
+  },
+  "inicio": "2026-12-16T05:08:01",
+  "git_commit": "35937ad0f7965d725576d5a128cd94e859f4fcd9",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "6bbf1a7a2c5c13edd4e8ecfaf8e4732f57e159b0a3e38c97c4464eb396a12ed8",
+  "codigo_n_arquivos": 126,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "original_treino": {
+      "n": 36645,
+      "sha256": "4a9526cbae5c0c9053b34790008ded482c7c7949ac5645b17f5b48d718daf6b8"
+    },
+    "original_validacao": {
+      "n": 5236,
+      "sha256": "a7489705ec84187d812e32dd8e36f05a1b4d1e6186dc299ec4cf92af46fbcbac"
+    },
+    "original_teste": {
+      "n": 10471,
+      "sha256": "18438f3c1649d77224cfd4fc40332ac582b965b1b55530008713a617615d2aa9"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    },
+    "fakebr_original": {
+      "n": 7200,
+      "sha256": "86f93dce50df1f79d1796ef691241b80d8c887763774d939322f53d452e21189"
+    }
+  },
+  "geradores": {
+    "antes_bert_ft_texto_original": "a61e2546be49e238"
+  },
+  "valores": {
+    "marcas_retiradas_n_textos": {
+      "</s>": 13921,
+      "<s>": 0,
+      "<unk>": 2,
+      "<pad>": 0
+    },
+    "epocas_rodadas": {
+      "bert_ft_texto_original": 7
+    },
+    "limite_de_epocas": 10,
+    "f1_macro": {
+      "teste principal": 0.981186,
+      "Fake.Br Corpus": 0.595408
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T05:18:52",
+  "duracao_min": 10.85
+}

@@ -1,0 +1,88 @@
+{
+  "script": "27_extrativa_clean_eval",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 123,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_123",
+  "argumentos": {
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "train_seed": 123,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T15:04:20",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "abstrativa_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "abstrativa_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "abstrativa_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "extrativa_clean_eval": {
+      "n": 10516,
+      "sha256": "d05c4c8f80fd429798b185a36e7c830a1231cb5907002bc453e80a92f540cd3e"
+    },
+    "extrativa_clean_eval_posicoes": {
+      "n": 10516,
+      "sha256": "59290e88311eb92c5baf2a3ff149e6e0b9bec342a44decb9d64d2159d5cb3790"
+    },
+    "extrativa_paired_test": {
+      "n": 10491,
+      "sha256": "5903561a553ecea3ab2bafc47e37b190ebd85885234713711242d780b4430812"
+    },
+    "extrativa_paired_test_posicoes": {
+      "n": 10491,
+      "sha256": "683d20eb4b3b8e1d4165293e7034ed1c4f92bb11df1c1cb93fc52a6c4ab2770a"
+    }
+  },
+  "geradores": {
+    "antes_ens2": "60a4f5f1d8a1f81d"
+  },
+  "valores": {
+    "epocas_rodadas": {
+      "ens2": {
+        "CNN": 10,
+        "LSTM": 9
+      },
+      "bert_ft": 10
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T15:25:08",
+  "duracao_min": 20.8
+}

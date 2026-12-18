@@ -43,6 +43,10 @@ def _g(*keys: str, default=None):
 # --- Determinismo ------------------------------------------------------------
 SEED: int = int(_g("experiment", "seed", default=42))
 SEEDS_MULTI: list[int] = list(_g("experiment", "seeds_multi", default=[42, 7, 2024]))
+# Sementes de treinamento das cinco execuções; a partição continua em SEED.
+SEEDS_FIVE: list[int] = list(
+    _g("experiment", "seeds_five", default=[42, 7, 2024, 123, 999])
+)
 
 # --- Dataset -----------------------------------------------------------------
 DATASET_HF_ID_TEMPLATE: str = _g(
@@ -176,6 +180,7 @@ __all__ = [
     "CONFIG_PATH",
     "SEED",
     "SEEDS_MULTI",
+    "SEEDS_FIVE",
     "DATASET_HF_ID_TEMPLATE",
     "TEXT_COLUMNS_ABSTRATIVA",
     "TEXT_COLUMNS_EXTRATIVA",

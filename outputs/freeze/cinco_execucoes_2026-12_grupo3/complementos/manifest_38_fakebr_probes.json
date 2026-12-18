@@ -1,0 +1,88 @@
+{
+  "script": "38_fakebr_probes",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes_grupo3/complementos",
+  "argumentos": {
+    "run_root": "cinco_execucoes_grupo3",
+    "out_subdir": "complementos",
+    "top_ks": [
+      6,
+      20,
+      50
+    ],
+    "inverse_run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-16T04:35:43",
+  "git_commit": "3cb4f21343c30d0cef6eae7e0307d54619b3d107",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "6bbf1a7a2c5c13edd4e8ecfaf8e4732f57e159b0a3e38c97c4464eb396a12ed8",
+  "codigo_n_arquivos": 126,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "fakebr_train": {
+      "n": 5040,
+      "sha256": "641121709e0aed83ddee4fda30607d29551342ed5f26854b73fb90b37aecd2a1"
+    },
+    "fakebr_val": {
+      "n": 720,
+      "sha256": "2647401f24d74457c68d5ac73a0f82fe142a3cf1dfba9a718c594b1fdecf8e5a"
+    },
+    "fakebr_test": {
+      "n": 1440,
+      "sha256": "273c2277fcc0678c515bb8f4f027e79984753d57160a895d6074de0c50f62496"
+    }
+  },
+  "geradores": {},
+  "valores": {
+    "mesma_divisao_do_script_17": {
+      "fakebr_train": true,
+      "fakebr_val": true,
+      "fakebr_test": true
+    },
+    "metadados": {
+      "n_noticias": 7200,
+      "com_metadados": 7196,
+      "com_ano": 7192
+    },
+    "palavras_por_classe_no_treinamento": {
+      "verdadeiras": 105.15912698412698,
+      "falsas": 102.36865079365079
+    },
+    "f1_macro": {
+      "número de palavras": 0.4983,
+      "6 palavras mais associadas a cada classe": 0.7447,
+      "20 palavras mais associadas a cada classe": 0.8179,
+      "50 palavras mais associadas a cada classe": 0.8583,
+      "categoria": 0.5006,
+      "ano como número e indicador de data não lida": 0.703,
+      "ano como categoria (um indicador por ano e um para a data não lida)": 0.7062,
+      "ano como categoria; treinamento e teste só com data lida": 0.7067
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T04:35:46",
+  "duracao_min": 0.05
+}

@@ -1,0 +1,10 @@
+modelo,fatia,N,Accuracy,F1
+TFIDF+LogReg,abstrativa_test,10471,0.9321,0.9321
+TFIDF+LogReg,clean_eval,10516,0.9359,0.9359
+TFIDF+LogReg,paired_test,10491,0.9359,0.9359
+Ens2 (CNN+LSTM),abstrativa_test,10471,0.9601,0.9601
+Ens2 (CNN+LSTM),clean_eval,10516,0.9594,0.9594
+Ens2 (CNN+LSTM),paired_test,10491,0.9593,0.9593
+BERTimbau FT,abstrativa_test,10471,0.9602,0.9602
+BERTimbau FT,clean_eval,10516,0.96,0.96
+BERTimbau FT,paired_test,10491,0.9597,0.9597

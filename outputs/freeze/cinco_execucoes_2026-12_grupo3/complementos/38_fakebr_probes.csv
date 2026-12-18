@@ -1,0 +1,9 @@
+sonda,n_atributos,N_treino,N_teste,F1_macro,acuracia
+número de palavras,1,5040,1440,0.49832397362065306,0.50625
+6 palavras mais associadas a cada classe,12,5040,1440,0.744719844466892,0.7493055555555556
+20 palavras mais associadas a cada classe,40,5040,1440,0.8178855258381668,0.8180555555555555
+50 palavras mais associadas a cada classe,100,5040,1440,0.8583308737998923,0.8583333333333333
+categoria,7,5040,1440,0.5006242197253433,0.5069444444444444
+ano como número e indicador de data não lida,2,5040,1440,0.7029774349361979,0.7138888888888889
+ano como categoria (um indicador por ano e um para a data não lida),11,5040,1440,0.7061723951050791,0.7173611111111111
+ano como categoria; treinamento e teste só com data lida,10,5033,1439,0.7066744989356147,0.7178596247394023

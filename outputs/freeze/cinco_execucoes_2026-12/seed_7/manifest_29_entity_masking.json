@@ -1,0 +1,107 @@
+{
+  "script": "29_entity_masking",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_7",
+  "argumentos": {
+    "labels": [
+      "PER",
+      "ORG",
+      "LOC"
+    ],
+    "token": "entmask",
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "train_seed": 7,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T04:08:42",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "orig_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "orig_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "orig_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "mask_treino": {
+      "n": 36645,
+      "sha256": "39c66400c1e2800b467bd7857889e6401ca60375307e9637adab291300a62acd"
+    },
+    "mask_validacao": {
+      "n": 5236,
+      "sha256": "ca1e143984ac1de1bdaab16d228d4d26b1b83e3159376e49b89500121f248533"
+    },
+    "mask_teste": {
+      "n": 10471,
+      "sha256": "b251a1b2cca6e812d6e79f2c93c4d71514df41168b952e84a8dfc0f961892778"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    }
+  },
+  "geradores": {
+    "antes_ens2_original": "a61e2546be49e238",
+    "antes_ens2_retreino": "2b8b456ef130e206"
+  },
+  "valores": {
+    "cache_de_textos": {
+      "nome": "entidades_mascaradas",
+      "chave": "f0a602e56c7298ec",
+      "arquivo": "entidades_mascaradas_f0a602e56c7298ec.json.gz",
+      "origem": "cache",
+      "rng_neutro": true
+    },
+    "epocas_rodadas": {
+      "ens2_original": {
+        "CNN": 13,
+        "LSTM": 9
+      },
+      "ens2_retrain": {
+        "CNN": 9,
+        "LSTM": 11
+      },
+      "bert_ft_original": 9,
+      "bert_ft_retrain": 8
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T04:43:42",
+  "duracao_min": 34.99
+}

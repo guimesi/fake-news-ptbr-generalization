@@ -10,6 +10,10 @@ from .io_utils import (
     ARTIFACTS_DIR,
     RESULTS,
     RESULTS_MULTISEED,
+    set_run_subdir,
+    get_run_subdir,
+    run_tables_dir,
+    run_plots_dir,
 )
 
 __all__ = [
@@ -24,4 +28,8 @@ __all__ = [
     "ARTIFACTS_DIR",
     "RESULTS",
     "RESULTS_MULTISEED",
+    "set_run_subdir",
+    "get_run_subdir",
+    "run_tables_dir",
+    "run_plots_dir",
 ]

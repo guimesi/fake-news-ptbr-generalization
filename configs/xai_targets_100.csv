@@ -1,0 +1,101 @@
+idx,tag,y_true,y_pred,origem,descricao,n_palavras,n_palavras_diferentes
+9758,TP,0,0,lista anterior,verdadeira classificada como verdadeira,54,47
+1369,TP,0,0,lista anterior,verdadeira classificada como verdadeira,61,54
+141,TP,0,0,lista anterior,verdadeira classificada como verdadeira,46,37
+866,TP,0,0,sorteio,verdadeira classificada como verdadeira,56,51
+897,TP,0,0,sorteio,verdadeira classificada como verdadeira,95,78
+938,TP,0,0,sorteio,verdadeira classificada como verdadeira,73,58
+1292,TP,0,0,sorteio,verdadeira classificada como verdadeira,23,21
+2055,TP,0,0,sorteio,verdadeira classificada como verdadeira,101,82
+3804,TP,0,0,sorteio,verdadeira classificada como verdadeira,48,43
+4426,TP,0,0,sorteio,verdadeira classificada como verdadeira,45,40
+4488,TP,0,0,sorteio,verdadeira classificada como verdadeira,32,31
+4610,TP,0,0,sorteio,verdadeira classificada como verdadeira,50,47
+5138,TP,0,0,sorteio,verdadeira classificada como verdadeira,42,41
+5261,TP,0,0,sorteio,verdadeira classificada como verdadeira,60,50
+5394,TP,0,0,sorteio,verdadeira classificada como verdadeira,61,56
+6682,TP,0,0,sorteio,verdadeira classificada como verdadeira,34,32
+7156,TP,0,0,sorteio,verdadeira classificada como verdadeira,72,66
+7396,TP,0,0,sorteio,verdadeira classificada como verdadeira,70,57
+7619,TP,0,0,sorteio,verdadeira classificada como verdadeira,44,32
+7909,TP,0,0,sorteio,verdadeira classificada como verdadeira,33,30
+8012,TP,0,0,sorteio,verdadeira classificada como verdadeira,33,30
+8141,TP,0,0,sorteio,verdadeira classificada como verdadeira,109,90
+8728,TP,0,0,sorteio,verdadeira classificada como verdadeira,18,18
+8919,TP,0,0,sorteio,verdadeira classificada como verdadeira,67,57
+10150,TP,0,0,sorteio,verdadeira classificada como verdadeira,41,29
+2073,TN,1,1,lista anterior,falsa classificada como falsa,6,6
+8431,TN,1,1,lista anterior,falsa classificada como falsa,12,12
+1859,TN,1,1,lista anterior,falsa classificada como falsa,30,28
+502,TN,1,1,sorteio,falsa classificada como falsa,31,31
+739,TN,1,1,sorteio,falsa classificada como falsa,135,108
+1682,TN,1,1,sorteio,falsa classificada como falsa,30,30
+2106,TN,1,1,sorteio,falsa classificada como falsa,49,31
+3793,TN,1,1,sorteio,falsa classificada como falsa,7,7
+3924,TN,1,1,sorteio,falsa classificada como falsa,13,13
+3960,TN,1,1,sorteio,falsa classificada como falsa,41,36
+4416,TN,1,1,sorteio,falsa classificada como falsa,55,54
+4772,TN,1,1,sorteio,falsa classificada como falsa,74,51
+4993,TN,1,1,sorteio,falsa classificada como falsa,14,14
+5343,TN,1,1,sorteio,falsa classificada como falsa,7,7
+5866,TN,1,1,sorteio,falsa classificada como falsa,26,24
+7227,TN,1,1,sorteio,falsa classificada como falsa,5,5
+7292,TN,1,1,sorteio,falsa classificada como falsa,6,5
+7852,TN,1,1,sorteio,falsa classificada como falsa,18,18
+7867,TN,1,1,sorteio,falsa classificada como falsa,34,33
+8023,TN,1,1,sorteio,falsa classificada como falsa,23,22
+8224,TN,1,1,sorteio,falsa classificada como falsa,30,27
+9350,TN,1,1,sorteio,falsa classificada como falsa,29,25
+9683,TN,1,1,sorteio,falsa classificada como falsa,27,24
+10167,TN,1,1,sorteio,falsa classificada como falsa,38,38
+10170,TN,1,1,sorteio,falsa classificada como falsa,76,62
+625,FP,1,0,lista anterior,falsa classificada como verdadeira,56,49
+4434,FP,1,0,lista anterior,falsa classificada como verdadeira,264,214
+1363,FP,1,0,lista anterior,falsa classificada como verdadeira,77,66
+76,FP,1,0,sorteio,falsa classificada como verdadeira,52,52
+771,FP,1,0,sorteio,falsa classificada como verdadeira,38,36
+1054,FP,1,0,sorteio,falsa classificada como verdadeira,32,23
+1694,FP,1,0,sorteio,falsa classificada como verdadeira,28,24
+2014,FP,1,0,sorteio,falsa classificada como verdadeira,72,68
+2750,FP,1,0,sorteio,falsa classificada como verdadeira,38,35
+2795,FP,1,0,sorteio,falsa classificada como verdadeira,39,39
+3550,FP,1,0,sorteio,falsa classificada como verdadeira,71,63
+3909,FP,1,0,sorteio,falsa classificada como verdadeira,49,42
+5889,FP,1,0,sorteio,falsa classificada como verdadeira,50,48
+6277,FP,1,0,sorteio,falsa classificada como verdadeira,32,27
+6498,FP,1,0,sorteio,falsa classificada como verdadeira,62,59
+6904,FP,1,0,sorteio,falsa classificada como verdadeira,50,43
+7379,FP,1,0,sorteio,falsa classificada como verdadeira,30,26
+7567,FP,1,0,sorteio,falsa classificada como verdadeira,22,22
+7688,FP,1,0,sorteio,falsa classificada como verdadeira,45,42
+7782,FP,1,0,sorteio,falsa classificada como verdadeira,31,29
+7793,FP,1,0,sorteio,falsa classificada como verdadeira,40,39
+7943,FP,1,0,sorteio,falsa classificada como verdadeira,56,48
+8439,FP,1,0,sorteio,falsa classificada como verdadeira,33,31
+9972,FP,1,0,sorteio,falsa classificada como verdadeira,44,43
+10016,FP,1,0,sorteio,falsa classificada como verdadeira,47,47
+1324,FN,0,1,lista anterior,verdadeira classificada como falsa,34,34
+8259,FN,0,1,lista anterior,verdadeira classificada como falsa,53,44
+1429,FN,0,1,lista anterior,verdadeira classificada como falsa,65,57
+479,FN,0,1,sorteio,verdadeira classificada como falsa,35,30
+485,FN,0,1,sorteio,verdadeira classificada como falsa,54,50
+655,FN,0,1,sorteio,verdadeira classificada como falsa,67,63
+960,FN,0,1,sorteio,verdadeira classificada como falsa,26,25
+2052,FN,0,1,sorteio,verdadeira classificada como falsa,51,44
+2491,FN,0,1,sorteio,verdadeira classificada como falsa,45,41
+2777,FN,0,1,sorteio,verdadeira classificada como falsa,52,47
+2871,FN,0,1,sorteio,verdadeira classificada como falsa,97,76
+3193,FN,0,1,sorteio,verdadeira classificada como falsa,45,36
+4116,FN,0,1,sorteio,verdadeira classificada como falsa,11,11
+4167,FN,0,1,sorteio,verdadeira classificada como falsa,28,26
+5168,FN,0,1,sorteio,verdadeira classificada como falsa,54,48
+5318,FN,0,1,sorteio,verdadeira classificada como falsa,73,61
+5817,FN,0,1,sorteio,verdadeira classificada como falsa,25,24
+5918,FN,0,1,sorteio,verdadeira classificada como falsa,41,40
+7296,FN,0,1,sorteio,verdadeira classificada como falsa,29,28
+8427,FN,0,1,sorteio,verdadeira classificada como falsa,3,3
+8561,FN,0,1,sorteio,verdadeira classificada como falsa,49,41
+8865,FN,0,1,sorteio,verdadeira classificada como falsa,23,20
+9742,FN,0,1,sorteio,verdadeira classificada como falsa,80,71
+9866,FN,0,1,sorteio,verdadeira classificada como falsa,5,5
+10308,FN,0,1,sorteio,verdadeira classificada como falsa,47,45

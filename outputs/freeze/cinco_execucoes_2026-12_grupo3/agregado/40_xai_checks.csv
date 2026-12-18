@@ -1,0 +1,48 @@
+conferencia,escopo,ok,detalhe
+lista,todas,True,configs/xai_targets_100.csv; 100 notícias; SHA-256 6d3ee8ac88267fb9a383e2f44963b8b3b56999ba413e95fce54844dd7f92207c
+parametros,todas,True,K = 20; bootstrap = 10000; semente = 42
+mesmas_noticias_da_lista,42,True,100 notícias
+noticias_anteriores_repetem_pares_do_bertimbau,42,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+noticias_anteriores_repetem_pares_com_o_ensemble,42,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+manifesto_ok,42,True,estado = ok
+classificador_da_semente,42,True,bertimbau_ft_clean_seed42.pt
+mesmo_k,42,True,top_k = 20
+palavras_diferentes_iguais_as_da_lista,42,True,400 linhas
+retirada_com_as_mesmas_noticias,42,True,100 notícias
+mesmas_noticias_da_lista,7,True,100 notícias
+noticias_anteriores_repetem_pares_do_bertimbau,7,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+noticias_anteriores_repetem_pares_com_o_ensemble,7,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+manifesto_ok,7,True,estado = ok
+classificador_da_semente,7,True,bertimbau_ft_clean_seed7.pt
+mesmo_k,7,True,top_k = 20
+palavras_diferentes_iguais_as_da_lista,7,True,400 linhas
+retirada_com_as_mesmas_noticias,7,True,100 notícias
+mesmas_noticias_da_lista,2024,True,100 notícias
+noticias_anteriores_repetem_pares_do_bertimbau,2024,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+noticias_anteriores_repetem_pares_com_o_ensemble,2024,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+manifesto_ok,2024,True,estado = ok
+classificador_da_semente,2024,True,bertimbau_ft_clean_seed2024.pt
+mesmo_k,2024,True,top_k = 20
+palavras_diferentes_iguais_as_da_lista,2024,True,400 linhas
+retirada_com_as_mesmas_noticias,2024,True,100 notícias
+mesmas_noticias_da_lista,123,True,100 notícias
+noticias_anteriores_repetem_pares_do_bertimbau,123,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+noticias_anteriores_repetem_pares_com_o_ensemble,123,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+manifesto_ok,123,True,estado = ok
+classificador_da_semente,123,True,bertimbau_ft_clean_seed123.pt
+mesmo_k,123,True,top_k = 20
+palavras_diferentes_iguais_as_da_lista,123,True,400 linhas
+retirada_com_as_mesmas_noticias,123,True,100 notícias
+mesmas_noticias_da_lista,999,True,100 notícias
+noticias_anteriores_repetem_pares_do_bertimbau,999,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+noticias_anteriores_repetem_pares_com_o_ensemble,999,True,12 notícias em comum; 0 de 36 valores diferentes; maior diferença 0.0000
+manifesto_ok,999,True,estado = ok
+classificador_da_semente,999,True,bertimbau_ft_clean_seed999.pt
+mesmo_k,999,True,top_k = 20
+palavras_diferentes_iguais_as_da_lista,999,True,400 linhas
+retirada_com_as_mesmas_noticias,999,True,100 notícias
+todas_as_execucoes,todas,True,5 de 5 execuções
+mesma_impressao_do_codigo,todas,True,6bbf1a7a2c5c
+codigo_sem_alteracao_fora_de_commit,todas,True,
+mesmos_textos_de_teste,todas,True,2259362fd126
+retirada_em_todas_as_execucoes,todas,True,5 de 5 execuções

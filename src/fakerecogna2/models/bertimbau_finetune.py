@@ -124,7 +124,9 @@ def train_bertimbau_finetune(
     )
 
     best_vl, best_st, pat = float("inf"), None, 0
+    epochs_run = 0
     for ep in range(epochs):
+        epochs_run = ep + 1
         clf.train()
         tl = 0.0
         for batch in tqdm(b_tr, desc=f"BERT ep{ep+1}", leave=False):
@@ -155,6 +157,9 @@ def train_bertimbau_finetune(
     if best_st:
         clf.load_state_dict(best_st)
     clf.eval()
+    # Registro (não são parâmetros do modelo): épocas rodadas e limite.
+    clf.epochs_run = int(epochs_run)
+    clf.epochs_limit = int(epochs)
 
     bp, bl, probs_list = [], [], []
     t0 = time.time()

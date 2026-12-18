@@ -1,0 +1,23 @@
+{
+  "congelado_em": "2026-12-16T13:36:56",
+  "git_commit": "35937ad0f7965d725576d5a128cd94e859f4fcd9",
+  "origem": "outputs/metrics/cinco_execucoes_grupo3",
+  "n_arquivos": 119,
+  "n_manifestos": 16,
+  "estados_dos_manifestos": [
+    "ok"
+  ],
+  "impressao_do_codigo": [
+    "6bbf1a7a2c5c"
+  ],
+  "lista_das_cem_noticias": {
+    "arquivo": "configs/xai_targets_100.csv",
+    "sha256": "6d3ee8ac88267fb9a383e2f44963b8b3b56999ba413e95fce54844dd7f92207c"
+  },
+  "conteudo": {
+    "seed_<S>": "scripts 39 (texto original), 21 (explicabilidade com cem notícias e teste de retirada) e 37 (três retiradas juntas e comprimento igualado), com as predições",
+    "agregado": "agregações dos scripts 39, 40 e 37 com as cinco sementes",
+    "complementos": "script 38 (sondas de atalho no Fake.Br Corpus)",
+    "cadeia.csv": "registro da cadeia run_grupo3.ps1 de 16/12/2026"
+  }
+}

@@ -99,7 +99,9 @@ def fine_tune_plm(
         torch.cuda.reset_peak_memory_stats()
 
     best_vl, best_st, pat = float("inf"), None, 0
+    epochs_run = 0
     for ep in range(epochs):
+        epochs_run = ep + 1
         model.train()
         tl = 0.0
         for batch in tqdm(loader_tr, desc=f"{model_name[:30]} ep{ep+1}", leave=False):
@@ -158,6 +160,9 @@ def fine_tune_plm(
         "y_pred": np.asarray(yp),
         "y_true": np.asarray(yl),
         "probs": probs_arr,
+        # Registro: épocas rodadas e limite (fora do CSV de resultados).
+        "epochs_run": int(epochs_run),
+        "epochs_limit": int(epochs),
     }
     log.info(
         f'  → F1={results["F1"]:.4f}  VRAM={peak_mem_mb or 0:.0f}MB  '
@@ -270,7 +275,7 @@ def evaluate_plm_candidates(
         # Remove arrays do CSV mas mantem no return (para downstream).
         results_csv = {
             k: {kk: vv for kk, vv in v.items()
-                if kk not in ("y_true", "y_pred", "probs")}
+                if kk not in ("y_true", "y_pred", "probs", "epochs_run", "epochs_limit")}
             for k, v in results.items()
         }
         df = pd.DataFrame(results_csv).T.round(4)

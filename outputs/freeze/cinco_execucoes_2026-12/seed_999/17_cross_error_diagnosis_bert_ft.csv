@@ -1,0 +1,2 @@
+cm_real_real,cm_real_fake,cm_fake_real,cm_fake_fake,real_to_fake_rate,fake_to_real_rate,mean_conf_on_errors,acc_direct,acc_flipped_hypothetical
+1694,1906,476,3124,0.5294444444444445,0.1322222222222222,0.8589383363723755,0.6691666666666667,0.3308333333333333

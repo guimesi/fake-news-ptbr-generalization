@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1,Inference (ms),VRAM peak (MB),Params (M)
+xlm-roberta-base,0.9481,0.9486,0.9481,0.9481,1.5823,3521.3251,278

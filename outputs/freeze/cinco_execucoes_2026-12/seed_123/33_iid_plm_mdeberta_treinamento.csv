@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1,Inference (ms),VRAM peak (MB),Params (M)
+mdeberta-v3-base,0.9535,0.954,0.9535,0.9535,2.292,7160.5274,278

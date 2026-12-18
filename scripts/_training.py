@@ -39,10 +39,20 @@ def train_deep_ensemble(
     seeds: list[int] = SEEDS_MULTI,
     epochs: int = 30,
     grid_epochs: int = 15,
+    grid_seed: int = 42,
 ) -> ExperimentContext:
     """Treina CNN/LSTM/ConvLSTM com multi-seed e monta ensembles 2/3-model.
 
+    Args:
+        seeds: sementes dos treinamentos de cada rede; a probabilidade de cada
+            rede é a média dos treinamentos.
+        grid_seed: semente dos refits usados na grade de pesos dos ensembles
+            ponderados (42 no protocolo; nas execuções por semente, a semente
+            da execução).
+
     Popula em ``ctx.models``: 'CNN', 'LSTM', 'ConvLSTM' (instâncias da seed principal).
+    Popula em ``ctx.extras['multiseed_probs']`` e ``['multiseed_metrics']``:
+    probabilidades e métricas de CADA treinamento, por rede e por semente.
     Popula em ``ctx.probabilities``: 'CNN', 'LSTM', 'ConvLSTM', 'Ens2 (CNN+LSTM)',
     'Ens3 (CNN+LSTM+ConvLSTM)', 'WEns2 (α=X.XX)', 'WEns3 (a/b/c)'.
     Popula em ``ctx.predictions``: idem.
@@ -56,18 +66,18 @@ def train_deep_ensemble(
     embed_dim = ctx.extras.get("embed_dim", 768)
     num_classes = len(ctx.extras.get("class_names", ["fake", "real"]))
 
-    cnn_metrics, cnn_probs_list, _ = train_multiseed(
+    cnn_metrics, cnn_probs_list, cnn_hists = train_multiseed(
         TextCNN, train_loader, val_loader, test_loader,
         dict(embed_dim=embed_dim, num_classes=num_classes, dropout=0.5),
         seeds=seeds, device=ctx.device, epochs=epochs, model_name="CNN",
     )
-    lstm_metrics, lstm_probs_list, _ = train_multiseed(
+    lstm_metrics, lstm_probs_list, lstm_hists = train_multiseed(
         TextLSTM, train_loader, val_loader, test_loader,
         dict(embed_dim=embed_dim, hidden_dim=128, num_layers=2,
              num_classes=num_classes, dropout=0.4),
         seeds=seeds, device=ctx.device, epochs=epochs, model_name="LSTM",
     )
-    convlstm_metrics, convlstm_probs_list, _ = train_multiseed(
+    convlstm_metrics, convlstm_probs_list, convlstm_hists = train_multiseed(
         TextConvLSTM, train_loader, val_loader, test_loader,
         dict(embed_dim=embed_dim, num_filters=64, hidden_dim=64,
              num_classes=num_classes, dropout=0.4),
@@ -76,6 +86,24 @@ def train_deep_ensemble(
     aggregate_multiseed_results(cnn_metrics, "CNN")
     aggregate_multiseed_results(lstm_metrics, "LSTM")
     aggregate_multiseed_results(convlstm_metrics, "ConvLSTM")
+
+    # Guarda cada treinamento (não só a média): insumo das predições por
+    # notícia e da variação entre treinamentos nas execuções por semente.
+    ctx.extras["multiseed_probs"] = {
+        name: {int(sd): pr.numpy() for sd, pr in zip(seeds, plist)}
+        for name, plist in (("CNN", cnn_probs_list), ("LSTM", lstm_probs_list),
+                            ("ConvLSTM", convlstm_probs_list))
+    }
+    ctx.extras["multiseed_metrics"] = {
+        name: {int(sd): dict(m) for sd, m in zip(seeds, mlist)}
+        for name, mlist in (("CNN", cnn_metrics), ("LSTM", lstm_metrics),
+                            ("ConvLSTM", convlstm_metrics))
+    }
+    ctx.extras["multiseed_epochs"] = {
+        name: {int(sd): len(h["val_loss"]) for sd, h in zip(seeds, hlist)}
+        for name, hlist in (("CNN", cnn_hists), ("LSTM", lstm_hists),
+                            ("ConvLSTM", convlstm_hists))
+    }
 
     cnn_probs = avg_probs(cnn_probs_list)
     lstm_probs = avg_probs(lstm_probs_list)
@@ -117,7 +145,7 @@ def train_deep_ensemble(
         }
 
     # Refita um modelo da seed principal pra grid search (precisa val_probs).
-    # NOTA: estes refits (seed 42, grid_epochs=15) são proxies dos membros
+    # NOTA: estes refits (seed `grid_seed`, 42 no protocolo; grid_epochs=15) são proxies dos membros
     # médios de 3 sementes — os pesos dos WEns são otimizados sobre eles, e
     # make_predict_ens3 os reutiliza fora do IID (OOD/adversarial/XAI/deploy).
     def _fit(cls, kwargs, seed):
@@ -128,11 +156,11 @@ def train_deep_ensemble(
         )
         return m, get_val_probs(m, val_loader, device=ctx.device)
 
-    cnn_m, vp_cnn = _fit(TextCNN, dict(embed_dim=embed_dim, num_classes=num_classes, dropout=0.5), 42)
+    cnn_m, vp_cnn = _fit(TextCNN, dict(embed_dim=embed_dim, num_classes=num_classes, dropout=0.5), grid_seed)
     lstm_m, vp_lstm = _fit(TextLSTM, dict(embed_dim=embed_dim, hidden_dim=128, num_layers=2,
-                                          num_classes=num_classes, dropout=0.4), 42)
+                                          num_classes=num_classes, dropout=0.4), grid_seed)
     conv_m, vp_conv = _fit(TextConvLSTM, dict(embed_dim=embed_dim, num_filters=64, hidden_dim=64,
-                                              num_classes=num_classes, dropout=0.4), 42)
+                                              num_classes=num_classes, dropout=0.4), grid_seed)
     ctx.models["CNN"] = cnn_m
     ctx.models["LSTM"] = lstm_m
     ctx.models["ConvLSTM"] = conv_m
@@ -186,7 +214,9 @@ def train_bert_classifier(
     Args:
         seeds: se fornecido com 2+ sementes, treina multi-seed; agrega
             mean+/-std em RESULTS_MULTISEED e usa a seed principal (a
-            primeira) para o classificador downstream.
+            primeira) para o classificador downstream. Com uma semente só,
+            treina com ela (até dez/2026 esse caminho ignorava a semente
+            pedida e usava `ctx.seed`).
     """
     if ctx.bert_model is None or ctx.tokenizer is None:
         raise RuntimeError(
@@ -205,7 +235,7 @@ def train_bert_classifier(
             num_classes=num_classes,
             epochs=epochs, batch_size=batch_size,
             max_seq_len=ctx.max_seq_len, device=ctx.device,
-            seed=ctx.seed,
+            seed=seeds_list[0],
         )
     else:
         # Multi-seed: treina N modelos, mantem o primeiro para downstream

@@ -170,6 +170,8 @@ def train_on_fakebr_eval_main(
     epochs_bert: int = 5,
     seed: int = SEED,
     apply_preprocessing: bool = True,
+    split_seed: int | None = None,
+    predictions_out: dict | None = None,
 ) -> pd.DataFrame:
     """Cross-dataset INVERSO: treina Ens2(CNN+LSTM) + BERTimbau FT no Fake.br
     e avalia no test set principal (FakeRecogna abstrativa).
@@ -185,6 +187,13 @@ def train_on_fakebr_eval_main(
         tokenizer: ctx.tokenizer.
         bert_model: ctx.bert_model (pre-treinado, sem head).
         device, epochs_*, seed: hiperparametros.
+        split_seed: semente da divisão 70/10/20 do Fake.br. Default `None`
+            = a mesma de `seed` (comportamento original). Nas execuções por
+            semente de treinamento, a divisão fica fixa (42) e só `seed` muda.
+        predictions_out: dicionário opcional que recebe as predições e as
+            probabilidades por notícia, nas chaves "main_test" (teste do
+            corpus principal) e "fakebr_indomain" (fatia interna de teste do
+            Fake.br).
         apply_preprocessing: aplica `preprocess_base` aos textos do Fake.br,
             uniformizando o pré-processamento com o corpus principal
             (correção de ago/2026; antes, o treino usava texto cru e o
@@ -223,11 +232,13 @@ def train_on_fakebr_eval_main(
     else:
         Xfbr = df_fbr_clean["text"].astype(str).tolist()
     yfbr = df_fbr_clean["label_enc"].to_numpy()
+    if split_seed is None:
+        split_seed = seed
     Xtr, Xtmp, ytr, ytmp = train_test_split(
-        Xfbr, yfbr, test_size=0.30, stratify=yfbr, random_state=seed,
+        Xfbr, yfbr, test_size=0.30, stratify=yfbr, random_state=split_seed,
     )
     Xvl, Xte_fbr, yvl, yte_fbr = train_test_split(
-        Xtmp, ytmp, test_size=2 / 3, stratify=ytmp, random_state=seed,
+        Xtmp, ytmp, test_size=2 / 3, stratify=ytmp, random_state=split_seed,
     )
 
     # 3) Extrai embeddings com o BERTimbau (mesmo backbone usado no FakeRecogna)
@@ -294,6 +305,7 @@ def train_on_fakebr_eval_main(
             _chunks.append(torch.softmax(out, dim=1).cpu())
     probs_bert_fbr = torch.cat(_chunks)
     yp_bert_fbr = probs_bert_fbr.argmax(1).numpy()
+    bert_epochs_run = getattr(bert_clf_fbr, "epochs_run", None)
 
     del bert_clf_fbr
     import gc; gc.collect()
@@ -352,6 +364,34 @@ def train_on_fakebr_eval_main(
         ],
         save_as="17_calibration_ood_inverse",
     )
+
+    if predictions_out is not None:
+        p_ens = res_ens["probs"].numpy()
+        p_ens_in = ens_in["probs"].numpy()
+        predictions_out["main_test"] = {
+            "y_true": np.asarray(y_main_test),
+            "pred_ens2": np.asarray(yp_ens),
+            "prob_fake_ens2": p_ens[:, 1],
+            "pred_bert_ft": np.asarray(yp_bert),
+            "prob_fake_bert_ft": probs_bert.numpy()[:, 1],
+        }
+        predictions_out["fakebr_indomain"] = {
+            "y_true": np.asarray(yte_fbr),
+            "pred_ens2": np.asarray(ens_in["y_pred"]),
+            "prob_fake_ens2": p_ens_in[:, 1],
+            "pred_bert_ft": np.asarray(yp_bert_fbr),
+            "prob_fake_bert_ft": probs_bert_fbr.numpy()[:, 1],
+        }
+        predictions_out["fakebr_split"] = {
+            "n_train": len(Xtr), "n_val": len(Xvl), "n_test": len(Xte_fbr),
+            "split_seed": int(split_seed),
+            "texts_train": Xtr, "texts_val": Xvl, "texts_test": Xte_fbr,
+        }
+        # Épocas rodadas por treinamento (igual ao limite = foi até o limite).
+        predictions_out["epochs"] = {
+            "ens2": dict(res_ens.get("epochs_run", {})),
+            "bert_ft": bert_epochs_run,
+        }
     return df_inv
 
 

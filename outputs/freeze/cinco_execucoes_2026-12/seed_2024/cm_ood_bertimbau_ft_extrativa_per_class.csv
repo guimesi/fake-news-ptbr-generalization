@@ -1,0 +1,4 @@
+Classe,Precision,Recall,F1,Support
+real,0.9861,0.974,0.98,26153
+fake,0.9743,0.9862,0.9802,26132
+macro avg,0.9802,0.9801,0.9801,52285

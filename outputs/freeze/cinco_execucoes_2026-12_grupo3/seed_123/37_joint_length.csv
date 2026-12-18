@@ -1,0 +1,22 @@
+modelo,condicao,avaliacao,N,Accuracy,F1,Δ F1 vs original
+TFIDF+LogReg,original,teste principal,10471,0.9321,0.9321,0.0
+TFIDF+LogReg,sensitivity_joint,teste principal,10471,0.9246,0.9246,-0.0075
+TFIDF+LogReg,sensitivity_length,teste principal,10471,0.8769,0.8766,-0.0555
+TFIDF+LogReg,original,Fake.Br Corpus,7200,0.6893,0.6799,0.0
+TFIDF+LogReg,retrain_joint,teste principal,10471,0.9311,0.9311,-0.001
+TFIDF+LogReg,retrain_length,teste principal,10471,0.9116,0.9116,-0.0205
+TFIDF+LogReg,retrain_length,Fake.Br Corpus,7200,0.7106,0.7095,0.0296
+Ens2 (CNN+LSTM),original,teste principal,10471,0.9592,0.9592,0.0
+Ens2 (CNN+LSTM),sensitivity_joint,teste principal,10471,0.9245,0.9244,-0.0349
+Ens2 (CNN+LSTM),sensitivity_length,teste principal,10471,0.8275,0.8247,-0.1345
+Ens2 (CNN+LSTM),original,Fake.Br Corpus,7200,0.7065,0.7051,0.0
+Ens2 (CNN+LSTM),retrain_joint,teste principal,10471,0.9544,0.9544,-0.0048
+Ens2 (CNN+LSTM),retrain_length,teste principal,10471,0.9317,0.9317,-0.0275
+Ens2 (CNN+LSTM),retrain_length,Fake.Br Corpus,7200,0.6985,0.688,-0.0171
+BERTimbau FT,original,teste principal,10471,0.9628,0.9628,0.0
+BERTimbau FT,sensitivity_joint,teste principal,10471,0.9159,0.9156,-0.0472
+BERTimbau FT,sensitivity_length,teste principal,10471,0.8607,0.8593,-0.1036
+BERTimbau FT,original,Fake.Br Corpus,7200,0.6999,0.6957,0.0
+BERTimbau FT,retrain_joint,teste principal,10471,0.9592,0.9592,-0.0036
+BERTimbau FT,retrain_length,teste principal,10471,0.9371,0.937,-0.0258
+BERTimbau FT,retrain_length,Fake.Br Corpus,7200,0.7389,0.7387,0.0431

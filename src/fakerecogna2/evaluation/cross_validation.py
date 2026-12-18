@@ -24,6 +24,31 @@ log = get_logger()
 
 
 # -- API limpa ----------------------------------------------------------------
+def cv_fold_indices(
+    all_y: np.ndarray,
+    n_splits: int = CV_FOLDS,
+    val_frac: float = 0.10,
+    seed: int = SEED,
+) -> list[tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    """Divisões (treino, validação, teste) da validação cruzada, por posição.
+
+    São exatamente as divisões de `cross_validate_ensemble`: StratifiedKFold
+    embaralhado com `seed`, e, dentro de cada divisão, validação interna de
+    `val_frac` do treino+validação, sorteada com `seed + fold`. Permite
+    avaliar outros classificadores nas MESMAS divisões, desde que os dados
+    estejam na mesma ordem (treino + validação + teste da partição oficial).
+    """
+    all_y = np.asarray(all_y)
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+    folds = []
+    for fold, (trainval_idx, test_idx) in enumerate(skf.split(np.zeros(len(all_y)), all_y)):
+        rng = np.random.RandomState(seed + fold)
+        rng.shuffle(trainval_idx)
+        n_val = int(len(trainval_idx) * val_frac)
+        folds.append((trainval_idx[n_val:], trainval_idx[:n_val], test_idx))
+    return folds
+
+
 def cross_validate_ensemble(
     all_embeddings: torch.Tensor,
     all_y: np.ndarray,
@@ -112,5 +137,6 @@ def cross_validate_ensemble(
 
 
 __all__ = [
+    "cv_fold_indices",
     "cross_validate_ensemble",
 ]

@@ -1,0 +1,77 @@
+{
+  "script": "17_cross_dataset_inverse",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes_epocas/seed_42",
+  "argumentos": {
+    "epochs_deep": 30,
+    "epochs_bert": 10,
+    "train_seed": 42,
+    "run_root": "cinco_execucoes_epocas"
+  },
+  "inicio": "2026-12-16T02:59:02",
+  "git_commit": "12861b6e7793c8c32fcd87155082a2147745654a",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "abstrativa_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "fakebr_train": {
+      "n": 5040,
+      "sha256": "641121709e0aed83ddee4fda30607d29551342ed5f26854b73fb90b37aecd2a1"
+    },
+    "fakebr_val": {
+      "n": 720,
+      "sha256": "2647401f24d74457c68d5ac73a0f82fe142a3cf1dfba9a718c594b1fdecf8e5a"
+    },
+    "fakebr_test": {
+      "n": 1440,
+      "sha256": "273c2277fcc0678c515bb8f4f027e79984753d57160a895d6074de0c50f62496"
+    }
+  },
+  "geradores": {},
+  "valores": {
+    "fakebr_divisao": {
+      "n_train": 5040,
+      "n_val": 720,
+      "n_test": 1440,
+      "split_seed": 42
+    },
+    "epocas_rodadas": {
+      "ens2": {
+        "CNN": 29,
+        "LSTM": 11
+      },
+      "bert_ft": 10
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T03:02:33",
+  "duracao_min": 3.52
+}

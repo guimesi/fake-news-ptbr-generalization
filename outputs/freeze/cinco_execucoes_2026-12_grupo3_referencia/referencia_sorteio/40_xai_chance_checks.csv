@@ -1,0 +1,25 @@
+conferencia,escopo,ok,detalhe
+lista,todas,True,configs/xai_targets_100.csv; 100 notícias; SHA-256 6d3ee8ac88267fb9a383e2f44963b8b3b56999ba413e95fce54844dd7f92207c
+parametros,todas,True,K = 20; bootstrap = 10000; semente = 42
+mesmas_noticias_da_lista,42,True,100 notícias
+mesmas_noticias_da_lista,7,True,100 notícias
+mesmas_noticias_da_lista,2024,True,100 notícias
+mesmas_noticias_da_lista,123,True,100 notícias
+mesmas_noticias_da_lista,999,True,100 notícias
+todas_as_execucoes,todas,True,5 de 5 execuções
+listas_com_20_palavras,42,True,516 pares de listas em notícias com mais de 20 palavras diferentes
+listas_dentro_das_palavras_da_noticia,42,True,0 de 600 pares com mais palavras do que a notícia
+jaccard_recalculado_igual_ao_gravado,42,True,600 valores; maior diferença 0.000043
+listas_com_20_palavras,7,True,516 pares de listas em notícias com mais de 20 palavras diferentes
+listas_dentro_das_palavras_da_noticia,7,True,0 de 600 pares com mais palavras do que a notícia
+jaccard_recalculado_igual_ao_gravado,7,True,600 valores; maior diferença 0.000043
+listas_com_20_palavras,2024,True,516 pares de listas em notícias com mais de 20 palavras diferentes
+listas_dentro_das_palavras_da_noticia,2024,True,0 de 600 pares com mais palavras do que a notícia
+jaccard_recalculado_igual_ao_gravado,2024,True,600 valores; maior diferença 0.000043
+listas_com_20_palavras,123,True,516 pares de listas em notícias com mais de 20 palavras diferentes
+listas_dentro_das_palavras_da_noticia,123,True,0 de 600 pares com mais palavras do que a notícia
+jaccard_recalculado_igual_ao_gravado,123,True,600 valores; maior diferença 0.000043
+listas_com_20_palavras,999,True,516 pares de listas em notícias com mais de 20 palavras diferentes
+listas_dentro_das_palavras_da_noticia,999,True,0 de 600 pares com mais palavras do que a notícia
+jaccard_recalculado_igual_ao_gravado,999,True,600 valores; maior diferença 0.000043
+media_do_jaccard_igual_a_da_agregacao,todas,True,60 de 60 linhas; maior diferença 0.000014

@@ -1,0 +1,147 @@
+{
+  "script": "23_temporal_window",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_42",
+  "argumentos": {
+    "years": [
+      2020,
+      2021
+    ],
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "only": null,
+    "train_seed": 42,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T03:41:40",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "window_unbalanced_treino": {
+      "n": 17192,
+      "sha256": "05fcd4419e09b5663eeb864578fb459ae4b9a3b8dc323c6d5c999c743404f1f5"
+    },
+    "window_unbalanced_validacao": {
+      "n": 2457,
+      "sha256": "816a5db38e8662c8d9c423636f4b9ce49a51c2101f645dbc28b67d6655bf478d"
+    },
+    "window_unbalanced_teste": {
+      "n": 4913,
+      "sha256": "a430305bc4a3141de52d5287c60532516722b507b90736de55585acb96898b8f"
+    },
+    "window_unbalanced_posicoes_teste": {
+      "n": 4913,
+      "sha256": "ca6309b6cac17a5d70df7dff68ca9fc2404e56df25813d7bab97414ce261f372"
+    },
+    "window_balanced_treino": {
+      "n": 7987,
+      "sha256": "98f107fff9d443fab31b5e843d0216e0f59e608aac1adee21c0d14dde75b926f"
+    },
+    "window_balanced_validacao": {
+      "n": 1141,
+      "sha256": "53242d7f88cdd2bf6fda36b7f3c92c3c9b530f3396c41f1270ed3975ba1fca2b"
+    },
+    "window_balanced_teste": {
+      "n": 2282,
+      "sha256": "e478262831c94b45ed41006b5c5e363fdf8298998c6d90291cdc3e4d63a2dde0"
+    },
+    "window_balanced_posicoes_teste": {
+      "n": 2282,
+      "sha256": "3d0d24cc29d21056367538d04878c4d482355db510902a80b02d0f97f4ecd25c"
+    },
+    "control_unbalanced_treino": {
+      "n": 17192,
+      "sha256": "5fc50899dbba334d35ff771535db88200791dc710b894378ca09380f233cbd5f"
+    },
+    "control_unbalanced_validacao": {
+      "n": 2457,
+      "sha256": "0b436bf81c3c350968f28a1b58ccea944e2f1e20ec8a51b820a0b03b9f45c53f"
+    },
+    "control_unbalanced_teste": {
+      "n": 4913,
+      "sha256": "ff868e63cbaa0cabe2dc8ecb072425c6ef3b192c1b7044452dad15ded497b2d4"
+    },
+    "control_unbalanced_posicoes_teste": {
+      "n": 4913,
+      "sha256": "b9fac1bef387e5c641f51cfcc4467477b56cfe9bad592753a6369a6893194a54"
+    },
+    "control_balanced_treino": {
+      "n": 7987,
+      "sha256": "3f9d32ecd596db7d388757a5e8fefd7ff9c15ef63d5fa3647115d7870f54daee"
+    },
+    "control_balanced_validacao": {
+      "n": 1141,
+      "sha256": "b26747040d44b89143d19e00de95745ca09d2de8776ef67e58fc3b24ef8a686b"
+    },
+    "control_balanced_teste": {
+      "n": 2282,
+      "sha256": "ca66501a8b0402774ffaaaff8bf7f6dd3db4788e8ab431565eee2c0fed1a55a2"
+    },
+    "control_balanced_posicoes_teste": {
+      "n": 2282,
+      "sha256": "0b1596dbcab84525c9719c76d9390a7173573fc1e1ebb055fdbf80b24e28532d"
+    }
+  },
+  "geradores": {
+    "antes_ens2_window_unbalanced": "48d0e9402031c383",
+    "antes_ens2_window_balanced": "838e3b315926d7ec",
+    "antes_ens2_control_unbalanced": "42a8b9e7971969bd",
+    "antes_ens2_control_balanced": "42a8b9e7971969bd"
+  },
+  "valores": {
+    "epocas_rodadas": {
+      "ens2_window_unbalanced": {
+        "CNN": 9,
+        "LSTM": 11
+      },
+      "bert_ft_window_unbalanced": 8,
+      "ens2_window_balanced": {
+        "CNN": 13,
+        "LSTM": 13
+      },
+      "bert_ft_window_balanced": 10,
+      "ens2_control_unbalanced": {
+        "CNN": 11,
+        "LSTM": 10
+      },
+      "bert_ft_control_unbalanced": 10,
+      "ens2_control_balanced": {
+        "CNN": 15,
+        "LSTM": 13
+      },
+      "bert_ft_control_balanced": 10
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T04:06:33",
+  "duracao_min": 24.89
+}

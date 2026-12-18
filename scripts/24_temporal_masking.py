@@ -23,6 +23,10 @@ Saídas:
 
 GPU recomendada (~2–3 h com BERT). `--skip-ensemble --skip-bert` roda só o
 baseline em CPU (minutos).
+
+Execução por semente: `--train-seed S` troca só o sorteio do treinamento (a
+partição continua na semente 42) e grava tudo em
+`outputs/metrics/cinco_execucoes/seed_S/`, com manifesto da execução.
 """
 
 from __future__ import annotations
@@ -34,9 +38,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_preprocessing
-
-PRED_DIR = ROOT / "outputs" / "metrics" / "predictions"
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    prepare_through_preprocessing,
+    run_pred_dir,
+    train_seed_of,
+)
 
 
 def main() -> int:
@@ -48,6 +56,7 @@ def main() -> int:
     p.add_argument("--skip-ensemble", action="store_true")
     p.add_argument("--skip-bert", action="store_true")
     p.add_argument("--token", default="datamask", help="marcador de substituição")
+    add_run_args(p)
     args = p.parse_args()
 
     import numpy as np
@@ -61,9 +70,12 @@ def main() -> int:
     from fakerecogna2.utils import get_logger, save_table
 
     log = get_logger()
-    ctx = prepare_through_preprocessing()
+    ctx = prepare_through_preprocessing(train_seed=args.train_seed, run_root=args.run_root)
+    man = RunManifest(ctx, "24_temporal_masking", args)
+    tseed = train_seed_of(ctx)  # semente do treinamento; a partição usa ctx.seed
     df = ctx.df
     idx_tr, idx_vl, idx_te = official_split_indices(df, seed=ctx.seed)
+    man.check_partition(df, idx_tr, idx_vl, idx_te)
     y = df["label_enc"].to_numpy()
     y_tr, y_vl, y_te = y[idx_tr], y[idx_vl], y[idx_te]
 
@@ -91,6 +103,11 @@ def main() -> int:
         "orig": (sl(orig_proc, idx_tr), sl(orig_proc, idx_vl), sl(orig_proc, idx_te)),
         "mask": (sl(masked_proc, idx_tr), sl(masked_proc, idx_vl), sl(masked_proc, idx_te)),
     }
+    for vname, parts in X.items():
+        for pname, txts in zip(("treino", "validacao", "teste"), parts):
+            man.hash_texts(f"{vname}_{pname}", txts)
+    man.hash_labels("rotulos_teste", y_te)
+    epochs: dict = {}
     preds = pd.DataFrame({"pos_full": idx_te, "y_true": y_te})
     rows: list[dict] = []
 
@@ -106,10 +123,14 @@ def main() -> int:
         vec.transform(X["orig"][0]), y_tr)
     yp_o = clf.predict(vec.transform(X["orig"][2]))
     yp_s = clf.predict(vec.transform(X["mask"][2]))
+    pf_o = clf.predict_proba(vec.transform(X["orig"][2]))[:, 1]
+    pf_s = clf.predict_proba(vec.transform(X["mask"][2]))[:, 1]
     r_r = tfidf_logreg_eval(X["mask"][0], y_tr, X["mask"][2], y_te, seed=ctx.seed)
-    for cond, yp in (("original", yp_o), ("sensitivity", yp_s), ("retrain", r_r["y_pred"])):
+    for cond, yp, pf in (("original", yp_o, pf_o), ("sensitivity", yp_s, pf_s),
+                         ("retrain", r_r["y_pred"], r_r["y_prob"])):
         rows.append({"modelo": "TFIDF+LogReg", "condicao": cond, **_metrics(yp)})
         preds[f"pred_tfidf_logreg_{cond}"] = yp
+        preds[f"prob_fake_tfidf_logreg_{cond}"] = pf
     log.info(f"[mask] baseline: {[(r['condicao'], round(r['F1'], 4)) for r in rows]}")
 
     extractor = None
@@ -130,26 +151,33 @@ def main() -> int:
         emb_te_m = extractor.extract_token_embs(X["mask"][2])
         ld_tr, ld_vl, ld_te = make_loaders(emb_tr, emb_vl, emb_te, y_tr, y_vl, y_te)
         ld_te_m = make_loaders(emb_tr, emb_vl, emb_te_m, y_tr, y_vl, y_te)[2]
+        man.note_rng("antes_ens2_original")
         r = train_ensemble_on_variant(
             TextCNN, TextLSTM, cnn_kw, lstm_kw, ld_tr, ld_vl, ld_te, y_te,
-            device=ctx.device, epochs=args.epochs, suffix="tm_orig", seed=ctx.seed,
+            device=ctx.device, epochs=args.epochs, suffix="tm_orig", seed=tseed,
             extra_eval={"masked_test": (ld_te_m, y_te)},
         )
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "original", **_metrics(np.asarray(r["y_pred"]))})
         preds["pred_ens2_original"] = np.asarray(r["y_pred"])
+        preds["prob_fake_ens2_original"] = r["probs"].numpy()[:, 1]
+        epochs["ens2_original"] = r["epochs_run"]
         ex = r["extra"]["masked_test"]
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "sensitivity", **_metrics(np.asarray(ex["y_pred"]))})
         preds["pred_ens2_sensitivity"] = np.asarray(ex["y_pred"])
+        preds["prob_fake_ens2_sensitivity"] = ex["probs"].numpy()[:, 1]
         del emb_tr, emb_vl, emb_te, ld_tr, ld_vl, ld_te, ld_te_m
 
         emb_tr_m, emb_vl_m = (extractor.extract_token_embs(s) for s in X["mask"][:2])
         ld_tr, ld_vl, ld_te = make_loaders(emb_tr_m, emb_vl_m, emb_te_m, y_tr, y_vl, y_te)
+        man.note_rng("antes_ens2_retreino")
         r = train_ensemble_on_variant(
             TextCNN, TextLSTM, cnn_kw, lstm_kw, ld_tr, ld_vl, ld_te, y_te,
-            device=ctx.device, epochs=args.epochs, suffix="tm_mask", seed=ctx.seed,
+            device=ctx.device, epochs=args.epochs, suffix="tm_mask", seed=tseed,
         )
         rows.append({"modelo": "Ens2 (CNN+LSTM)", "condicao": "retrain", **_metrics(np.asarray(r["y_pred"]))})
         preds["pred_ens2_retrain"] = np.asarray(r["y_pred"])
+        preds["prob_fake_ens2_retrain"] = r["probs"].numpy()[:, 1]
+        epochs["ens2_retrain"] = r["epochs_run"]
         del emb_tr_m, emb_vl_m, emb_te_m, ld_tr, ld_vl, ld_te
         log.info("[mask] ensemble concluído")
 
@@ -165,12 +193,14 @@ def main() -> int:
             clf, probs = train_bertimbau_finetune(
                 extractor.model, extractor.tokenizer, X_tr, y_tr, X_vl, y_vl, X_te, y_te,
                 num_classes=num_classes, epochs=args.bert_epochs, batch_size=args.bert_batch,
-                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=ctx.seed,
+                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=tseed,
                 result_key=f"BERTimbau FT [tm:{variant}]",
             )
             yp = probs.argmax(1).numpy()
             rows.append({"modelo": "BERTimbau FT", "condicao": conds[0], **_metrics(yp)})
             preds[f"pred_bert_ft_{conds[0]}"] = yp
+            preds[f"prob_fake_bert_ft_{conds[0]}"] = probs[:, 1].numpy()
+            epochs[f"bert_ft_{conds[0]}"] = getattr(clf, "epochs_run", None)
             if len(conds) > 1:  # sensibilidade: mesmo modelo, teste mascarado
                 ctx.bert_clf = clf
                 pr = make_predict_bert_ft(ctx, batch_size=32)(X["mask"][2])
@@ -189,10 +219,10 @@ def main() -> int:
     out["Δ F1 vs original"] = (out["F1"] - out["modelo"].map(ref)).round(4)
     out[["Accuracy", "F1"]] = out[["Accuracy", "F1"]].round(4)
     save_table(out, "27_temporal_masking")
-    PRED_DIR.mkdir(parents=True, exist_ok=True)
-    preds.to_csv(PRED_DIR / "preds_temporal_masking.csv", index=False)
+    preds.to_csv(run_pred_dir() / "preds_temporal_masking.csv", index=False)
+    man.note("epocas_rodadas", epochs)
     print("\n=== Mascaramento de pistas temporais: modelo × condição ===\n" + out.to_string(index=False))
-    return 0
+    return man.finish(0)
 
 
 if __name__ == "__main__":

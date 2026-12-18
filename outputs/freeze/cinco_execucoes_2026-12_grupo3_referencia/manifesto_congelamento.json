@@ -1,0 +1,31 @@
+{
+  "congelado_em": "2026-12-16T23:40:42",
+  "git_commit": "faeb5db7b64f1b173bf834d7941b6e3bfa06b4d0",
+  "origem": "outputs/metrics/cinco_execucoes_grupo3/referencia_sorteio",
+  "comando": "python scripts/40_xai_hundred.py --chance-reference",
+  "n_arquivos": 4,
+  "conferencias": {
+    "total": 24,
+    "falhas": 0
+  },
+  "lista_das_cem_noticias": {
+    "arquivo": "configs/xai_targets_100.csv",
+    "sha256": "6d3ee8ac88267fb9a383e2f44963b8b3b56999ba413e95fce54844dd7f92207c"
+  },
+  "entradas_iguais_as_da_copia_congelada_do_grupo3": {
+    "seed_42/24_xai_triangulation_top_tokens.csv": "d6757447868993b783edb0bebb6700c1b2f52ae5629c056d45c99635c5a14fb2",
+    "seed_42/24_xai_triangulation_per_example.csv": "ce4a3578a9c6762c0d6d9a890d6af282fb8724ec23599e74cfbab4bc6077d8ad",
+    "seed_7/24_xai_triangulation_top_tokens.csv": "fecbfe0d61795ba0deba4e6257dd6a88012c59f0eaf2021b627cf2d12c1a397c",
+    "seed_7/24_xai_triangulation_per_example.csv": "08a4ccb5ebaa1873f0a6b6419ace4000fc679011903152013ebb8ec2e6c78060",
+    "seed_2024/24_xai_triangulation_top_tokens.csv": "8f577113dc20b9184697d3256a6ed951cd994901e0720b961fd95893ac995a28",
+    "seed_2024/24_xai_triangulation_per_example.csv": "714f813dee707c6501d264d0878bd8b76be6519154244932d411ec2a752ad79d",
+    "seed_123/24_xai_triangulation_top_tokens.csv": "0e329aeb6e33cdb6df8e20363453dace58fa42a6776a16ff21bc3ed6573d688e",
+    "seed_123/24_xai_triangulation_per_example.csv": "53a9e74c1590fbaa23592773f37b578741ccd7d8f041fc75ddb327f2507967c4",
+    "seed_999/24_xai_triangulation_top_tokens.csv": "836a4ba12fb8342a4bfdfb834a493a3c2664e692c7499bcd24b7053343336418",
+    "seed_999/24_xai_triangulation_per_example.csv": "9a65c7927ba808d9215c3f85d4219b79e2f6a51fb20ed1785007ecc7a5b4607b",
+    "agregado/40_xai_jaccard_summary.csv": "af44dd40f08440fe0d31ce5fcd47b732df46a64b695f0a4ca8c1a3112939cd5a"
+  },
+  "conteudo": {
+    "referencia_sorteio": "script 40, modo --chance-reference: palavras em comum contadas nas listas de cada execução e valor esperado entre duas listas sorteadas entre as palavras diferentes da notícia (distribuição hipergeométrica); resumo, diferenças entre grupos, tabela por notícia e conferências"
+  }
+}

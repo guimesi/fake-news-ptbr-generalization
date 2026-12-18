@@ -1,0 +1,2 @@
+Modelo,slug,N,Accuracy,Precision,Recall,F1,ECE,Brier
+PLM: bert-large-portuguese-cased,plm_bert_large,10471,0.960367,0.960368,0.960365,0.960366,0.036237,0.031845

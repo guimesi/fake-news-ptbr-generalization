@@ -1,0 +1,47 @@
+{
+  "congelado_em": "2026-12-18T04:05:37",
+  "git_commit": "5c25f7a7a15e4fb2f2e45c5a57c957c88436e9d6",
+  "codigo_sha256_do_manifesto": "386b86ba9b2d9ae8be78ad2b256e0289622387ca91783247d45b1228fadcffe3",
+  "origem": "outputs/metrics/cinco_execucoes_ano_fonte",
+  "comando": "python scripts/41_year_source_five_runs.py",
+  "n_arquivos": 8,
+  "conferencias": {
+    "total": 67,
+    "falhas": 0
+  },
+  "entradas_iguais_as_da_copia_congelada_das_cinco_execucoes": {
+    "seed_42/predictions/preds_iid_baselines.csv": "01430edd9d30187298092690577b1bff90299c5d6428a167b5646515612a4738",
+    "seed_42/predictions/preds_iid_deep.csv": "0e9c7f2cd872d5757e4731a0e9328feaf76e2d252a9e51225c8b1436b75dfdb4",
+    "seed_42/predictions/preds_iid_plm_bert_large.csv": "9a6fa6303dc8139143f5f8b66d7c7537d1d68da87d40f048478d5367b1896d7c",
+    "seed_42/predictions/preds_iid_plm_mdeberta.csv": "9e9ac36ef09575dda9197d3de884a308d3d03abdb344b46ba4dfd7d58974f42e",
+    "seed_42/predictions/preds_iid_plm_xlm_r.csv": "e3134540c127b7dacf55a2412c7d08345b33df6b69da095984eb65f1f94b8bbb",
+    "seed_42/predictions/preds_bert_ft_clean_iid.csv": "44970bcdb03e949c662b9b85a74a84d05f4a0b19174574fd04bebd58d7c9333f",
+    "seed_7/predictions/preds_iid_baselines.csv": "c70a82958f9aa88534e6e49e3b93ec3db5beaef29e9320a31e71fa96ee019c63",
+    "seed_7/predictions/preds_iid_deep.csv": "f806913bb4291629e51fda54f0677b1c3806c9c5c630a47d0e5abce13fce1ed5",
+    "seed_7/predictions/preds_iid_plm_bert_large.csv": "dce66223c65eded72fb210bf8538d2599c7e71349389905718d598b19dde574e",
+    "seed_7/predictions/preds_iid_plm_mdeberta.csv": "24f35c2611c376f48c8f0f170bd5ef18ad9ae863c77d5f62ec09e3ef6e18ccc5",
+    "seed_7/predictions/preds_iid_plm_xlm_r.csv": "80d2efd0d539e4bdf3911a1ba7224172fe514aaf26e11b1db0af5d7a785e2336",
+    "seed_7/predictions/preds_bert_ft_clean_iid.csv": "868869723537bde9a6aa9af21262fef8c17d2c9373e866dc5e42b1e7d49733a4",
+    "seed_2024/predictions/preds_iid_baselines.csv": "c81986d3cbe0a2d68e0c12e1864572bea600546087c36156f00c02dface3a0f2",
+    "seed_2024/predictions/preds_iid_deep.csv": "3cc80178700063ef6cb4cb1b000956e3a22aff221c2e87236cc2fcf898213b19",
+    "seed_2024/predictions/preds_iid_plm_bert_large.csv": "7d20d697e6ea679c22a829aa039ababef70f92c242496cf5583920372d2b00fb",
+    "seed_2024/predictions/preds_iid_plm_mdeberta.csv": "ffb2ee6246ab30662a52cf4483517328b1cba11e62922a3f5f5724b0eca50ffb",
+    "seed_2024/predictions/preds_iid_plm_xlm_r.csv": "0395b1d9c81ff6f7903e10b3063cde97854dac1449dcc11892e3e86892c2ad1d",
+    "seed_2024/predictions/preds_bert_ft_clean_iid.csv": "70531abe9d236138f0f11ca70e4ef4372ad95af96f2cdfa3a02d5ccc356b85d5",
+    "seed_123/predictions/preds_iid_baselines.csv": "9af185cdb9a99f02f720c3deba259b87664b940b0c5695f61a582967a6769241",
+    "seed_123/predictions/preds_iid_deep.csv": "ebd664bd3209a2c936e8307f86942586447f6905f0f89b3ef8d0b402d71141d8",
+    "seed_123/predictions/preds_iid_plm_bert_large.csv": "178edf6d8db9c0deabb9f403133a31ff0f5e25cd70c6eee730b50bf7c17c4fb9",
+    "seed_123/predictions/preds_iid_plm_mdeberta.csv": "0ef9c3eb3f60d697e1eab46a0ca5a084272b68a68996af4739b1a0987a90becd",
+    "seed_123/predictions/preds_iid_plm_xlm_r.csv": "8ff0a79c5aad861a9acce73221cd43215bac190daa66110d7ccbc1946fe44ef7",
+    "seed_123/predictions/preds_bert_ft_clean_iid.csv": "b4e7675169dddf7e1e7f658c460895b387f385205d6dd7ad2c40f5976219b451",
+    "seed_999/predictions/preds_iid_baselines.csv": "a1d2954cda7a172edf7a8b9498328ad4683d021e431e9bbe068d6c6b26342d30",
+    "seed_999/predictions/preds_iid_deep.csv": "b6db6edb712d0e1a862035ed9aa4cfa3e2c61c49ac28e40d47d59addcbddcd61",
+    "seed_999/predictions/preds_iid_plm_bert_large.csv": "de43fec2fcd8680e148f978456d782a82690dbf6cda9482f00977c34248f6854",
+    "seed_999/predictions/preds_iid_plm_mdeberta.csv": "aaac792ccf06799a6c6c9da40903935af6148a6c24d89ff08b9dbb3f9b826659",
+    "seed_999/predictions/preds_iid_plm_xlm_r.csv": "148e171fc2707633798758f252f3439b13c516b45e2db15dbec10727d8bdf47f",
+    "seed_999/predictions/preds_bert_ft_clean_iid.csv": "dec3a6aecf83fac9d166950d7b38b764ef6e67c6224f2372a0a93e97957e2e4f"
+  },
+  "conteudo": {
+    "ano_fonte": "script 41: desempenho por ano de publicação e por fonte no teste principal, calculado das predições gravadas das cinco execuções (17 classificadores); uma linha por execução, resumo com média, desvio-padrão, mínimo e máximo, cobertura, os anos de 2014 a 2018 um a um e a tabela por notícia com o ano, a fonte e os grupos"
+  }
+}

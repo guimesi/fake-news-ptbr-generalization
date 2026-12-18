@@ -1,0 +1,193 @@
+{
+  "script": "37_joint_removal_and_length",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes_grupo3/seed_7",
+  "argumentos": {
+    "only": [
+      "joint",
+      "length"
+    ],
+    "labels": [
+      "PER",
+      "ORG",
+      "LOC"
+    ],
+    "entity_token": "entmask",
+    "date_token": "datamask",
+    "n_sentences": null,
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "aggregate": false,
+    "seeds": [
+      42,
+      7,
+      2024,
+      123,
+      999
+    ],
+    "reference_root": "cinco_execucoes",
+    "train_seed": 7,
+    "run_root": "cinco_execucoes_grupo3"
+  },
+  "inicio": "2026-12-16T09:01:39",
+  "git_commit": "35937ad0f7965d725576d5a128cd94e859f4fcd9",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "6bbf1a7a2c5c13edd4e8ecfaf8e4732f57e159b0a3e38c97c4464eb396a12ed8",
+  "codigo_n_arquivos": 126,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "fakebr_avaliado": {
+      "n": 7200,
+      "sha256": "0b137338af73fda47a5e62e6471c1eda3a00d9089a7d2e78a731d9a63ee69a52"
+    },
+    "resumo_treino": {
+      "n": 36645,
+      "sha256": "6ecee954c7ce410059ace2eaecc4a0a0b404bf25918d0901d28c42c7f5c4c40c"
+    },
+    "resumo_validacao": {
+      "n": 5236,
+      "sha256": "452bb021ff5c4e770683b52abb606b137af1efe077af623d4e9f2605184a1ccd"
+    },
+    "resumo_teste": {
+      "n": 10471,
+      "sha256": "9d5cc251ce52a778bf7117a7844401148f622943ce2cd0e267952e2f4bf2aa18"
+    },
+    "orig_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "orig_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "orig_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "joint_treino": {
+      "n": 36645,
+      "sha256": "150b8a65ecc43a4bb402139d266f6cbcf1cdf8af0dcac92290d24e3589251b56"
+    },
+    "joint_validacao": {
+      "n": 5236,
+      "sha256": "db5c9d43822e159d8353aab4afa2513b3a6c64c53f9c01610dfbc8c8e1bad71b"
+    },
+    "joint_teste": {
+      "n": 10471,
+      "sha256": "e054b657d87917e48cbfc695ae273b82de0a8b5c541ca0b23d1892412c78ec69"
+    },
+    "length_treino": {
+      "n": 36645,
+      "sha256": "fc73fbffca4ff84ff80d482214f3aa205481c41f04a746ad223ada148f33b159"
+    },
+    "length_validacao": {
+      "n": 5236,
+      "sha256": "1069d42697b4f1093a782e034d944b19603145a0b6d016ca5933be7cdb0c60d0"
+    },
+    "length_teste": {
+      "n": 10471,
+      "sha256": "ee1c0f3317677d1b06a078d5ea2c211bdd7d0cd4ef8c70aa58414362d6118bd3"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    }
+  },
+  "geradores": {
+    "depois_da_preparacao": "a61e2546be49e238",
+    "antes_ens2_original": "a61e2546be49e238",
+    "depois_ens2_original": "2b8b456ef130e206",
+    "antes_ens2_retreino_joint": "2b8b456ef130e206",
+    "antes_ens2_retreino_length": "2b8b456ef130e206"
+  },
+  "valores": {
+    "cache_de_textos": {
+      "resumo": {
+        "nome": "resumo_classe_falsa",
+        "chave": "0206ed660d23f484",
+        "arquivo": "resumo_classe_falsa_0206ed660d23f484.json.gz",
+        "origem": "cache",
+        "rng_neutro": true
+      },
+      "nomes_e_pistas": {
+        "nome": "conjunta_nomes_e_pistas",
+        "chave": "a3f0cdfc4039fd66",
+        "arquivo": "conjunta_nomes_e_pistas_a3f0cdfc4039fd66.json.gz",
+        "origem": "cache",
+        "rng_neutro": true
+      }
+    },
+    "retirada_conjunta": {
+      "n_sentences": 4,
+      "textos_quase_vazios": 24,
+      "cobertura_dos_nomes": {
+        "docs_com_entidade": 44538,
+        "entidades_por_doc": 3.124,
+        "entidades_total": 163573,
+        "n_LOC": 86246,
+        "n_ORG": 26745,
+        "n_PER": 50582,
+        "n_docs": 52352,
+        "pct_docs_com_entidade": 85.07
+      }
+    },
+    "sonda_de_comprimento": [
+      {
+        "texto": "original",
+        "F1_macro": 0.7128074178282011,
+        "acuracia": 0.7128259001050521
+      },
+      {
+        "texto": "comprimento igualado",
+        "F1_macro": 0.33373631967421735,
+        "acuracia": 0.50090726769172
+      }
+    ],
+    "epocas_rodadas": {
+      "ens2_original": {
+        "CNN": 13,
+        "LSTM": 9
+      },
+      "ens2_retrain_joint": {
+        "CNN": 15,
+        "LSTM": 10
+      },
+      "ens2_retrain_length": {
+        "CNN": 10,
+        "LSTM": 11
+      },
+      "bert_ft_original": 9,
+      "bert_ft_retrain_joint": 8,
+      "bert_ft_retrain_length": 9
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T09:54:51",
+  "duracao_min": 53.21
+}

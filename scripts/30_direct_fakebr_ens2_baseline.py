@@ -26,9 +26,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_preprocessing
-
-PRED_DIR = ROOT / "outputs" / "metrics" / "predictions"
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    prepare_through_preprocessing,
+    run_pred_dir,
+    train_seed_of,
+)
 
 
 def main() -> int:
@@ -36,6 +40,7 @@ def main() -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--epochs", type=int, default=15)
     p.add_argument("--skip-ensemble", action="store_true")
+    add_run_args(p)
     args = p.parse_args()
 
     import numpy as np
@@ -49,18 +54,28 @@ def main() -> int:
     from fakerecogna2.utils import get_logger, save_table
 
     log = get_logger()
-    ctx = prepare_through_preprocessing(do_fakebr=True)
+    ctx = prepare_through_preprocessing(
+        do_fakebr=True, train_seed=args.train_seed, run_root=args.run_root)
+    man = RunManifest(ctx, "30_direct_fakebr_ens2_baseline", args)
+    tseed = train_seed_of(ctx)  # semente do treinamento; a partição usa ctx.seed
     df_fbr = ctx.extras.get("df_fakebr")
     if df_fbr is None:
         log.error("Fake.br não carregado; ajuste data.fakebr_local_path no config.")
         return 1
     df = ctx.df
     idx_tr, idx_vl, idx_te = official_split_indices(df, seed=ctx.seed)
+    man.check_partition(df, idx_tr, idx_vl, idx_te)
     y = df["label_enc"].to_numpy()
     y_tr, y_vl, y_te = y[idx_tr], y[idx_vl], y[idx_te]
     proc = df["text_proc"].astype(str).tolist()
     X_tr, X_vl, X_te = ([proc[i] for i in idx] for idx in (idx_tr, idx_vl, idx_te))
     encoder = ctx.extras.get("label_encoder")
+    for pname, txts in (("treino", X_tr), ("validacao", X_vl), ("teste", X_te)):
+        man.hash_texts(f"abstrativa_{pname}", txts)
+    man.hash_texts("fakebr_bruto", df_fbr["text"].astype(str).tolist())
+    epochs: dict = {}
+    # Predições no teste da Abstrativa (em distribuição), para a queda pareada.
+    preds_iid = pd.DataFrame({"pos_full": idx_te, "y_true": y_te})
 
     results: list[dict] = []
 
@@ -72,6 +87,10 @@ def main() -> int:
 
     def predict_tfidf(texts):
         return clf.predict_proba(vec.transform(list(texts)))
+
+    p_iid = predict_tfidf(X_te)
+    preds_iid["pred_tfidf_logreg"] = p_iid.argmax(1)
+    preds_iid["prob_fake_tfidf_logreg"] = p_iid[:, 1]
 
     # evaluate_on_external_corpus já aplica preprocess_base quando apply_preprocessing=True
     r = evaluate_on_external_corpus(df_fbr, "text", "label", "TFIDF+LogReg → Fake.br",
@@ -98,13 +117,18 @@ def main() -> int:
         emb_fbr = extractor.extract_token_embs(fbr_texts)
         ld_tr, ld_vl, ld_te = make_loaders(emb_tr, emb_vl, emb_te, y_tr, y_vl, y_te)
         ld_fbr = make_loaders(emb_tr, emb_vl, emb_fbr, y_tr, y_vl, y_fbr)[2]
+        man.hash_texts("fakebr_avaliado", fbr_texts)
+        man.note_rng("antes_ens2")
         res = train_ensemble_on_variant(
             TextCNN, TextLSTM,
             dict(embed_dim=ed, num_classes=num_classes, dropout=0.5),
             dict(embed_dim=ed, hidden_dim=128, num_layers=2, num_classes=num_classes, dropout=0.4),
             ld_tr, ld_vl, ld_te, y_te, device=ctx.device, epochs=args.epochs,
-            suffix="direct_fbr", seed=ctx.seed, extra_eval={"fakebr": (ld_fbr, y_fbr)},
+            suffix="direct_fbr", seed=tseed, extra_eval={"fakebr": (ld_fbr, y_fbr)},
         )
+        epochs["ens2"] = res["epochs_run"]
+        preds_iid["pred_ens2"] = np.asarray(res["y_pred"])
+        preds_iid["prob_fake_ens2"] = res["probs"].numpy()[:, 1]
         log.info(f"[ens2] IID F1={res['F1']:.4f}")
         ex = res["extra"]["fakebr"]
         probs = np.asarray(ex["probs"])
@@ -140,10 +164,14 @@ def main() -> int:
     save_table(out, "31_direct_fakebr_ens2_baseline")
     calibration_confidence_ood(results, save_as="31_calibration_ood_direct_ens2_baseline")
     n = min(len(v) for v in preds.values())
+    pred_dir = run_pred_dir()
     pd.DataFrame({"y_true": np.asarray(results[0]["y_true"])[:n], **{k: v[:n] for k, v in preds.items()}}).to_csv(
-        PRED_DIR / "preds_direct_fakebr_ens2_baseline.csv", index=False)
+        pred_dir / "preds_direct_fakebr_ens2_baseline.csv", index=False)
+    preds_iid.to_csv(pred_dir / "preds_direct_fakebr_ens2_baseline_iid.csv", index=False)
+    man.note("epocas_rodadas", epochs)
+    man.note("n_por_classificador", {k: int(len(v)) for k, v in preds.items()})
     print("\n=== Direção direta → Fake.br ===\n" + out.to_string(index=False))
-    return 0
+    return man.finish(0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,131 @@
+{
+  "script": "35_cv_main_classifiers",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/validacao_cruzada",
+  "argumentos": {
+    "skip_logreg": false,
+    "skip_bert": false,
+    "check_ensemble": false,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "folds": null,
+    "force": false,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T23:42:45",
+  "git_commit": "476e43874bcef77c091ced0fd07690974a32620d",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "todas_as_noticias_na_ordem_da_validacao_cruzada": {
+      "n": 52352,
+      "sha256": "0f1cfd3cca2fea7e5d4f729572dbf4212aaa480c7002748c4a169ccbbdc2f1c4"
+    },
+    "divisao1_teste": {
+      "n": 10471,
+      "sha256": "12057631bc20d599ced86ca92e4aae459ece39dbee7998a8ff0f24bb7afdfb05"
+    },
+    "divisao1_validacao": {
+      "n": 4188,
+      "sha256": "a4f274500b844fb1d4de2f5b5e0bd271070f6daa85c46271331054cb7cd3c302"
+    },
+    "divisao2_teste": {
+      "n": 10471,
+      "sha256": "5805bf83d0a946806a553fa49a4f61e74584c9fdac99a9c12e26863047bec6a5"
+    },
+    "divisao2_validacao": {
+      "n": 4188,
+      "sha256": "eaf3349640eeca91ba9bb14863f6b64b7a3c3da9d07ce8655923e9e420dd6fd7"
+    },
+    "divisao3_teste": {
+      "n": 10470,
+      "sha256": "3c96378256df1b1d5112f965007e7771143b94aa55713093cda425305a1e0486"
+    },
+    "divisao3_validacao": {
+      "n": 4188,
+      "sha256": "25b39f07106ba5485c8cd7f708c9d395a90ef147d5a2fcc66f1585eace6fb544"
+    },
+    "divisao4_teste": {
+      "n": 10470,
+      "sha256": "67d70605039d99bb31c3c9d94a83531bf7c354b50fb0fef743b96f460664fbc0"
+    },
+    "divisao4_validacao": {
+      "n": 4188,
+      "sha256": "1358196e87d55028b93356755809939f19e73f28a4314c9c3ba5af1cf3522fcc"
+    },
+    "divisao5_teste": {
+      "n": 10470,
+      "sha256": "fcc88489f3e0de5ec2320e27a5a5a9d6ed5258835490d2f274cd10ac4e34c1e5"
+    },
+    "divisao5_validacao": {
+      "n": 4188,
+      "sha256": "c95b3140caf821905e606722c73010896bd498a67cdd804d0044b8d867660c50"
+    }
+  },
+  "geradores": {},
+  "valores": {
+    "tamanhos": {
+      "divisao1": [
+        37693,
+        4188,
+        10471
+      ],
+      "divisao2": [
+        37693,
+        4188,
+        10471
+      ],
+      "divisao3": [
+        37694,
+        4188,
+        10470
+      ],
+      "divisao4": [
+        37694,
+        4188,
+        10470
+      ],
+      "divisao5": [
+        37694,
+        4188,
+        10470
+      ]
+    },
+    "epocas_rodadas": {
+      "bert_ft_divisao1": 8,
+      "bert_ft_divisao2": 8,
+      "bert_ft_divisao3": 10,
+      "bert_ft_divisao4": 10,
+      "bert_ft_divisao5": 9
+    },
+    "tabela_completa": true
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T00:50:28",
+  "duracao_min": 67.72
+}

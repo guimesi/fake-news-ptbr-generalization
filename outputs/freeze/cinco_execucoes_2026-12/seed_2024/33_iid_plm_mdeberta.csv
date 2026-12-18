@@ -1,0 +1,2 @@
+Modelo,slug,N,Accuracy,Precision,Recall,F1,ECE,Brier
+PLM: mdeberta-v3-base,plm_mdeberta,10471,0.954732,0.954756,0.954726,0.954731,0.035613,0.035514

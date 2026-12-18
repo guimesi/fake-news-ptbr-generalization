@@ -1,0 +1,80 @@
+{
+  "script": "36_limitation_checks",
+  "parte": "shared_source",
+  "estado": "ok",
+  "semente_treinamento": 42,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/complementos",
+  "argumentos": {
+    "only": [
+      "inverse_logreg",
+      "fakebr_indomain",
+      "shared_source",
+      "year_probe",
+      "window_resampling",
+      "inverse_epochs"
+    ],
+    "seeds": [
+      42,
+      7,
+      2024,
+      123,
+      999
+    ],
+    "run_root": "cinco_execucoes",
+    "epochs_run_root": "cinco_execucoes_epocas",
+    "out_subdir": "complementos",
+    "draws": 50
+  },
+  "inicio": "2026-12-16T03:29:48",
+  "git_commit": "4a353fb964723ab48e5044591d53b92e60ef8c25",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "76c7b60ae7035611548bc9c718ef439570ed1b581d73c23f5e1de2ea76646c39",
+  "codigo_n_arquivos": 114,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {},
+  "geradores": {},
+  "valores": {
+    "contagens": [
+      {
+        "classe": "verdadeira",
+        "N_teste": 5245,
+        "com_endereco": 2768,
+        "com_endereco_em_comum_com_o_treinamento": 23,
+        "com_endereco_em_comum_so_com_a_validacao": 2,
+        "com_endereco_em_comum": 25
+      },
+      {
+        "classe": "falsa",
+        "N_teste": 5226,
+        "com_endereco": 5226,
+        "com_endereco_em_comum_com_o_treinamento": 570,
+        "com_endereco_em_comum_so_com_a_validacao": 9,
+        "com_endereco_em_comum": 579
+      }
+    ]
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-16T03:29:48",
+  "duracao_min": 0.01
+}

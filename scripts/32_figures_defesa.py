@@ -7,8 +7,10 @@ Gera, em `outputs/figures/defesa/` (e cópia em `outputs/freeze/banca_2026-09/fi
   fig_4_1_fluxograma.png       lógica do método (pergunta central, corpora, três eixos: faz / mede / responde) [Figura 4.1]
   fig_4_3_configuracoes.png    os três classificadores principais lado a lado (entrada, representação, classificador, saída) [Figura 4.3]
   fig_4_2_classe_ano.png       notícias por ano e classe (Abstrativa) [Figura 4.2]
-  fig_5_1_matrizes_ood.png     matrizes de confusão no outro corpus (os cinco casos da Tabela 5.3) [Figura 5.1]
-  fig_5_2_controles.png        diferenças de F1 macro nos experimentos de remoção, em pontos (Tabelas 5.6 a 5.9) [Figura 5.2]
+  fig_5_1_matrizes_ood.png     matrizes de confusão no outro corpus (as seis avaliações da Tabela 5.3, média das
+                               cinco execuções) [Figura 5.1]
+  fig_5_2_controles.png        diferenças médias de F1 macro nos seis experimentos de remoção, em pontos, com o
+                               intervalo de confiança de 95% (Tabelas 5.6 a 5.9, 5.16 e 5.17) [Figura 5.2]
   fig_5_3_xai_celulas.png      concordância entre métodos por célula (Tabela 5.14) [não usada no texto]
   fig_5_4_exemplos_mascara.png duas notícias que mudam de classificação com o mascaramento das pistas temporais [Figura 5.3]
 
@@ -18,10 +20,20 @@ e tracejados distintos para impressão em tons de cinza, 300 dpi. CPU-only; lê
 só arquivos congelados (nenhum dataset, nenhum treinamento). Os textos dentro das
 imagens seguem o vocabulário dos capítulos da versão de defesa; palavras
 estrangeiras em itálico pela função `it`.
+
+A figura das matrizes de confusão e a das diferenças nos experimentos de remoção
+leem as cinco execuções por semente (`outputs/freeze/cinco_execucoes_2026-12/`,
+`..._complementos/` e `..._grupo3/`); as demais ainda leem
+`outputs/freeze/banca_2026-09/`.
+
+Uso:
+    python scripts/32_figures_defesa.py                      # todas as figuras
+    python scripts/32_figures_defesa.py --only matrizes_ood  # só uma (nome da função sem "fig_")
 """
 
 from __future__ import annotations
 
+import argparse
 import re
 import shutil
 import sys
@@ -41,6 +53,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 FRZ = ROOT / "outputs" / "freeze" / "banca_2026-09"
 FRZ_MET = ROOT / "outputs" / "freeze" / "metrics"
+FRZ5 = ROOT / "outputs" / "freeze" / "cinco_execucoes_2026-12"                               # cinco execuções por semente
+FRZ5_COMPL = ROOT / "outputs" / "freeze" / "cinco_execucoes_2026-12_complementos" / "complementos"
+FRZ5_G3 = ROOT / "outputs" / "freeze" / "cinco_execucoes_2026-12_grupo3" / "agregado"                # remoção conjunta e comprimento igualado
+SEMENTES = (42, 7, 2024, 123, 999)
 MET = ROOT / "outputs" / "metrics"
 OUT = ROOT / "outputs" / "figures" / "defesa"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -76,9 +92,13 @@ def _read(name: str) -> pd.DataFrame:
     return pd.read_csv(_path(name))
 
 
+SALVAS: list[str] = []   # figuras geradas nesta execução (só elas vão para a cópia congelada)
+
+
 def save(fig, name):
     fig.savefig(OUT / name, dpi=300, bbox_inches="tight")
     plt.close(fig)
+    SALVAS.append(name)
     print("figura:", name)
 
 
@@ -171,9 +191,9 @@ def fig_fluxograma():
                "FakeRecogna 2.0, versão Extrativa\nmesmas notícias, com outro resumo\nna classe verdadeira (auditoria de\nsobreposição e Apêndice B)"]
     for k, t in enumerate(corpora):
         box(0.1 + k * (cwid + 0.1), 6.78, cwid, 1.05, t, fc="#fff5ef", ec=C["ens"], fs=7.6)
-    ax.text(W / 2, 6.48, "deduplicação antes do particionamento · mesmo pré-processamento para todos os\nclassificadores · "
-            "partições estratificadas 70/10/20 com semente fixa", ha="center", va="center", fontsize=7.6, color=C["ink2"],
-            linespacing=1.3)
+    ax.text(W / 2, 6.48, "deduplicação antes do particionamento · mesmo pré-processamento para todos os classificadores\n"
+            "partições estratificadas 70/10/20 com semente fixa · cinco execuções, com sementes de treinamento diferentes",
+            ha="center", va="center", fontsize=7.6, color=C["ink2"], linespacing=1.3)
     # colunas
     X = [(0.1, 1.1), (1.3, 2.7), (4.1, 1.35), (5.55, 1.2)]   # borda direita em W - 0,1, como as faixas
     for (x, w), t in zip(X, ("eixo", "o que faz", "o que mede", "o que responde")):
@@ -181,7 +201,7 @@ def fig_fluxograma():
     rows = [
         (4.88, 1.08, "#f4f7fb", "Eixo 1\ndesempenho\nem distribuição",
          "treina e testa na Abstrativa, na partição\nprincipal, e compara os classificadores\nentre si",
-         "F1 macro, com\nintervalos de\nconfiança; teste de\nMcNemar; calibração",
+         "F1 macro, com\ndesvio-padrão e\nintervalos de\nconfiança; teste de\nMcNemar e teste " + it("t") + "\npareado; calibração",
          "o resultado que\nserve de referência\naos outros eixos, e\nse a escolha do\nclassificador\no altera"),
         (3.38, 1.18, "#f4f7fb", "Eixo 2\ngeneralização",
          "treina em um corpus e testa no outro, nos\ndois sentidos (do FakeRecogna 2.0 para o\nFake.Br Corpus e o inverso), e compara com\n"
@@ -190,12 +210,14 @@ def fig_fluxograma():
          "quanto do\nresultado dependia\ndo corpus de\ntreinamento"),
         (0.98, 2.08, "#f4f7fb", "Eixo 3\nmecanismos",
          "experimentos de remoção, que alteram uma\nregularidade por vez (janela temporal,\nresumo das duas classes, mascaramento das\n"
-         "pistas temporais e dos nomes). Nos três\nexperimentos que alteram o texto, as\ncondições de sensibilidade (o classificador\n"
-         "depende da regularidade?) e de retreino\n(que resultado alcança sem ela?). Sem\nalterar o corpus, sondas de atalho,\n"
-         "auditoria lexical, comparação entre três\nmétodos de explicabilidade e auditoria de\nsobreposição entre versões",
+         "pistas temporais e dos nomes), mais a\nremoção conjunta e o comprimento igualado.\nNos experimentos que alteram o texto, as\n"
+         "condições de sensibilidade (o classificador\ndepende da regularidade?) e de retreino\n(que resultado alcança sem ela?). Sem\n"
+         "alterar o corpus, sondas de atalho,\nauditoria lexical, comparação entre três\nmétodos de explicabilidade, com o teste de\n"
+         "retirada das palavras apontadas, e auditoria\nde sobreposição entre versões",
          # "log-odds" em itálico, como no texto; o hífen fica fora do mathtext, onde viraria sinal de menos
          "diferença de F1\nmacro em cada\nexperimento e\ncondição; F1 macro\ndas sondas;\n" + it("log") + "-" + it("odds")
-         + "; coeficiente\nde Jaccard entre\nos métodos; notícias\nrepetidas entre as\nversões",
+         + "; coeficiente\nde Jaccard entre\nos métodos; queda da\nprobabilidade com a\nretirada das palavras;\n"
+         "notícias repetidas\nentre as versões",
          "se os\nclassificadores\ndependem de cada\nregularidade, e que\nresultado alcançam\nquando são\ntreinados sem ela"),
     ]
     for y, h, fc, c0, c1, c2, c3 in rows:
@@ -234,35 +256,49 @@ def fig_classe_ano():
 
 
 # 5.1 ---------------------------------------------------------------------
+def _matriz_media(nome: str) -> np.ndarray:
+    """Matriz de confusão média das cinco execuções (linhas: classe real; colunas: classe prevista)."""
+    return np.mean([pd.read_csv(FRZ5 / f"seed_{s}" / nome).iloc[:2, :2].to_numpy(dtype=float) for s in SEMENTES], axis=0)
+
+
+def _matriz_logreg_inverso() -> np.ndarray:
+    """Regressão logística treinada no Fake.Br Corpus e testada no teste principal (um valor, sem sorteio)."""
+    d = pd.read_csv(FRZ5_COMPL / "36_inverse_logreg.csv")
+    r = d[d["N"] == 10471].iloc[0]
+    return np.array([[r["tn"], r["fp"]], [r["fn"], r["tp"]]], dtype=float)
+
+
 def fig_matrizes_ood():
-    specs = [("cm_ood_tfidf_logreg_fakebr_cm.csv", "Regressão\nlogística"),
-             ("cm_ood_ens2_fakebr_cm.csv", it("Ensemble") + "\nCNN+LSTM"),
-             ("cm_ood_bertimbau_ft_fakebr_cm.csv", "BERTimbau\najustado"),
-             ("cm_ood_inverse_ens2_cm.csv", it("Ensemble") + "\nCNN+LSTM"),
-             ("cm_ood_inverse_bert_ft_cm.csv", "BERTimbau\najustado")]
-    grupos = [("Do FakeRecogna 2.0\npara o Fake.Br Corpus", 0, 2), ("Do Fake.Br Corpus\npara o FakeRecogna 2.0", 3, 4)]
+    casos = [(_matriz_media("cm_ood_tfidf_logreg_fakebr_cm.csv"), "Regressão\nlogística"),
+             (_matriz_media("cm_ood_ens2_fakebr_cm.csv"), it("Ensemble") + "\nCNN+LSTM"),
+             (_matriz_media("cm_ood_bertimbau_ft_fakebr_cm.csv"), "BERTimbau\najustado"),
+             (_matriz_logreg_inverso(), "Regressão\nlogística"),
+             (_matriz_media("cm_ood_inverse_ens2_cm.csv"), it("Ensemble") + "\nCNN+LSTM"),
+             (_matriz_media("cm_ood_inverse_bert_ft_cm.csv"), "BERTimbau\najustado")]
+    grupos = [("Do FakeRecogna 2.0\npara o Fake.Br Corpus", 0, 2), ("Do Fake.Br Corpus\npara o FakeRecogna 2.0", 3, 5)]
     # Largura próxima da largura impressa (16 cm, 6,3 pol): as letras saem no PDF quase no tamanho em que são desenhadas.
-    # Cinco painéis em uma linha, com um intervalo entre os dois sentidos; os rótulos da classe real ficam só no primeiro.
-    fig = plt.figure(figsize=(7.0, 2.55))
-    gs = fig.add_gridspec(1, 6, width_ratios=[1, 1, 1, 0.14, 1, 1], wspace=0.13)
-    axes = [fig.add_subplot(gs[0, k]) for k in (0, 1, 2, 4, 5)]
+    # Seis painéis em uma linha, com um intervalo entre os dois sentidos; os rótulos da classe real ficam só no primeiro.
+    # Cada célula traz o número médio de notícias nas cinco execuções e a porcentagem da linha.
+    fig = plt.figure(figsize=(7.0, 2.3))
+    gs = fig.add_gridspec(1, 7, width_ratios=[1, 1, 1, 0.16, 1, 1, 1], wspace=0.13)
+    axes = [fig.add_subplot(gs[0, k]) for k in (0, 1, 2, 4, 5, 6)]
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("seq", SEQ)
-    for k, (ax, (f, title)) in enumerate(zip(axes, specs)):
-        cm = _read(f).iloc[:2, :2].to_numpy(dtype=float)
+    for k, (ax, (cm, title)) in enumerate(zip(axes, casos)):
         rowp = cm / cm.sum(1, keepdims=True)
         ax.imshow(rowp, cmap=cmap, vmin=0, vmax=1)
         for i in range(2):
             for j in range(2):
-                ax.text(j, i, f"{int(cm[i, j]):,}\n{100 * rowp[i, j]:.0f}%".replace(",", "."), ha="center", va="center",
-                        fontsize=8, color="white" if rowp[i, j] > 0.55 else C["ink"], linespacing=1.25)
-        ax.set_xticks([0, 1]); ax.set_xticklabels(["verdadeira", "falsa"], fontsize=7.5)
+                # porcentagem com o arredondamento do formato (meio para o par, NBR 5891): 62,5 e 37,5 dão 62 e 38
+                ax.text(j, i, f"{int(round(cm[i, j])):,}\n{100 * rowp[i, j]:.0f}%".replace(",", "."), ha="center", va="center",
+                        fontsize=7.5, color="white" if rowp[i, j] > 0.55 else C["ink"], linespacing=1.25)
+        ax.set_xticks([0, 1]); ax.set_xticklabels(["verdadeira", "falsa"], fontsize=7)
         ax.set_yticks([0, 1])
-        ax.set_yticklabels(["verdadeira", "falsa"] if k == 0 else ["", ""], fontsize=7.5, rotation=90, va="center")
+        ax.set_yticklabels(["verdadeira", "falsa"] if k == 0 else ["", ""], fontsize=7, rotation=90, va="center")
         ax.tick_params(length=0, pad=3)
-        ax.set_xlabel("classe prevista", fontsize=8); ax.set_title(title, fontsize=8.5, color=C["ink"], linespacing=1.2)
+        ax.set_xlabel("classe prevista", fontsize=7.5); ax.set_title(title, fontsize=8.5, color=C["ink"], linespacing=1.2)
         ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False)
     axes[0].set_ylabel("classe real", fontsize=8)
-    fig.subplots_adjust(left=0.085, right=0.995, bottom=0.21, top=0.66)
+    fig.subplots_adjust(left=0.075, right=0.995, bottom=0.21, top=0.66)
     fig.canvas.draw()  # fixa a posição final dos painéis (proporção 1:1) antes de medir
     topo = max(ax.title.get_window_extent().transformed(fig.transFigure.inverted()).y1 for ax in axes)
     for nome, i0, i1 in grupos:  # os dois sentidos, como nas linhas de grupo da Tabela 5.3
@@ -273,65 +309,110 @@ def fig_matrizes_ood():
 
 
 # 5.2 ---------------------------------------------------------------------
+_MODELOS_52 = ["TFIDF+LogReg", "Ens2 (CNN+LSTM)", "BERTimbau FT"]
+_SLUG_52 = {"TFIDF+LogReg": "tfidf_logreg", "Ens2 (CNN+LSTM)": "ens2", "BERTimbau FT": "bert_ft"}
+
+
+def _dif_cinco(tabela: str, comparacao: str, bloco: str | None = None) -> dict:
+    """Diferença média, em pontos, e intervalo de 95% de uma comparação das cinco execuções (None sem variação)."""
+    d = pd.read_csv(FRZ5 / "agregado" / f"{tabela}_diferencas.csv")
+    d = d[d["comparacao"] == comparacao]
+    if bloco is not None:
+        d = d[d["bloco"] == bloco]
+    out = {}
+    for m in _MODELOS_52:
+        r = d[d["classificador"] == m]
+        assert len(r) == 1, (tabela, comparacao, bloco, m)
+        r = r.iloc[0]
+        ic = None if bool(r["sem_variacao"]) else (100 * r["ic95_t_lo"], 100 * r["ic95_t_hi"])
+        out[m] = (100 * r["dif_media"], ic)
+    return out
+
+
+def _dif_grupo3(diferenca: str) -> dict:
+    """O mesmo para a remoção conjunta e o comprimento igualado, no teste principal."""
+    d = pd.read_csv(FRZ5_G3 / "37_differences.csv")
+    d = d[(d["avaliacao"] == "teste principal") & (d["medida"] == "F1_macro") & (d["diferenca"] == diferenca)]
+    out = {}
+    for m in _MODELOS_52:
+        r = d[d["classificador"] == _SLUG_52[m]]
+        assert len(r) == 1, (diferenca, m)
+        r = r.iloc[0]
+        ic = None if r["dp"] == 0 else (100 * r["ic_lo"], 100 * r["ic_hi"])
+        out[m] = (100 * r["media"], ic)
+    return out
+
+
 def fig_controles():
-    """Figura 5.2: as diferenças das Tabelas 5.6 a 5.9, em pontos (centésimos de F1 macro), com duas casas como nas tabelas."""
-    from sklearn.metrics import f1_score
-
-    models = ["TFIDF+LogReg", "Ens2 (CNN+LSTM)", "BERTimbau FT"]
-    pred_col = {"TFIDF+LogReg": "pred_tfidf_logreg", "Ens2 (CNN+LSTM)": "pred_ens2", "BERTimbau FT": "pred_bert_ft"}
-
-    def deltas(name):
-        """Diferença para a condição original, em pontos, pela coluna de diferença do arquivo (calculada antes do arredondamento)."""
-        df = _read(name); out = {}
-        for m in models:
-            out[m] = tuple(100 * df[(df["modelo"] == m) & (df["condicao"] == c)]["Δ F1 vs original"].item()
-                           for c in ("sensitivity", "retrain"))
-        return out
-
-    # janela balanceada menos amostra de controle balanceada, pelas respostas gravadas (antes do arredondamento, como na Tabela 5.6)
-    jan, ctl = _read("preds_temporal_window_window_balanced.csv"), _read("preds_temporal_window_control_balanced.csv")
-    janela = {m: 100 * (f1_score(jan["y_true"], jan[pred_col[m]], average="macro")
-                        - f1_score(ctl["y_true"], ctl[pred_col[m]], average="macro")) for m in models}
-    ctr = {"Resumo das\nduas classes": deltas("28_symmetric_summarization.csv"),
-           "Mascaramento das\npistas temporais": deltas("27_temporal_masking.csv"),
-           "Mascaramento\ndos nomes": deltas("30_entity_masking.csv")}
-    labels = ["Janela temporal\n(balanceada)"] + list(ctr)
+    """Figura 5.2: diferenças médias das Tabelas 5.6 a 5.9, 5.16 e 5.17, em pontos, com o intervalo de confiança de 95%."""
+    sens = [("Resumo das\nduas classes", _dif_cinco("tabela_09", "sensibilidade − original")),
+            ("Mascaramento das\npistas temporais", _dif_cinco("tabela_10", "sensibilidade − original")),
+            ("Mascaramento\ndos nomes", _dif_cinco("tabela_11", "sensibilidade − original")),
+            ("Remoção\nconjunta", _dif_grupo3("sensitivity_joint − original")),
+            ("Comprimento\nigualado", _dif_grupo3("sensitivity_length − original"))]
+    retr = [("Janela temporal\n(balanceada)", _dif_cinco("tabela_08", "janela − amostra de controle", "balanceada")),
+            ("Resumo das\nduas classes", _dif_cinco("tabela_09", "retreino − original")),
+            ("Mascaramento das\npistas temporais", _dif_cinco("tabela_10", "retreino − original")),
+            ("Mascaramento\ndos nomes", _dif_cinco("tabela_11", "retreino − original")),
+            ("Remoção\nconjunta", _dif_grupo3("retrain_joint − original")),
+            ("Comprimento\nigualado", _dif_grupo3("retrain_length − original"))]
+    # título da linha de painéis, itens, limites do eixo, marcas do eixo e distância entre o rótulo e a barra
+    linhas = [("Condição de sensibilidade", sens, (-19.8, 1.6), [-15, -10, -5, 0], 0.45),
+              ("Condição de retreino e janela temporal", retr, (-4.35, 0.95), [-3, -2, -1, 0], 0.10)]
 
     def fmt(v):
-        return f"{v:+.2f}".replace(".", ",").replace("-", "−")
+        s = f"{v:+.2f}"
+        if s in ("+0.00", "-0.00"):
+            s = "0.00"
+        return s.replace(".", ",").replace("-", "−")
 
-    # Largura próxima da largura impressa (16 cm, 6,3 pol). Barras horizontais: os nomes dos experimentos ficam uma vez
-    # só, à esquerda, em linha corrida, e cada valor é escrito na ponta da sua barra.
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 3.05), sharey=True, sharex=True)
-    y = np.arange(len(labels)); h = 0.36
-
-    def rotulo(ax, v, yi):
-        ax.text(v - 0.09 if v < 0 else v + 0.09, yi, fmt(v), ha="right" if v < 0 else "left", va="center",
-                fontsize=7.5, color=C["ink2"])
-
-    for ax, m, (nome, col, mk, ls) in zip(axes, models, CFG):
-        sens = [ctr[k][m][0] for k in ctr]
-        retr = [ctr[k][m][1] for k in ctr]
-        print("  ", m, "janela:", fmt(janela[m]), "sens:", [fmt(v) for v in sens], "retreino:", [fmt(v) for v in retr])
-        ax.barh(y[:1], [janela[m]], h, color=col)  # janela temporal: uma barra só, cheia
-        ax.barh(y[1:] - h / 2, sens, h, color=col)
-        ax.barh(y[1:] + h / 2, retr, h, color=col, alpha=0.45, hatch="////", edgecolor="white", lw=0)
-        rotulo(ax, janela[m], y[0])
-        for yi, v in zip(y[1:] - h / 2, sens):
-            rotulo(ax, v, yi)
-        for yi, v in zip(y[1:] + h / 2, retr):
-            rotulo(ax, v, yi)
-        ax.axvline(0, color=C["axis"], lw=0.8)
-        ax.set_title(nome, fontsize=9, color=C["ink"]); ax.grid(axis="x"); ax.set_axisbelow(True)
-        ax.tick_params(axis="x", labelsize=8); ax.tick_params(axis="y", length=0)
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:g}".replace("-", "−")))
-    axes[0].set_yticks(y); axes[0].set_yticklabels(labels, fontsize=8, color=C["ink"], linespacing=1.2)
-    axes[0].invert_yaxis(); axes[0].set_xlim(-5.3, 1.3); axes[0].set_xticks([-4, -3, -2, -1, 0, 1])
-    axes[1].set_xlabel("diferença de F1 macro (pontos)", fontsize=8)
-    handles = [Patch(facecolor=C["ink2"], label="sensibilidade"),
-               Patch(facecolor=C["ink2"], alpha=0.45, hatch="////", edgecolor="white", lw=0, label="retreino")]
-    fig.legend(handles=handles, frameon=False, fontsize=8, loc="lower center", ncol=2, bbox_to_anchor=(0.56, -0.01))
-    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=0.8)
+    # Largura próxima da largura impressa (16 cm, 6,3 pol). Uma linha de painéis por condição, cada uma com a sua
+    # escala (as diferenças da sensibilidade chegam a 13 pontos e as do retreino ficam abaixo de 3), e uma coluna
+    # por classificador. Barra: média das cinco execuções; traço: intervalo de confiança de 95% (a regressão
+    # logística dá o mesmo resultado nas cinco execuções e não tem traço); faixa: diferenças de até meio ponto.
+    # O valor de cada barra fica à esquerda dela e do traço.
+    fig, axes = plt.subplots(2, 3, figsize=(7.0, 5.0), sharey="row", sharex="row",
+                             gridspec_kw={"height_ratios": [5, 6], "hspace": 0.42, "wspace": 0.07})
+    h = 0.56
+    for i, (_titulo, itens, xlim, ticks, folga) in enumerate(linhas):
+        nomes = [n for n, _ in itens]
+        for j, (m, (nome, col, _mk, _ls)) in enumerate(zip(_MODELOS_52, CFG)):
+            ax = axes[i, j]
+            ax.axvspan(-0.5, 0.5, color=C["shade"], lw=0, zorder=0)
+            ax.axvline(0, color=C["axis"], lw=0.8, zorder=1)
+            linha = []
+            for yi, (_n, vals) in enumerate(itens):
+                v, ic = vals[m]
+                linha.append(fmt(v) + ("" if ic is None else f" [{fmt(ic[0])}; {fmt(ic[1])}]"))
+                ax.barh(yi, v, h, color=col, zorder=2)
+                esq = min(v, 0.0)
+                if ic is not None:
+                    ax.plot(ic, [yi, yi], color=C["ink"], lw=0.9, solid_capstyle="butt", zorder=3)
+                    for x in ic:
+                        ax.plot([x, x], [yi - 0.13, yi + 0.13], color=C["ink"], lw=0.9, zorder=3)
+                    esq = min(esq, ic[0])
+                ax.text(esq - folga, yi, fmt(v), ha="right", va="center", fontsize=7.5, color=C["ink2"], zorder=4)
+            print("  ", _titulo, "|", m, "|", "; ".join(linha))
+            ax.set_xlim(*xlim); ax.set_xticks(ticks)
+            ax.grid(axis="x"); ax.set_axisbelow(True)
+            ax.tick_params(axis="x", labelsize=8); ax.tick_params(axis="y", length=0)
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _p: f"{v:g}".replace("-", "−")))
+            if i == 0:
+                ax.set_title(nome, fontsize=9, color=C["ink"], pad=16)
+        axes[i, 0].set_yticks(range(len(nomes)))
+        axes[i, 0].set_yticklabels(nomes, fontsize=8, color=C["ink"], linespacing=1.2)
+        axes[i, 0].set_ylim(len(nomes) - 0.45, -0.55)
+        axes[i, 1].set_xlabel("diferença de F1 macro (pontos)", fontsize=8)
+    fig.subplots_adjust(left=0.185, right=0.995, top=0.925, bottom=0.135)
+    for i, (titulo, *_resto) in enumerate(linhas):  # título de cada linha de painéis, à esquerda, sobre a linha
+        pos = axes[i, 0].get_position()
+        fig.text(0.008, pos.y1 + 0.012, titulo, ha="left", va="bottom", fontsize=8.5, color=C["ink"], fontweight="bold")
+    handles = [Patch(facecolor=C["ink2"], label="média das cinco execuções"),
+               Line2D([0], [0], color=C["ink"], lw=0.9, marker="|", markersize=5, markeredgewidth=0.9,
+                      label="intervalo de confiança de 95%"),
+               Patch(facecolor=C["shade"], label="até meio ponto")]
+    fig.legend(handles=handles, frameon=False, fontsize=8, loc="lower center", ncol=3, bbox_to_anchor=(0.59, 0.0),
+               handlelength=1.6, columnspacing=1.6, numpoints=2)
     save(fig, "fig_5_2_controles.png")
 
 
@@ -488,17 +569,27 @@ def fig_configuracoes():
 
 
 def main() -> int:
-    for fn in (fig_publicacoes, fig_representacoes, fig_fluxograma, fig_configuracoes, fig_classe_ano, fig_matrizes_ood,
-               fig_controles, fig_xai_celulas, fig_exemplos_mascara):
+    todas = (fig_publicacoes, fig_representacoes, fig_fluxograma, fig_configuracoes, fig_classe_ano, fig_matrizes_ood,
+             fig_controles, fig_xai_celulas, fig_exemplos_mascara)
+    nomes = [fn.__name__.removeprefix("fig_") for fn in todas]
+    ap = argparse.ArgumentParser(description="Figuras da versão de defesa a partir dos arquivos congelados (CPU).")
+    ap.add_argument("--only", nargs="+", choices=nomes, metavar="FIGURA",
+                    help="gera só as figuras indicadas (" + ", ".join(nomes) + "); sem a opção, gera todas")
+    args = ap.parse_args()
+    erros = 0
+    for fn, nome in zip(todas, nomes):
+        if args.only and nome not in args.only:
+            continue
         try:
             fn()
         except Exception as e:  # noqa: BLE001
+            erros += 1
             print(f"ERRO em {fn.__name__}: {e!r}")
     dst = FRZ / "figuras"; dst.mkdir(exist_ok=True)
-    for p in OUT.glob("*.png"):
-        shutil.copy2(p, dst / p.name)
-    print("cópias em", dst)
-    return 0
+    for name in SALVAS:   # só o que foi gerado agora; as demais cópias ficam como estão
+        shutil.copy2(OUT / name, dst / name)
+    print("cópias em", dst, "|", len(SALVAS), "figura(s)")
+    return 1 if erros else 0
 
 
 if __name__ == "__main__":

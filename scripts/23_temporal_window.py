@@ -34,9 +34,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_preprocessing
-
-PRED_DIR = ROOT / "outputs" / "metrics" / "predictions"
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    in_run_mode,
+    prepare_through_preprocessing,
+    run_pred_dir,
+    train_seed_of,
+)
 
 
 def main() -> int:
@@ -50,6 +55,7 @@ def main() -> int:
     p.add_argument("--skip-bert", action="store_true")
     p.add_argument("--only", nargs="+", default=None,
                    help="subconjunto de condições (ex.: window_unbalanced control_unbalanced)")
+    add_run_args(p)
     args = p.parse_args()
 
     import numpy as np
@@ -63,7 +69,12 @@ def main() -> int:
     from fakerecogna2.utils.io_utils import RESULTS
 
     log = get_logger()
-    ctx = prepare_through_preprocessing()
+    ctx = prepare_through_preprocessing(train_seed=args.train_seed, run_root=args.run_root)
+    man = RunManifest(ctx, "23_temporal_window", args)
+    tseed = train_seed_of(ctx)  # semente do treinamento; partição e sorteios de dados usam ctx.seed
+    if in_run_mode(ctx):
+        man.check_partition(ctx.df, *official_split_indices(ctx.df, seed=ctx.seed))
+    epochs: dict = {}
     text_col = "text_proc"
     years = tuple(args.years)
 
@@ -87,8 +98,13 @@ def main() -> int:
     ref = tfidf_logreg_eval(ctx.X_train_text, ctx.y_train, ctx.X_test_text, ctx.y_test, seed=ctx.seed)
     rows.append({"condicao": "full_official", "modelo": "TFIDF+LogReg", "N_treino": len(ctx.X_train_text),
                  "N_teste": len(ctx.X_test_text), "Accuracy": ref["Accuracy"], "F1": ref["F1"]})
-    for modelo, keys in (("Ens2 (CNN+LSTM)", ["Ens2 (CNN+LSTM)"]),
-                         ("BERTimbau FT", ["BERTimbau FT", "BERTimbau FT [seed=42]"])):
+    # Nas execuções por semente, as linhas de referência dos outros dois
+    # classificadores não são lidas do cache (que é o da própria execução):
+    # a referência vem da condição original dos scripts 24, 25, 27, 29 e 30.
+    ref_models = () if in_run_mode(ctx) else (
+        ("Ens2 (CNN+LSTM)", ["Ens2 (CNN+LSTM)"]),
+        ("BERTimbau FT", ["BERTimbau FT", "BERTimbau FT [seed=42]"]))
+    for modelo, keys in ref_models:
         r = next((RESULTS[k] for k in keys if k in RESULTS and RESULTS[k]), None)
         rows.append({"condicao": "full_official", "modelo": modelo, "N_treino": len(ctx.X_train_text),
                      "N_teste": len(ctx.X_test_text),
@@ -96,7 +112,7 @@ def main() -> int:
                      "obs": "cache RESULTS" if r else "sem cache (rode run_all/04)"})
 
     # Condições -----------------------------------------------------------------
-    PRED_DIR.mkdir(parents=True, exist_ok=True)
+    pred_dir = run_pred_dir()
     num_classes = len(ctx.extras.get("class_names", ["fake", "real"]))
     for name, d in conds.items():
         idx_tr, idx_vl, idx_te = official_split_indices(d, seed=ctx.seed)
@@ -110,10 +126,14 @@ def main() -> int:
             "y_true": y_te,
         })
         base = dict(condicao=name, N_treino=len(idx_tr), N_teste=len(idx_te))
+        for pname, txts in (("treino", X_tr), ("validacao", X_vl), ("teste", X_te)):
+            man.hash_texts(f"{name}_{pname}", txts)
+        man.hash_labels(f"{name}_posicoes_teste", preds["pos_full"].to_numpy())
 
         r = tfidf_logreg_eval(X_tr, y_tr, X_te, y_te, seed=ctx.seed)
         rows.append({**base, "modelo": "TFIDF+LogReg", "Accuracy": r["Accuracy"], "F1": r["F1"]})
         preds["pred_tfidf_logreg"] = r["y_pred"]
+        preds["prob_fake_tfidf_logreg"] = r["y_prob"]
         log.info(f"[janela] {name} TFIDF+LogReg F1={r['F1']:.4f}")
 
         if not args.skip_ensemble:
@@ -122,15 +142,18 @@ def main() -> int:
             emb_tr, emb_vl, emb_te = (extractor.extract_token_embs(s) for s in (X_tr, X_vl, X_te))
             ld_tr, ld_vl, ld_te = make_loaders(emb_tr, emb_vl, emb_te, y_tr, y_vl, y_te)
             ed = extractor.embed_dim
+            man.note_rng(f"antes_ens2_{name}")
             r = train_ensemble_on_variant(
                 TextCNN, TextLSTM,
                 dict(embed_dim=ed, num_classes=num_classes, dropout=0.5),
                 dict(embed_dim=ed, hidden_dim=128, num_layers=2, num_classes=num_classes, dropout=0.4),
                 ld_tr, ld_vl, ld_te, y_te, device=ctx.device, epochs=args.epochs,
-                suffix=f"tw_{name}", seed=ctx.seed,
+                suffix=f"tw_{name}", seed=tseed,
             )
             rows.append({**base, "modelo": "Ens2 (CNN+LSTM)", "Accuracy": r["Accuracy"], "F1": r["F1"]})
             preds["pred_ens2"] = np.asarray(r["y_pred"])
+            preds["prob_fake_ens2"] = r["probs"].numpy()[:, 1]
+            epochs[f"ens2_{name}"] = r["epochs_run"]
             del emb_tr, emb_vl, emb_te, ld_tr, ld_vl, ld_te
             log.info(f"[janela] {name} Ens2 F1={r['F1']:.4f}")
 
@@ -142,9 +165,10 @@ def main() -> int:
             clf, probs = train_bertimbau_finetune(
                 extractor.model, extractor.tokenizer, X_tr, y_tr, X_vl, y_vl, X_te, y_te,
                 num_classes=num_classes, epochs=args.bert_epochs, batch_size=args.bert_batch,
-                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=ctx.seed,
+                max_seq_len=ctx.max_seq_len, device=ctx.device, seed=tseed,
                 result_key=f"BERTimbau FT [tw:{name}]",
             )
+            epochs[f"bert_ft_{name}"] = getattr(clf, "epochs_run", None)
             yp = probs.argmax(1).numpy()
             rows.append({**base, "modelo": "BERTimbau FT",
                          "Accuracy": float(accuracy_score(y_te, yp)),
@@ -156,13 +180,14 @@ def main() -> int:
                 torch.cuda.empty_cache()
             log.info(f"[janela] {name} BERT FT F1={rows[-1]['F1']:.4f}")
 
-        preds.to_csv(PRED_DIR / f"preds_temporal_window_{name}.csv", index=False)
+        preds.to_csv(pred_dir / f"preds_temporal_window_{name}.csv", index=False)
 
     out = pd.DataFrame(rows)
     out[["Accuracy", "F1"]] = out[["Accuracy", "F1"]].astype(float).round(4)
     save_table(out, "26_temporal_window")
+    man.note("epocas_rodadas", epochs)
     print("\n=== Janela temporal: condição × modelo ===\n" + out.to_string(index=False))
-    return 0
+    return man.finish(0)
 
 
 if __name__ == "__main__":

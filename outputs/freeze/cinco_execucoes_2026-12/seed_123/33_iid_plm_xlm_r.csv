@@ -1,0 +1,2 @@
+Modelo,slug,N,Accuracy,Precision,Recall,F1,ECE,Brier
+PLM: xlm-roberta-base,plm_xlm_r,10471,0.950435,0.950548,0.950421,0.95043,0.037937,0.038585

@@ -33,10 +33,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_preprocessing
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    prepare_through_preprocessing,
+    run_pred_dir,
+    train_seed_of,
+)
 
 FLAGS = ROOT / "outputs" / "freeze" / "extrativa_eval_flags.csv"
-PRED_DIR = ROOT / "outputs" / "metrics" / "predictions"
 
 
 def main() -> int:
@@ -47,6 +52,7 @@ def main() -> int:
     p.add_argument("--bert-batch", type=int, default=16)
     p.add_argument("--skip-ensemble", action="store_true")
     p.add_argument("--skip-bert", action="store_true")
+    add_run_args(p)
     args = p.parse_args()
 
     import numpy as np
@@ -61,7 +67,10 @@ def main() -> int:
         log.error(f"{FLAGS} não existe — rode scripts/22_version_leakage_audit.py antes.")
         return 1
 
-    ctx = prepare_through_preprocessing(do_extrativa=True)
+    ctx = prepare_through_preprocessing(
+        do_extrativa=True, train_seed=args.train_seed, run_root=args.run_root)
+    man = RunManifest(ctx, "27_extrativa_clean_eval", args)
+    tseed = train_seed_of(ctx)  # semente do treinamento; a partição usa ctx.seed
     df, df_extr = ctx.df, ctx.extras["df_extr"]
     flags = pd.read_csv(FLAGS)
     if len(flags) != len(df_extr):
@@ -70,6 +79,7 @@ def main() -> int:
         return 1
 
     idx_tr, idx_vl, idx_te = official_split_indices(df, seed=ctx.seed)
+    man.check_partition(df, idx_tr, idx_vl, idx_te)
     y = df["label_enc"].to_numpy()
     y_tr, y_vl, y_te = y[idx_tr], y[idx_vl], y[idx_te]
     proc = df["text_proc"].astype(str).tolist()
@@ -86,8 +96,17 @@ def main() -> int:
     for k, v in slices.items():
         log.info(f"[extr] fatia {k}: N={len(v)} classes={np.bincount(ys[k]).tolist()}")
 
+    for pname, txts in (("treino", X_tr), ("validacao", X_vl), ("teste", X_te)):
+        man.hash_texts(f"abstrativa_{pname}", txts)
+    for k in slices:
+        man.hash_texts(f"extrativa_{k}", Xs[k])
+        man.hash_labels(f"extrativa_{k}_posicoes", slices[k])
+    epochs: dict = {}
+
     rows: list[dict] = []
     preds = {k: pd.DataFrame({"pos_extr": v, "y_true": ys[k]}) for k, v in slices.items()}
+    # Predições no teste da Abstrativa (em distribuição), para a comparação pareada.
+    preds_iid = pd.DataFrame({"pos_full": idx_te, "y_true": y_te})
 
     def _add(model, fatia, y_true, yp):
         rows.append({"modelo": model, "fatia": fatia, "N": len(y_true),
@@ -99,11 +118,14 @@ def main() -> int:
     from fakerecogna2.features.vectorization import fit_tfidf
     vec = fit_tfidf(X_tr)
     clf = LogisticRegression(max_iter=1000, C=1.0, random_state=ctx.seed).fit(vec.transform(X_tr), y_tr)
-    _add("TFIDF+LogReg", "abstrativa_test", y_te, clf.predict(vec.transform(X_te)))
+    preds_iid["pred_tfidf_logreg"] = clf.predict(vec.transform(X_te))
+    preds_iid["prob_fake_tfidf_logreg"] = clf.predict_proba(vec.transform(X_te))[:, 1]
+    _add("TFIDF+LogReg", "abstrativa_test", y_te, preds_iid["pred_tfidf_logreg"].to_numpy())
     for k in slices:
         yp = clf.predict(vec.transform(Xs[k]))
         _add("TFIDF+LogReg", k, ys[k], yp)
         preds[k]["pred_tfidf_logreg"] = yp
+        preds[k]["prob_fake_tfidf_logreg"] = clf.predict_proba(vec.transform(Xs[k]))[:, 1]
 
     extractor = None
     if not (args.skip_ensemble and args.skip_bert):
@@ -123,18 +145,23 @@ def main() -> int:
             emb_k = extractor.extract_token_embs(Xs[k])
             extra[k] = (make_loaders(emb_tr, emb_vl, emb_k, y_tr, y_vl, ys[k])[2], ys[k])
             del emb_k
+        man.note_rng("antes_ens2")
         r = train_ensemble_on_variant(
             TextCNN, TextLSTM,
             dict(embed_dim=ed, num_classes=num_classes, dropout=0.5),
             dict(embed_dim=ed, hidden_dim=128, num_layers=2, num_classes=num_classes, dropout=0.4),
             ld_tr, ld_vl, ld_te, y_te, device=ctx.device, epochs=args.epochs,
-            suffix="extr_clean", seed=ctx.seed, extra_eval=extra,
+            suffix="extr_clean", seed=tseed, extra_eval=extra,
         )
+        epochs["ens2"] = r["epochs_run"]
         _add("Ens2 (CNN+LSTM)", "abstrativa_test", y_te, np.asarray(r["y_pred"]))
+        preds_iid["pred_ens2"] = np.asarray(r["y_pred"])
+        preds_iid["prob_fake_ens2"] = r["probs"].numpy()[:, 1]
         for k in slices:
             yp = np.asarray(r["extra"][k]["y_pred"])
             _add("Ens2 (CNN+LSTM)", k, ys[k], yp)
             preds[k]["pred_ens2"] = yp
+            preds[k]["prob_fake_ens2"] = r["extra"][k]["probs"].numpy()[:, 1]
         del emb_tr, emb_vl, emb_te, ld_tr, ld_vl, ld_te, extra
         log.info("[extr] ensemble concluído")
 
@@ -148,10 +175,13 @@ def main() -> int:
         clf_b, probs = train_bertimbau_finetune(
             extractor.model, extractor.tokenizer, X_tr, y_tr, X_vl, y_vl, X_te, y_te,
             num_classes=num_classes, epochs=args.bert_epochs, batch_size=args.bert_batch,
-            max_seq_len=ctx.max_seq_len, device=ctx.device, seed=ctx.seed,
+            max_seq_len=ctx.max_seq_len, device=ctx.device, seed=tseed,
             result_key="BERTimbau FT [extr_clean]",
         )
+        epochs["bert_ft"] = getattr(clf_b, "epochs_run", None)
         _add("BERTimbau FT", "abstrativa_test", y_te, probs.argmax(1).numpy())
+        preds_iid["pred_bert_ft"] = probs.argmax(1).numpy()
+        preds_iid["prob_fake_bert_ft"] = probs[:, 1].numpy()
         ctx.bert_clf = clf_b
         pf = make_predict_bert_ft(ctx, batch_size=32)
         for k in slices:
@@ -169,11 +199,13 @@ def main() -> int:
     out = pd.DataFrame(rows)
     out[["Accuracy", "F1"]] = out[["Accuracy", "F1"]].round(4)
     save_table(out, "29_extrativa_clean_eval")
-    PRED_DIR.mkdir(parents=True, exist_ok=True)
+    pred_dir = run_pred_dir()
     pd.concat([d.assign(fatia=k) for k, d in preds.items()], ignore_index=True).to_csv(
-        PRED_DIR / "preds_extrativa_clean_eval.csv", index=False)
+        pred_dir / "preds_extrativa_clean_eval.csv", index=False)
+    preds_iid.to_csv(pred_dir / "preds_extrativa_clean_eval_iid.csv", index=False)
+    man.note("epocas_rodadas", epochs)
     print("\n=== Extrativa, fatias limpas: modelo × fatia ===\n" + out.to_string(index=False))
-    return 0
+    return man.finish(0)
 
 
 if __name__ == "__main__":

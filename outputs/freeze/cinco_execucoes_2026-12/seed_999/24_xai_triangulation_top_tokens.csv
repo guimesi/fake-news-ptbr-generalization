@@ -1,0 +1,873 @@
+idx,tag,method,rank,token,abs_score
+9758,TP,LIME (BERT FT),1,política,0.110716
+9758,TP,LIME (BERT FT),2,base,0.071233
+9758,TP,LIME (BERT FT),3,nunca,0.067438
+9758,TP,LIME (BERT FT),4,legítima,0.051053
+9758,TP,LIME (BERT FT),5,afaste,0.050641
+9758,TP,LIME (BERT FT),6,impeachment,0.044104
+9758,TP,LIME (BERT FT),7,líder,0.040289
+9758,TP,LIME (BERT FT),8,discordar,0.038723
+9758,TP,LIME (BERT FT),9,maia,0.03754
+9758,TP,LIME (BERT FT),10,instrumento,0.03302
+9758,TP,LIME (BERT FT),11,arthur,0.032093
+9758,TP,LIME (BERT FT),12,tempo,0.031923
+9758,TP,LIME (BERT FT),13,formou,0.030933
+9758,TP,LIME (BERT FT),14,governo,0.030444
+9758,TP,LIME (BERT FT),15,presidente,0.028623
+9758,TP,LIME (BERT FT),16,partiu,0.028492
+9758,TP,LIME (BERT FT),17,formar,0.028128
+9758,TP,LIME (BERT FT),18,fundão,0.026464
+9758,TP,LIME (BERT FT),19,centrão,0.02572
+9758,TP,LIME (BERT FT),20,bloco,0.020619
+9758,TP,Integrated Gradients,1,política,0.484581
+9758,TP,Integrated Gradients,2,governo,0.339402
+9758,TP,Integrated Gradients,3,decidiu,0.226798
+9758,TP,Integrated Gradients,4,arthur,0.195484
+9758,TP,Integrated Gradients,5,centrão,0.165797
+9758,TP,Integrated Gradients,6,impeachment,0.139019
+9758,TP,Integrated Gradients,7,rodrigo,0.137787
+9758,TP,Integrated Gradients,8,discordar,0.112622
+9758,TP,Integrated Gradients,9,maia,0.109355
+9758,TP,Integrated Gradients,10,faz,0.101622
+9758,TP,Integrated Gradients,11,hesita,0.088659
+9758,TP,Integrated Gradients,12,afaste,0.088619
+9758,TP,Integrated Gradients,13,rara,0.086648
+9758,TP,Integrated Gradients,14,mal,0.08563
+9758,TP,Integrated Gradients,15,legítima,0.07539
+9758,TP,Integrated Gradients,16,bolsonaro,0.074926
+9758,TP,Integrated Gradients,17,virtude,0.073238
+9758,TP,Integrated Gradients,18,articulação,0.072759
+9758,TP,Integrated Gradients,19,préstimos,0.072373
+9758,TP,Integrated Gradients,20,orçamento,0.068591
+9758,TP,Attention Rollout,1,maia,0.03428
+9758,TP,Attention Rollout,2,bolsonaro,0.0201
+9758,TP,Attention Rollout,3,centrão,0.019416
+9758,TP,Attention Rollout,4,rodrigo,0.013646
+9758,TP,Attention Rollout,5,arthur,0.013469
+9758,TP,Attention Rollout,6,lira,0.011743
+9758,TP,Attention Rollout,7,discordar,0.011275
+9758,TP,Attention Rollout,8,fundão,0.011189
+9758,TP,Attention Rollout,9,afaste,0.009208
+9758,TP,Attention Rollout,10,orçamento,0.005088
+9758,TP,Attention Rollout,11,formou,0.003265
+9758,TP,Attention Rollout,12,política,0.002546
+9758,TP,Attention Rollout,13,ocasião,0.002044
+9758,TP,Attention Rollout,14,comissão,0.002012
+9758,TP,Attention Rollout,15,expressões,0.001982
+9758,TP,Attention Rollout,16,virtude,0.001445
+9758,TP,Attention Rollout,17,impeachment,0.001412
+9758,TP,Attention Rollout,18,legítima,0.001376
+9758,TP,Attention Rollout,19,rara,0.00135
+9758,TP,Attention Rollout,20,decidiu,0.001184
+9758,TP,LIME (Ens3),1,política,0.08895
+9758,TP,LIME (Ens3),2,decidiu,0.06943
+9758,TP,LIME (Ens3),3,nunca,0.063562
+9758,TP,LIME (Ens3),4,formar,0.051736
+9758,TP,LIME (Ens3),5,base,0.049241
+9758,TP,LIME (Ens3),6,líder,0.044304
+9758,TP,LIME (Ens3),7,tempo,0.042055
+9758,TP,LIME (Ens3),8,presidente,0.041504
+9758,TP,LIME (Ens3),9,partiu,0.040427
+9758,TP,LIME (Ens3),10,afaste,0.03386
+9758,TP,LIME (Ens3),11,reagiu,0.029633
+9758,TP,LIME (Ens3),12,lira,0.028181
+9758,TP,LIME (Ens3),13,dem,0.027375
+9758,TP,LIME (Ens3),14,orçamento,0.027367
+9758,TP,LIME (Ens3),15,mal,0.026352
+9758,TP,LIME (Ens3),16,jair,0.025908
+9758,TP,LIME (Ens3),17,expressões,0.02503
+9758,TP,LIME (Ens3),18,articulação,0.023253
+9758,TP,LIME (Ens3),19,comissão,0.023079
+9758,TP,LIME (Ens3),20,arthur,0.022523
+1369,TP,LIME (BERT FT),1,covid,0.054285
+1369,TP,LIME (BERT FT),2,estados,0.053301
+1369,TP,LIME (BERT FT),3,municípios,0.050934
+1369,TP,LIME (BERT FT),4,adverte,0.03951
+1369,TP,LIME (BERT FT),5,garantirá,0.036229
+1369,TP,LIME (BERT FT),6,alterações,0.034946
+1369,TP,LIME (BERT FT),7,população,0.034031
+1369,TP,LIME (BERT FT),8,idosos,0.032915
+1369,TP,LIME (BERT FT),9,reforço,0.031263
+1369,TP,LIME (BERT FT),10,recomendações,0.03097
+1369,TP,LIME (BERT FT),11,sobre,0.029824
+1369,TP,LIME (BERT FT),12,ministério,0.029738
+1369,TP,LIME (BERT FT),13,baseadas,0.026416
+1369,TP,LIME (BERT FT),14,adotarem,0.026083
+1369,TP,LIME (BERT FT),15,discussão,0.024118
+1369,TP,LIME (BERT FT),16,saúde,0.023831
+1369,TP,LIME (BERT FT),17,segurança,0.023287
+1369,TP,LIME (BERT FT),18,científicas,0.022988
+1369,TP,LIME (BERT FT),19,cenário,0.022516
+1369,TP,LIME (BERT FT),20,esquemas,0.020754
+1369,TP,Integrated Gradients,1,covid,0.263682
+1369,TP,Integrated Gradients,2,doses,0.206135
+1369,TP,Integrated Gradients,3,imunossuprimidos,0.183691
+1369,TP,Integrated Gradients,4,municípios,0.181826
+1369,TP,Integrated Gradients,5,decisões,0.148109
+1369,TP,Integrated Gradients,6,esquemas,0.145305
+1369,TP,Integrated Gradients,7,adotarem,0.126068
+1369,TP,Integrated Gradients,8,ministério,0.122639
+1369,TP,Integrated Gradients,9,operacionalização,0.117155
+1369,TP,Integrated Gradients,10,pno,0.117028
+1369,TP,Integrated Gradients,11,reforço,0.110809
+1369,TP,Integrated Gradients,12,estados,0.106237
+1369,TP,Integrated Gradients,13,epidemiológico,0.105518
+1369,TP,Integrated Gradients,14,garantirá,0.097818
+1369,TP,Integrated Gradients,15,regulatórios,0.091182
+1369,TP,Integrated Gradients,16,vacinais,0.083552
+1369,TP,Integrated Gradients,17,sobre,0.076361
+1369,TP,Integrated Gradients,18,vacinação,0.074954
+1369,TP,Integrated Gradients,19,plano,0.064033
+1369,TP,Integrated Gradients,20,nacional,0.063651
+1369,TP,Attention Rollout,1,doses,0.042404
+1369,TP,Attention Rollout,2,pno,0.026778
+1369,TP,Attention Rollout,3,epidemiológico,0.019536
+1369,TP,Attention Rollout,4,esquemas,0.014565
+1369,TP,Attention Rollout,5,garantirá,0.013069
+1369,TP,Attention Rollout,6,adverte,0.011537
+1369,TP,Attention Rollout,7,recomendações,0.010115
+1369,TP,Attention Rollout,8,adotarem,0.009434
+1369,TP,Attention Rollout,9,população,0.004543
+1369,TP,Attention Rollout,10,vacinas,0.002459
+1369,TP,Attention Rollout,11,união,0.001856
+1369,TP,Attention Rollout,12,autorização,0.001828
+1369,TP,Attention Rollout,13,definido,0.001729
+1369,TP,Attention Rollout,14,vacinação,0.001312
+1369,TP,Attention Rollout,15,etc,0.001293
+1369,TP,Attention Rollout,16,municípios,0.001292
+1369,TP,Attention Rollout,17,eficácia,0.001178
+1369,TP,Attention Rollout,18,afetar,0.001162
+1369,TP,Attention Rollout,19,representantes,0.001027
+1369,TP,Attention Rollout,20,estados,0.001024
+1369,TP,LIME (Ens3),1,saúde,0.061462
+1369,TP,LIME (Ens3),2,covid,0.050263
+1369,TP,LIME (Ens3),3,estados,0.04792
+1369,TP,LIME (Ens3),4,municípios,0.04016
+1369,TP,LIME (Ens3),5,vacinas,0.038082
+1369,TP,LIME (Ens3),6,recomendações,0.03529
+1369,TP,LIME (Ens3),7,baseadas,0.033543
+1369,TP,LIME (Ens3),8,vacinação,0.031629
+1369,TP,LIME (Ens3),9,população,0.031575
+1369,TP,LIME (Ens3),10,alterações,0.028696
+1369,TP,LIME (Ens3),11,especialistas,0.025201
+1369,TP,LIME (Ens3),12,plano,0.024481
+1369,TP,LIME (Ens3),13,segurança,0.024398
+1369,TP,LIME (Ens3),14,autorização,0.023176
+1369,TP,LIME (Ens3),15,alvo,0.022792
+1369,TP,LIME (Ens3),16,esquemas,0.022676
+1369,TP,LIME (Ens3),17,sobre,0.022406
+1369,TP,LIME (Ens3),18,cenário,0.020964
+1369,TP,LIME (Ens3),19,epidemiológico,0.02043
+1369,TP,LIME (Ens3),20,nacional,0.019682
+141,TP,LIME (BERT FT),1,aprovou,0.165472
+141,TP,LIME (BERT FT),2,deputados,0.148399
+141,TP,LIME (BERT FT),3,coronavírus,0.140896
+141,TP,LIME (BERT FT),4,câmara,0.11808
+141,TP,LIME (BERT FT),5,acessíveis,0.108801
+141,TP,LIME (BERT FT),6,deverá,0.10379
+141,TP,LIME (BERT FT),7,senado,0.095416
+141,TP,LIME (BERT FT),8,federal,0.067605
+141,TP,LIME (BERT FT),9,obriga,0.057679
+141,TP,LIME (BERT FT),10,espaços,0.045658
+141,TP,LIME (BERT FT),11,saúde,0.044835
+141,TP,LIME (BERT FT),12,norma,0.044328
+141,TP,LIME (BERT FT),13,evitar,0.042201
+141,TP,LIME (BERT FT),14,autoridades,0.038983
+141,TP,LIME (BERT FT),15,prevê,0.037819
+141,TP,LIME (BERT FT),16,obrigatório,0.036125
+141,TP,LIME (BERT FT),17,privados,0.029582
+141,TP,LIME (BERT FT),18,obrigatória,0.029175
+141,TP,LIME (BERT FT),19,públicos,0.027495
+141,TP,LIME (BERT FT),20,distrito,0.024998
+141,TP,Integrated Gradients,1,coronavírus,0.321165
+141,TP,Integrated Gradients,2,aprovou,0.320243
+141,TP,Integrated Gradients,3,sobre,0.293918
+141,TP,Integrated Gradients,4,projeto,0.279723
+141,TP,Integrated Gradients,5,senado,0.243763
+141,TP,Integrated Gradients,6,uso,0.232024
+141,TP,Integrated Gradients,7,públicos,0.160371
+141,TP,Integrated Gradients,8,reanalisado,0.14149
+141,TP,Integrated Gradients,9,prevê,0.133384
+141,TP,Integrated Gradients,10,deputados,0.12459
+141,TP,Integrated Gradients,11,máscara,0.119817
+141,TP,Integrated Gradients,12,nacional,0.106621
+141,TP,Integrated Gradients,13,texto,0.101674
+141,TP,Integrated Gradients,14,aprovado,0.095528
+141,TP,Integrated Gradients,15,público,0.084714
+141,TP,Integrated Gradients,16,novo,0.082521
+141,TP,Integrated Gradients,17,espaços,0.081882
+141,TP,Integrated Gradients,18,acessíveis,0.078097
+141,TP,Integrated Gradients,19,lei,0.072282
+141,TP,Integrated Gradients,20,distrito,0.070798
+141,TP,Attention Rollout,1,reanalisado,0.027485
+141,TP,Attention Rollout,2,coronavírus,0.027439
+141,TP,Attention Rollout,3,máscaras,0.022535
+141,TP,Attention Rollout,4,recomendado,0.017374
+141,TP,Attention Rollout,5,disseminação,0.014766
+141,TP,Attention Rollout,6,públicos,0.014303
+141,TP,Attention Rollout,7,público,0.010525
+141,TP,Attention Rollout,8,novo,0.010384
+141,TP,Attention Rollout,9,todos,0.010334
+141,TP,Attention Rollout,10,senado,0.005218
+141,TP,Attention Rollout,11,uso,0.003848
+141,TP,Attention Rollout,12,máscara,0.003784
+141,TP,Attention Rollout,13,deputados,0.003112
+141,TP,Attention Rollout,14,câmara,0.002057
+141,TP,Attention Rollout,15,espaços,0.001935
+141,TP,Attention Rollout,16,norma,0.001841
+141,TP,Attention Rollout,17,obriga,0.00176
+141,TP,Attention Rollout,18,aprovou,0.001758
+141,TP,Attention Rollout,19,projeto,0.00161
+141,TP,Attention Rollout,20,texto,0.001606
+141,TP,LIME (Ens3),1,aprovou,0.169557
+141,TP,LIME (Ens3),2,coronavírus,0.160782
+141,TP,LIME (Ens3),3,senado,0.107518
+141,TP,LIME (Ens3),4,deputados,0.07462
+141,TP,LIME (Ens3),5,câmara,0.059931
+141,TP,LIME (Ens3),6,reanalisado,0.055094
+141,TP,LIME (Ens3),7,saúde,0.053066
+141,TP,LIME (Ens3),8,acessíveis,0.04461
+141,TP,LIME (Ens3),9,deverá,0.041555
+141,TP,LIME (Ens3),10,projeto,0.040705
+141,TP,LIME (Ens3),11,prevê,0.037732
+141,TP,LIME (Ens3),12,privados,0.03558
+141,TP,LIME (Ens3),13,obrigatório,0.03529
+141,TP,LIME (Ens3),14,máscara,0.034256
+141,TP,LIME (Ens3),15,texto,0.033657
+141,TP,LIME (Ens3),16,forma,0.033525
+141,TP,LIME (Ens3),17,novo,0.032251
+141,TP,LIME (Ens3),18,sobre,0.031204
+141,TP,LIME (Ens3),19,recomendado,0.030389
+141,TP,LIME (Ens3),20,norma,0.029666
+2073,TN,LIME (BERT FT),1,imagem,0.063714
+2073,TN,LIME (BERT FT),2,prova,0.040224
+2073,TN,LIME (BERT FT),3,chamas,0.036559
+2073,TN,LIME (BERT FT),4,amazônica,0.032725
+2073,TN,LIME (BERT FT),5,floresta,0.029817
+2073,TN,LIME (BERT FT),6,nasa,0.009807
+2073,TN,Integrated Gradients,1,imagem,0.220779
+2073,TN,Integrated Gradients,2,floresta,0.144969
+2073,TN,Integrated Gradients,3,amazônica,0.141149
+2073,TN,Integrated Gradients,4,nasa,0.125359
+2073,TN,Integrated Gradients,5,prova,0.119087
+2073,TN,Integrated Gradients,6,chamas,0.04706
+2073,TN,Attention Rollout,1,nasa,0.116151
+2073,TN,Attention Rollout,2,amazônica,0.065432
+2073,TN,Attention Rollout,3,prova,0.038014
+2073,TN,Attention Rollout,4,chamas,0.036433
+2073,TN,Attention Rollout,5,imagem,0.034453
+2073,TN,Attention Rollout,6,floresta,0.027808
+2073,TN,LIME (Ens3),1,imagem,0.016793
+2073,TN,LIME (Ens3),2,amazônica,0.011859
+2073,TN,LIME (Ens3),3,floresta,0.011392
+2073,TN,LIME (Ens3),4,prova,0.007174
+2073,TN,LIME (Ens3),5,chamas,0.005981
+2073,TN,LIME (Ens3),6,nasa,0.000969
+8431,TN,LIME (BERT FT),1,perdeu,0.018832
+8431,TN,LIME (BERT FT),2,grávida,0.014094
+8431,TN,LIME (BERT FT),3,fez,0.012792
+8431,TN,LIME (BERT FT),4,post,0.011773
+8431,TN,LIME (BERT FT),5,falando,0.011086
+8431,TN,LIME (BERT FT),6,policial,0.009088
+8431,TN,LIME (BERT FT),7,atingida,0.008436
+8431,TN,LIME (BERT FT),8,roberto,0.006193
+8431,TN,LIME (BERT FT),9,jefferson,0.003314
+8431,TN,LIME (BERT FT),10,xuxa,0.003185
+8431,TN,LIME (BERT FT),11,bebê,0.003124
+8431,TN,LIME (BERT FT),12,federal,0.000397
+8431,TN,Integrated Gradients,1,jefferson,0.214464
+8431,TN,Integrated Gradients,2,xuxa,0.191719
+8431,TN,Integrated Gradients,3,perdeu,0.119071
+8431,TN,Integrated Gradients,4,federal,0.106135
+8431,TN,Integrated Gradients,5,fez,0.100055
+8431,TN,Integrated Gradients,6,policial,0.065344
+8431,TN,Integrated Gradients,7,roberto,0.065048
+8431,TN,Integrated Gradients,8,post,0.055198
+8431,TN,Integrated Gradients,9,falando,0.053843
+8431,TN,Integrated Gradients,10,bebê,0.053469
+8431,TN,Integrated Gradients,11,grávida,0.040298
+8431,TN,Integrated Gradients,12,atingida,0.015253
+8431,TN,Attention Rollout,1,xuxa,0.094311
+8431,TN,Attention Rollout,2,jefferson,0.064508
+8431,TN,Attention Rollout,3,roberto,0.041652
+8431,TN,Attention Rollout,4,falando,0.025783
+8431,TN,Attention Rollout,5,fez,0.024351
+8431,TN,Attention Rollout,6,policial,0.023815
+8431,TN,Attention Rollout,7,post,0.022768
+8431,TN,Attention Rollout,8,federal,0.022556
+8431,TN,Attention Rollout,9,perdeu,0.02242
+8431,TN,Attention Rollout,10,bebê,0.021815
+8431,TN,Attention Rollout,11,atingida,0.021285
+8431,TN,Attention Rollout,12,grávida,0.018815
+8431,TN,LIME (Ens3),1,post,0.012723
+8431,TN,LIME (Ens3),2,grávida,0.008398
+8431,TN,LIME (Ens3),3,bebê,0.007408
+8431,TN,LIME (Ens3),4,fez,0.006866
+8431,TN,LIME (Ens3),5,perdeu,0.00672
+8431,TN,LIME (Ens3),6,atingida,0.00624
+8431,TN,LIME (Ens3),7,falando,0.005695
+8431,TN,LIME (Ens3),8,federal,0.003717
+8431,TN,LIME (Ens3),9,xuxa,0.003642
+8431,TN,LIME (Ens3),10,roberto,0.003149
+8431,TN,LIME (Ens3),11,policial,0.002118
+8431,TN,LIME (Ens3),12,jefferson,0.000784
+1859,TN,LIME (BERT FT),1,veja,0.259756
+1859,TN,LIME (BERT FT),2,fenómeno,0.209168
+1859,TN,LIME (BERT FT),3,anteontem,0.113666
+1859,TN,LIME (BERT FT),4,vídeos,0.100556
+1859,TN,LIME (BERT FT),5,terra,0.085995
+1859,TN,LIME (BERT FT),6,acontecer,0.084471
+1859,TN,LIME (BERT FT),7,experimentou,0.084207
+1859,TN,LIME (BERT FT),8,viu,0.075683
+1859,TN,LIME (BERT FT),9,natural,0.074316
+1859,TN,LIME (BERT FT),10,inédito,0.068568
+1859,TN,LIME (BERT FT),11,pressão,0.0669
+1859,TN,LIME (BERT FT),12,crosta,0.063564
+1859,TN,LIME (BERT FT),13,dia,0.062612
+1859,TN,LIME (BERT FT),14,alta,0.060491
+1859,TN,LIME (BERT FT),15,ocorre,0.053284
+1859,TN,LIME (BERT FT),16,temperatura,0.047794
+1859,TN,LIME (BERT FT),17,mongólia,0.044243
+1859,TN,LIME (BERT FT),18,terrestre,0.044003
+1859,TN,LIME (BERT FT),19,vez,0.043009
+1859,TN,LIME (BERT FT),20,movimento,0.039386
+1859,TN,Integrated Gradients,1,seguir,1.039297
+1859,TN,Integrated Gradients,2,mongólia,0.749677
+1859,TN,Integrated Gradients,3,anteontem,0.702362
+1859,TN,Integrated Gradients,4,dia,0.43356
+1859,TN,Integrated Gradients,5,vídeos,0.322947
+1859,TN,Integrated Gradients,6,crosta,0.258954
+1859,TN,Integrated Gradients,7,fenómeno,0.249924
+1859,TN,Integrated Gradients,8,experimentou,0.212995
+1859,TN,Integrated Gradients,9,humanidade,0.205772
+1859,TN,Integrated Gradients,10,manhã,0.160294
+1859,TN,Integrated Gradients,11,viu,0.159618
+1859,TN,Integrated Gradients,12,ocorre,0.159423
+1859,TN,Integrated Gradients,13,veja,0.14554
+1859,TN,Integrated Gradients,14,inédito,0.141415
+1859,TN,Integrated Gradients,15,terrestre,0.123022
+1859,TN,Integrated Gradients,16,temperatura,0.122934
+1859,TN,Integrated Gradients,17,surpreendente,0.122731
+1859,TN,Integrated Gradients,18,terra,0.1081
+1859,TN,Integrated Gradients,19,acontecer,0.084114
+1859,TN,Integrated Gradients,20,devido,0.071583
+1859,TN,Attention Rollout,1,mongólia,0.051409
+1859,TN,Attention Rollout,2,experimentou,0.022578
+1859,TN,Attention Rollout,3,veja,0.022418
+1859,TN,Attention Rollout,4,anteontem,0.019882
+1859,TN,Attention Rollout,5,movimento,0.014784
+1859,TN,Attention Rollout,6,crosta,0.014619
+1859,TN,Attention Rollout,7,natural,0.013383
+1859,TN,Attention Rollout,8,vez,0.013037
+1859,TN,Attention Rollout,9,fenómeno,0.008286
+1859,TN,Attention Rollout,10,seguir,0.00489
+1859,TN,Attention Rollout,11,vídeos,0.003897
+1859,TN,Attention Rollout,12,inédito,0.003894
+1859,TN,Attention Rollout,13,ocorre,0.003177
+1859,TN,Attention Rollout,14,surpreendente,0.002712
+1859,TN,Attention Rollout,15,manhã,0.002604
+1859,TN,Attention Rollout,16,acontecer,0.002562
+1859,TN,Attention Rollout,17,viu,0.002196
+1859,TN,Attention Rollout,18,humanidade,0.001948
+1859,TN,Attention Rollout,19,dia,0.001555
+1859,TN,Attention Rollout,20,terrestre,0.001428
+1859,TN,LIME (Ens3),1,mongólia,0.256575
+1859,TN,LIME (Ens3),2,veja,0.115004
+1859,TN,LIME (Ens3),3,anteontem,0.107366
+1859,TN,LIME (Ens3),4,natural,0.082453
+1859,TN,LIME (Ens3),5,movimento,0.074348
+1859,TN,LIME (Ens3),6,inédito,0.059736
+1859,TN,LIME (Ens3),7,fenómeno,0.056527
+1859,TN,LIME (Ens3),8,terra,0.054572
+1859,TN,LIME (Ens3),9,manhã,0.052031
+1859,TN,LIME (Ens3),10,seguir,0.043945
+1859,TN,LIME (Ens3),11,ocorre,0.042727
+1859,TN,LIME (Ens3),12,terrestre,0.041628
+1859,TN,LIME (Ens3),13,diferença,0.039934
+1859,TN,LIME (Ens3),14,crosta,0.038475
+1859,TN,LIME (Ens3),15,pressão,0.035428
+1859,TN,LIME (Ens3),16,vídeos,0.027917
+1859,TN,LIME (Ens3),17,temperatura,0.026654
+1859,TN,LIME (Ens3),18,alta,0.02576
+1859,TN,LIME (Ens3),19,primeira,0.024896
+1859,TN,LIME (Ens3),20,viu,0.023334
+625,FP,LIME (BERT FT),1,hoje,0.177193
+625,FP,LIME (BERT FT),2,desinformação,0.127289
+625,FP,LIME (BERT FT),3,perdeu,0.124428
+625,FP,LIME (BERT FT),4,regrediu,0.120282
+625,FP,LIME (BERT FT),5,país,0.074037
+625,FP,LIME (BERT FT),6,publica,0.073381
+625,FP,LIME (BERT FT),7,democracia,0.065057
+625,FP,LIME (BERT FT),8,observada,0.06282
+625,FP,LIME (BERT FT),9,global,0.0623
+625,FP,LIME (BERT FT),10,segundo,0.06204
+625,FP,LIME (BERT FT),11,relativos,0.059125
+625,FP,LIME (BERT FT),12,ataques,0.056476
+625,FP,LIME (BERT FT),13,alerta,0.051455
+625,FP,LIME (BERT FT),14,américa,0.047237
+625,FP,LIME (BERT FT),15,artigo,0.045889
+625,FP,LIME (BERT FT),16,imprensa,0.043773
+625,FP,LIME (BERT FT),17,brasil,0.04304
+625,FP,LIME (BERT FT),18,visto,0.042433
+625,FP,LIME (BERT FT),19,federal,0.03921
+625,FP,LIME (BERT FT),20,consecutivo,0.038433
+625,FP,Integrated Gradients,1,hoje,0.213811
+625,FP,Integrated Gradients,2,democracia,0.172668
+625,FP,Integrated Gradients,3,país,0.138061
+625,FP,Integrated Gradients,4,segundo,0.120716
+625,FP,Integrated Gradients,5,chanceladas,0.119377
+625,FP,Integrated Gradients,6,desinformação,0.111724
+625,FP,Integrated Gradients,7,artigo,0.098957
+625,FP,Integrated Gradients,8,publica,0.078865
+625,FP,Integrated Gradients,9,dez,0.078032
+625,FP,Integrated Gradients,10,campanhas,0.072219
+625,FP,Integrated Gradients,11,últimos,0.069319
+625,FP,Integrated Gradients,12,pontos,0.068942
+625,FP,Integrated Gradients,13,consecutivo,0.068931
+625,FP,Integrated Gradients,14,regrediu,0.066907
+625,FP,Integrated Gradients,15,liberdade,0.061695
+625,FP,Integrated Gradients,16,federal,0.059623
+625,FP,Integrated Gradients,17,brasil,0.059523
+625,FP,Integrated Gradients,18,governo,0.057598
+625,FP,Integrated Gradients,19,ranking,0.054803
+625,FP,Integrated Gradients,20,perdeu,0.053704
+625,FP,Attention Rollout,1,desinformação,0.024614
+625,FP,Attention Rollout,2,ong,0.024204
+625,FP,Attention Rollout,3,chanceladas,0.020394
+625,FP,Attention Rollout,4,regrediu,0.020198
+625,FP,Attention Rollout,5,brasil,0.018786
+625,FP,Attention Rollout,6,militar,0.010572
+625,FP,Attention Rollout,7,últimos,0.009564
+625,FP,Attention Rollout,8,campanhas,0.009513
+625,FP,Attention Rollout,9,anos,0.009193
+625,FP,Attention Rollout,10,expressão,0.006844
+625,FP,Attention Rollout,11,democracia,0.004399
+625,FP,Attention Rollout,12,alerta,0.00331
+625,FP,Attention Rollout,13,liberdade,0.003159
+625,FP,Attention Rollout,14,classificação,0.002487
+625,FP,Attention Rollout,15,relatório,0.002173
+625,FP,Attention Rollout,16,observada,0.002162
+625,FP,Attention Rollout,17,américa,0.001484
+625,FP,Attention Rollout,18,ranking,0.001413
+625,FP,Attention Rollout,19,restrito,0.00127
+625,FP,Attention Rollout,20,ataques,0.001119
+625,FP,LIME (Ens3),1,desinformação,0.117657
+625,FP,LIME (Ens3),2,regrediu,0.105076
+625,FP,LIME (Ens3),3,dez,0.082489
+625,FP,LIME (Ens3),4,hoje,0.078632
+625,FP,LIME (Ens3),5,global,0.064606
+625,FP,LIME (Ens3),6,anos,0.062751
+625,FP,LIME (Ens3),7,vistos,0.060297
+625,FP,LIME (Ens3),8,classificação,0.059478
+625,FP,LIME (Ens3),9,relatório,0.059431
+625,FP,LIME (Ens3),10,consecutivo,0.057171
+625,FP,LIME (Ens3),11,ataques,0.05631
+625,FP,LIME (Ens3),12,termos,0.042115
+625,FP,LIME (Ens3),13,americano,0.039636
+625,FP,LIME (Ens3),14,segundo,0.039597
+625,FP,LIME (Ens3),15,dados,0.03902
+625,FP,LIME (Ens3),16,perdeu,0.034961
+625,FP,LIME (Ens3),17,local,0.034328
+625,FP,LIME (Ens3),18,américa,0.034069
+625,FP,LIME (Ens3),19,países,0.031137
+625,FP,LIME (Ens3),20,brasil,0.031004
+4434,FP,LIME (BERT FT),1,sendo,0.046455
+4434,FP,LIME (BERT FT),2,borra,0.042546
+4434,FP,LIME (BERT FT),3,simplifica,0.038788
+4434,FP,LIME (BERT FT),4,pesquisa,0.038681
+4434,FP,LIME (BERT FT),5,recursos,0.034494
+4434,FP,LIME (BERT FT),6,publico,0.033639
+4434,FP,LIME (BERT FT),7,areia,0.031901
+4434,FP,LIME (BERT FT),8,vir,0.029578
+4434,FP,LIME (BERT FT),9,continuarão,0.028915
+4434,FP,LIME (BERT FT),10,unidos,0.028335
+4434,FP,LIME (BERT FT),11,usados,0.027356
+4434,FP,LIME (BERT FT),12,andré,0.02706
+4434,FP,LIME (BERT FT),13,evidente,0.026992
+4434,FP,LIME (BERT FT),14,chuva,0.026346
+4434,FP,LIME (BERT FT),15,texto,0.025802
+4434,FP,LIME (BERT FT),16,assim,0.025474
+4434,FP,LIME (BERT FT),17,larva,0.024818
+4434,FP,LIME (BERT FT),18,fazendo,0.023882
+4434,FP,LIME (BERT FT),19,casas,0.022609
+4434,FP,LIME (BERT FT),20,bucha,0.022566
+4434,FP,Integrated Gradients,1,aedes,0.14405
+4434,FP,Integrated Gradients,2,borra,0.071299
+4434,FP,Integrated Gradients,3,eliminação,0.045251
+4434,FP,Integrated Gradients,4,pratos,0.040974
+4434,FP,Integrated Gradients,5,larva,0.040646
+4434,FP,Integrated Gradients,6,alessandra,0.039319
+4434,FP,Integrated Gradients,7,unesp,0.038146
+4434,FP,Integrated Gradients,8,dengue,0.036856
+4434,FP,Integrated Gradients,9,atualmente,0.034867
+4434,FP,Integrated Gradients,10,mosquito,0.034666
+4434,FP,Integrated Gradients,11,combater,0.032863
+4434,FP,Integrated Gradients,12,mestrado,0.032809
+4434,FP,Integrated Gradients,13,simplifica,0.032055
+4434,FP,Integrated Gradients,14,além,0.031779
+4434,FP,Integrated Gradients,15,coordenadora,0.030976
+4434,FP,Integrated Gradients,16,semanalmente,0.03054
+4434,FP,Integrated Gradients,17,pensava,0.029924
+4434,FP,Integrated Gradients,18,drauzio,0.02829
+4434,FP,Integrated Gradients,19,história,0.027831
+4434,FP,Integrated Gradients,20,cafeína,0.027111
+4434,FP,Attention Rollout,1,aedes,0.048037
+4434,FP,Attention Rollout,2,suja,0.014536
+4434,FP,Attention Rollout,3,sabão,0.010629
+4434,FP,Attention Rollout,4,colheres,0.007781
+4434,FP,Attention Rollout,5,dosagem,0.007596
+4434,FP,Attention Rollout,6,bordas,0.006567
+4434,FP,Attention Rollout,7,proc,0.006513
+4434,FP,Attention Rollout,8,justos,0.006456
+4434,FP,Attention Rollout,9,lavar,0.006206
+4434,FP,Attention Rollout,10,coordenadora,0.006054
+4434,FP,Attention Rollout,11,causador,0.005887
+4434,FP,Attention Rollout,12,drauzio,0.005836
+4434,FP,Attention Rollout,13,resistentes,0.005657
+4434,FP,Attention Rollout,14,bucha,0.005626
+4434,FP,Attention Rollout,15,albuquerque,0.005494
+4434,FP,Attention Rollout,16,cleide,0.005449
+4434,FP,Attention Rollout,17,copo,0.005419
+4434,FP,Attention Rollout,18,chegue,0.003157
+4434,FP,Attention Rollout,19,fase,0.002598
+4434,FP,Attention Rollout,20,impedindo,0.001649
+4434,FP,LIME (Ens3),1,borra,0.066631
+4434,FP,LIME (Ens3),2,combater,0.059468
+4434,FP,LIME (Ens3),3,varella,0.056278
+4434,FP,LIME (Ens3),4,unidos,0.055481
+4434,FP,LIME (Ens3),5,publico,0.053993
+4434,FP,LIME (Ens3),6,dessecamento,0.052706
+4434,FP,LIME (Ens3),7,josé,0.047276
+4434,FP,LIME (Ens3),8,pode,0.046878
+4434,FP,LIME (Ens3),9,aedes,0.046557
+4434,FP,LIME (Ens3),10,milagroso,0.04644
+4434,FP,LIME (Ens3),11,recursos,0.043492
+4434,FP,LIME (Ens3),12,site,0.041048
+4434,FP,LIME (Ens3),13,biólogos,0.040473
+4434,FP,LIME (Ens3),14,pesquisa,0.039667
+4434,FP,LIME (Ens3),15,latas,0.039628
+4434,FP,LIME (Ens3),16,evidente,0.03784
+4434,FP,LIME (Ens3),17,mosquitinho,0.037619
+4434,FP,LIME (Ens3),18,pratos,0.03739
+4434,FP,LIME (Ens3),19,comprovada,0.03739
+4434,FP,LIME (Ens3),20,atualmente,0.037273
+1363,FP,LIME (BERT FT),1,prática,0.115807
+1363,FP,LIME (BERT FT),2,projeto,0.080231
+1363,FP,LIME (BERT FT),3,oposição,0.0749
+1363,FP,LIME (BERT FT),4,aprovado,0.073538
+1363,FP,LIME (BERT FT),5,agora,0.065146
+1363,FP,LIME (BERT FT),6,novo,0.062402
+1363,FP,LIME (BERT FT),7,estimular,0.062221
+1363,FP,LIME (BERT FT),8,possibilidade,0.060803
+1363,FP,LIME (BERT FT),9,aspectos,0.057848
+1363,FP,LIME (BERT FT),10,sob,0.057066
+1363,FP,LIME (BERT FT),11,presidência,0.055473
+1363,FP,LIME (BERT FT),12,análise,0.053532
+1363,FP,LIME (BERT FT),13,governo,0.050019
+1363,FP,LIME (BERT FT),14,altera,0.049115
+1363,FP,LIME (BERT FT),15,senado,0.048356
+1363,FP,LIME (BERT FT),16,deputados,0.046464
+1363,FP,LIME (BERT FT),17,empréstimos,0.044434
+1363,FP,LIME (BERT FT),18,impenhorabilidade,0.039388
+1363,FP,LIME (BERT FT),19,autoria,0.038593
+1363,FP,LIME (BERT FT),20,argumenta,0.03757
+1363,FP,Integrated Gradients,1,autoria,0.285262
+1363,FP,Integrated Gradients,2,argumenta,0.263905
+1363,FP,Integrated Gradients,3,penhorado,0.2498
+1363,FP,Integrated Gradients,4,estimular,0.186425
+1363,FP,Integrated Gradients,5,altera,0.184256
+1363,FP,Integrated Gradients,6,empréstimos,0.156391
+1363,FP,Integrated Gradients,7,projeto,0.151537
+1363,FP,Integrated Gradients,8,impenhorabilidade,0.141083
+1363,FP,Integrated Gradients,9,quitado,0.135734
+1363,FP,Integrated Gradients,10,potencial,0.133906
+1363,FP,Integrated Gradients,11,risco,0.114667
+1363,FP,Integrated Gradients,12,agora,0.106777
+1363,FP,Integrated Gradients,13,deputados,0.103627
+1363,FP,Integrated Gradients,14,contrária,0.103327
+1363,FP,Integrated Gradients,15,previstos,0.099469
+1363,FP,Integrated Gradients,16,texto,0.097937
+1363,FP,Integrated Gradients,17,cria,0.097689
+1363,FP,Integrated Gradients,18,bolha,0.088459
+1363,FP,Integrated Gradients,19,análise,0.088434
+1363,FP,Integrated Gradients,20,redução,0.085505
+1363,FP,Attention Rollout,1,penhorado,0.021052
+1363,FP,Attention Rollout,2,altera,0.019425
+1363,FP,Attention Rollout,3,garantias,0.016087
+1363,FP,Attention Rollout,4,previstos,0.014937
+1363,FP,Attention Rollout,5,impenhorabilidade,0.013782
+1363,FP,Attention Rollout,6,quitado,0.009601
+1363,FP,Attention Rollout,7,contrária,0.008895
+1363,FP,Attention Rollout,8,análise,0.00854
+1363,FP,Attention Rollout,9,família,0.008016
+1363,FP,Attention Rollout,10,instituições,0.007599
+1363,FP,Attention Rollout,11,empréstimos,0.005141
+1363,FP,Attention Rollout,12,senado,0.003821
+1363,FP,Attention Rollout,13,projeto,0.001915
+1363,FP,Attention Rollout,14,cria,0.00172
+1363,FP,Attention Rollout,15,excesso,0.001633
+1363,FP,Attention Rollout,16,bolha,0.001462
+1363,FP,Attention Rollout,17,autoria,0.001338
+1363,FP,Attention Rollout,18,texto,0.001313
+1363,FP,Attention Rollout,19,federal,0.001017
+1363,FP,Attention Rollout,20,imóvel,0.000953
+1363,FP,LIME (Ens3),1,contrária,0.081824
+1363,FP,LIME (Ens3),2,oposição,0.072907
+1363,FP,LIME (Ens3),3,texto,0.064595
+1363,FP,LIME (Ens3),4,prática,0.054966
+1363,FP,LIME (Ens3),5,novo,0.04828
+1363,FP,LIME (Ens3),6,agora,0.045944
+1363,FP,LIME (Ens3),7,empréstimos,0.043759
+1363,FP,LIME (Ens3),8,sob,0.042266
+1363,FP,LIME (Ens3),9,aspectos,0.038729
+1363,FP,LIME (Ens3),10,análise,0.038678
+1363,FP,LIME (Ens3),11,número,0.033397
+1363,FP,LIME (Ens3),12,deputados,0.032933
+1363,FP,LIME (Ens3),13,familiar,0.031933
+1363,FP,LIME (Ens3),14,instituições,0.02964
+1363,FP,LIME (Ens3),15,autoria,0.027685
+1363,FP,LIME (Ens3),16,estimular,0.027489
+1363,FP,LIME (Ens3),17,taxas,0.027204
+1363,FP,LIME (Ens3),18,entidade,0.024958
+1363,FP,LIME (Ens3),19,banco,0.023728
+1363,FP,LIME (Ens3),20,penhorado,0.023479
+1324,FN,LIME (BERT FT),1,presidente,0.174816
+1324,FN,LIME (BERT FT),2,protestos,0.154082
+1324,FN,LIME (BERT FT),3,pronunciamento,0.14698
+1324,FN,LIME (BERT FT),4,feito,0.142531
+1324,FN,LIME (BERT FT),5,nacional,0.098836
+1324,FN,LIME (BERT FT),6,manifestações,0.096011
+1324,FN,LIME (BERT FT),7,panelaços,0.093919
+1324,FN,LIME (BERT FT),8,capitais,0.083752
+1324,FN,LIME (BERT FT),9,fortaleza,0.068282
+1324,FN,LIME (BERT FT),10,recebido,0.067431
+1324,FN,LIME (BERT FT),11,afora,0.061892
+1324,FN,LIME (BERT FT),12,minutos,0.054138
+1324,FN,LIME (BERT FT),13,bolsonaro,0.052678
+1324,FN,LIME (BERT FT),14,paulo,0.050344
+1324,FN,LIME (BERT FT),15,jair,0.049203
+1324,FN,LIME (BERT FT),16,vídeos,0.042838
+1324,FN,LIME (BERT FT),17,brasil,0.042527
+1324,FN,LIME (BERT FT),18,partido,0.040677
+1324,FN,LIME (BERT FT),19,brasília,0.040456
+1324,FN,LIME (BERT FT),20,rede,0.038026
+1324,FN,Integrated Gradients,1,recebido,0.480596
+1324,FN,Integrated Gradients,2,pronunciamento,0.398282
+1324,FN,Integrated Gradients,3,partido,0.246429
+1324,FN,Integrated Gradients,4,panelaços,0.244337
+1324,FN,Integrated Gradients,5,bolsonaro,0.148491
+1324,FN,Integrated Gradients,6,terça,0.131244
+1324,FN,Integrated Gradients,7,relatos,0.121646
+1324,FN,Integrated Gradients,8,minutos,0.095702
+1324,FN,Integrated Gradients,9,curitiba,0.094409
+1324,FN,Integrated Gradients,10,protestos,0.092954
+1324,FN,Integrated Gradients,11,afora,0.08919
+1324,FN,Integrated Gradients,12,redes,0.089009
+1324,FN,Integrated Gradients,13,brasília,0.088997
+1324,FN,Integrated Gradients,14,sociais,0.083553
+1324,FN,Integrated Gradients,15,noite,0.065835
+1324,FN,Integrated Gradients,16,rádio,0.065658
+1324,FN,Integrated Gradients,17,presidente,0.059744
+1324,FN,Integrated Gradients,18,vídeos,0.059549
+1324,FN,Integrated Gradients,19,feira,0.059244
+1324,FN,Integrated Gradients,20,rede,0.057579
+1324,FN,Attention Rollout,1,bolsonaro,0.056446
+1324,FN,Attention Rollout,2,paulo,0.019163
+1324,FN,Attention Rollout,3,pronunciamento,0.017928
+1324,FN,Attention Rollout,4,jair,0.015718
+1324,FN,Attention Rollout,5,terça,0.013937
+1324,FN,Attention Rollout,6,fortaleza,0.013312
+1324,FN,Attention Rollout,7,afora,0.012761
+1324,FN,Attention Rollout,8,panelaços,0.012739
+1324,FN,Attention Rollout,9,noite,0.011959
+1324,FN,Attention Rollout,10,pouco,0.011474
+1324,FN,Attention Rollout,11,curitiba,0.007786
+1324,FN,Attention Rollout,12,manifestações,0.006263
+1324,FN,Attention Rollout,13,relatos,0.004933
+1324,FN,Attention Rollout,14,brasília,0.004001
+1324,FN,Attention Rollout,15,protestos,0.003992
+1324,FN,Attention Rollout,16,vídeos,0.003829
+1324,FN,Attention Rollout,17,recebido,0.003413
+1324,FN,Attention Rollout,18,forma,0.002787
+1324,FN,Attention Rollout,19,capitais,0.002621
+1324,FN,Attention Rollout,20,minutos,0.00235
+1324,FN,LIME (Ens3),1,pronunciamento,0.208547
+1324,FN,LIME (Ens3),2,presidente,0.128798
+1324,FN,LIME (Ens3),3,fortaleza,0.075733
+1324,FN,LIME (Ens3),4,panelaços,0.070936
+1324,FN,LIME (Ens3),5,redes,0.056321
+1324,FN,LIME (Ens3),6,relatos,0.050071
+1324,FN,LIME (Ens3),7,feito,0.049634
+1324,FN,LIME (Ens3),8,brasília,0.049029
+1324,FN,LIME (Ens3),9,capitais,0.044238
+1324,FN,LIME (Ens3),10,noite,0.040622
+1324,FN,LIME (Ens3),11,brasil,0.037607
+1324,FN,LIME (Ens3),12,terça,0.037001
+1324,FN,LIME (Ens3),13,pouco,0.03478
+1324,FN,LIME (Ens3),14,afora,0.03385
+1324,FN,LIME (Ens3),15,recebido,0.032553
+1324,FN,LIME (Ens3),16,jair,0.028863
+1324,FN,LIME (Ens3),17,paulo,0.026088
+1324,FN,LIME (Ens3),18,desta,0.023191
+1324,FN,LIME (Ens3),19,curitiba,0.021267
+1324,FN,LIME (Ens3),20,janeiro,0.020798
+8259,FN,LIME (BERT FT),1,suspeita,0.312755
+8259,FN,LIME (BERT FT),2,todos,0.148781
+8259,FN,LIME (BERT FT),3,parte,0.13162
+8259,FN,LIME (BERT FT),4,federal,0.124117
+8259,FN,LIME (BERT FT),5,consumo,0.124008
+8259,FN,LIME (BERT FT),6,terça,0.113794
+8259,FN,LIME (BERT FT),7,janeiro,0.103267
+8259,FN,LIME (BERT FT),8,alimentos,0.092094
+8259,FN,LIME (BERT FT),9,nacional,0.089059
+8259,FN,LIME (BERT FT),10,nesta,0.087276
+8259,FN,LIME (BERT FT),11,apreensão,0.07775
+8259,FN,LIME (BERT FT),12,paulo,0.076643
+8259,FN,LIME (BERT FT),13,mudanças,0.072283
+8259,FN,LIME (BERT FT),14,prouni,0.070776
+8259,FN,LIME (BERT FT),15,crianças,0.070531
+8259,FN,LIME (BERT FT),16,fatos,0.069477
+8259,FN,LIME (BERT FT),17,ensino,0.054698
+8259,FN,LIME (BERT FT),18,total,0.052212
+8259,FN,LIME (BERT FT),19,distrito,0.047427
+8259,FN,LIME (BERT FT),20,operação,0.046382
+8259,FN,Integrated Gradients,1,operação,0.412772
+8259,FN,Integrated Gradients,2,fatos,0.377945
+8259,FN,Integrated Gradients,3,imprimir,0.370853
+8259,FN,Integrated Gradients,4,prouni,0.36992
+8259,FN,Integrated Gradients,5,enem,0.354408
+8259,FN,Integrated Gradients,6,programa,0.346254
+8259,FN,Integrated Gradients,7,contra,0.344835
+8259,FN,Integrated Gradients,8,destaques,0.334637
+8259,FN,Integrated Gradients,9,ultraprocessados,0.327856
+8259,FN,Integrated Gradients,10,paulo,0.285272
+8259,FN,Integrated Gradients,11,suspeita,0.277141
+8259,FN,Integrated Gradients,12,bancarrota,0.275766
+8259,FN,Integrated Gradients,13,mudanças,0.231936
+8259,FN,Integrated Gradients,14,gráficas,0.219404
+8259,FN,Integrated Gradients,15,dezembro,0.188511
+8259,FN,Integrated Gradients,16,corrupção,0.179088
+8259,FN,Integrated Gradients,17,terça,0.16196
+8259,FN,Integrated Gradients,18,todos,0.14976
+8259,FN,Integrated Gradients,19,ensino,0.144105
+8259,FN,Integrated Gradients,20,federal,0.140491
+8259,FN,Attention Rollout,1,gráficas,0.030552
+8259,FN,Attention Rollout,2,paulo,0.014409
+8259,FN,Attention Rollout,3,bancarrota,0.014194
+8259,FN,Attention Rollout,4,mandados,0.013733
+8259,FN,Attention Rollout,5,deflagrou,0.012321
+8259,FN,Attention Rollout,6,crianças,0.011595
+8259,FN,Attention Rollout,7,prouni,0.010983
+8259,FN,Attention Rollout,8,enem,0.010206
+8259,FN,Attention Rollout,9,polícia,0.009549
+8259,FN,Attention Rollout,10,imprimiram,0.008973
+8259,FN,Attention Rollout,11,terça,0.008874
+8259,FN,Attention Rollout,12,federal,0.004938
+8259,FN,Attention Rollout,13,mudanças,0.002766
+8259,FN,Attention Rollout,14,destaques,0.002751
+8259,FN,Attention Rollout,15,ultraprocessados,0.002486
+8259,FN,Attention Rollout,16,universidade,0.002384
+8259,FN,Attention Rollout,17,suspeita,0.002186
+8259,FN,Attention Rollout,18,alimentos,0.002085
+8259,FN,Attention Rollout,19,corrupção,0.002002
+8259,FN,Attention Rollout,20,programa,0.001956
+8259,FN,LIME (Ens3),1,todos,0.124597
+8259,FN,LIME (Ens3),2,suspeita,0.102763
+8259,FN,LIME (Ens3),3,alimentos,0.101223
+8259,FN,LIME (Ens3),4,federal,0.098593
+8259,FN,LIME (Ens3),5,ultraprocessados,0.098058
+8259,FN,LIME (Ens3),6,operação,0.096812
+8259,FN,LIME (Ens3),7,terça,0.094972
+8259,FN,LIME (Ens3),8,paulo,0.083155
+8259,FN,LIME (Ens3),9,destaques,0.078819
+8259,FN,LIME (Ens3),10,corrupção,0.073295
+8259,FN,LIME (Ens3),11,janeiro,0.072866
+8259,FN,LIME (Ens3),12,deflagrou,0.067826
+8259,FN,LIME (Ens3),13,contra,0.058305
+8259,FN,LIME (Ens3),14,consumo,0.05393
+8259,FN,LIME (Ens3),15,apreensão,0.052423
+8259,FN,LIME (Ens3),16,imprimir,0.052132
+8259,FN,LIME (Ens3),17,fatos,0.044
+8259,FN,LIME (Ens3),18,parte,0.040178
+8259,FN,LIME (Ens3),19,nesta,0.037235
+8259,FN,LIME (Ens3),20,prouni,0.034323
+1429,FN,LIME (BERT FT),1,post,0.178913
+1429,FN,LIME (BERT FT),2,postagem,0.120128
+1429,FN,LIME (BERT FT),3,reproduz,0.102772
+1429,FN,LIME (BERT FT),4,defende,0.093542
+1429,FN,LIME (BERT FT),5,aparece,0.081007
+1429,FN,LIME (BERT FT),6,afirmação,0.080777
+1429,FN,LIME (BERT FT),7,vacina,0.079571
+1429,FN,LIME (BERT FT),8,chinesa,0.07863
+1429,FN,LIME (BERT FT),9,texto,0.065833
+1429,FN,LIME (BERT FT),10,quer,0.065621
+1429,FN,LIME (BERT FT),11,urologista,0.061248
+1429,FN,LIME (BERT FT),12,porto,0.05823
+1429,FN,LIME (BERT FT),13,covid,0.058138
+1429,FN,LIME (BERT FT),14,drogas,0.05239
+1429,FN,LIME (BERT FT),15,tratamento,0.051282
+1429,FN,LIME (BERT FT),16,científica,0.048699
+1429,FN,LIME (BERT FT),17,baiana,0.043237
+1429,FN,LIME (BERT FT),18,brasil,0.042047
+1429,FN,LIME (BERT FT),19,uso,0.040189
+1429,FN,LIME (BERT FT),20,assessoria,0.03722
+1429,FN,Integrated Gradients,1,postagem,0.139506
+1429,FN,Integrated Gradients,2,meme,0.131728
+1429,FN,Integrated Gradients,3,dongfeng,0.122345
+1429,FN,Integrated Gradients,4,rui,0.116564
+1429,FN,Integrated Gradients,5,post,0.097368
+1429,FN,Integrated Gradients,6,vacinas,0.085067
+1429,FN,Integrated Gradients,7,tianjin,0.072913
+1429,FN,Integrated Gradients,8,vacina,0.068834
+1429,FN,Integrated Gradients,9,costa,0.065495
+1429,FN,Integrated Gradients,10,aparece,0.05738
+1429,FN,Integrated Gradients,11,humano,0.056582
+1429,FN,Integrated Gradients,12,covid,0.056516
+1429,FN,Integrated Gradients,13,jacobino,0.054888
+1429,FN,Integrated Gradients,14,chinesa,0.051006
+1429,FN,Integrated Gradients,15,texto,0.045471
+1429,FN,Integrated Gradients,16,baiana,0.044528
+1429,FN,Integrated Gradients,17,menciona,0.042081
+1429,FN,Integrated Gradients,18,conep,0.04079
+1429,FN,Integrated Gradients,19,uso,0.037875
+1429,FN,Integrated Gradients,20,testar,0.03668
+1429,FN,Attention Rollout,1,rui,0.025204
+1429,FN,Attention Rollout,2,jacobino,0.019767
+1429,FN,Attention Rollout,3,dongfeng,0.019267
+1429,FN,Attention Rollout,4,meme,0.012658
+1429,FN,Attention Rollout,5,assessoria,0.012604
+1429,FN,Attention Rollout,6,tianjin,0.01209
+1429,FN,Attention Rollout,7,vacina,0.01102
+1429,FN,Attention Rollout,8,ético,0.010294
+1429,FN,Attention Rollout,9,modesto,0.009681
+1429,FN,Attention Rollout,10,baiana,0.008428
+1429,FN,Attention Rollout,11,chinês,0.004139
+1429,FN,Attention Rollout,12,costa,0.002809
+1429,FN,Attention Rollout,13,afirmação,0.0027
+1429,FN,Attention Rollout,14,porto,0.002466
+1429,FN,Attention Rollout,15,informou,0.002354
+1429,FN,Attention Rollout,16,reproduz,0.002085
+1429,FN,Attention Rollout,17,visitou,0.001737
+1429,FN,Attention Rollout,18,urologista,0.00163
+1429,FN,Attention Rollout,19,imagem,0.001307
+1429,FN,Attention Rollout,20,postagem,0.001261
+1429,FN,LIME (Ens3),1,post,0.210797
+1429,FN,LIME (Ens3),2,postagem,0.171819
+1429,FN,LIME (Ens3),3,reproduz,0.109105
+1429,FN,LIME (Ens3),4,afirmação,0.103196
+1429,FN,LIME (Ens3),5,covid,0.076526
+1429,FN,LIME (Ens3),6,assessoria,0.076137
+1429,FN,LIME (Ens3),7,aparece,0.070578
+1429,FN,LIME (Ens3),8,defende,0.062454
+1429,FN,LIME (Ens3),9,ilustra,0.058353
+1429,FN,LIME (Ens3),10,comprovação,0.055403
+1429,FN,LIME (Ens3),11,jacobino,0.053543
+1429,FN,LIME (Ens3),12,urologista,0.052934
+1429,FN,LIME (Ens3),13,uso,0.052154
+1429,FN,LIME (Ens3),14,quer,0.047514
+1429,FN,LIME (Ens3),15,lado,0.044995
+1429,FN,LIME (Ens3),16,porto,0.040914
+1429,FN,LIME (Ens3),17,visitou,0.040131
+1429,FN,LIME (Ens3),18,texto,0.039648
+1429,FN,LIME (Ens3),19,modesto,0.039478
+1429,FN,LIME (Ens3),20,comissão,0.036548

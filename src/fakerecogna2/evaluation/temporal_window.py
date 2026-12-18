@@ -123,11 +123,17 @@ def tfidf_logreg_eval(
     vec = fit_tfidf(X_tr, **(tfidf_kwargs or {}))
     clf = LogisticRegression(max_iter=1000, C=1.0, random_state=seed)
     clf.fit(vec.transform(X_tr), y_tr)
-    yp = clf.predict(vec.transform(X_te))
+    Xte = vec.transform(X_te)
+    yp = clf.predict(Xte)
+    # Probabilidade da classe falsa (rótulo 1), para o registro por notícia.
+    classes = list(clf.classes_)
+    proba = clf.predict_proba(Xte)
+    y_prob = proba[:, classes.index(1)] if 1 in classes else np.full(len(yp), np.nan)
     return {
         "Accuracy": float(accuracy_score(y_te, yp)),
         "F1": float(f1_score(y_te, yp, average="macro", zero_division=0)),
         "y_pred": yp,
+        "y_prob": y_prob,
     }
 
 

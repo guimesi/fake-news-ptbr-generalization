@@ -1,0 +1,34 @@
+{
+  "sementes": [
+    42,
+    7,
+    2024,
+    123,
+    999
+  ],
+  "n_boot": 10000,
+  "commits_das_execucoes": [
+    "476e43874b",
+    "89fdffc956",
+    "bb0b01ebed"
+  ],
+  "git_commit": "476e43874bcef77c091ced0fd07690974a32620d",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "congelado_em": "2026-12-16T02:50:01",
+  "origem": "outputs\\metrics\\cinco_execucoes",
+  "n_arquivos": 417
+}

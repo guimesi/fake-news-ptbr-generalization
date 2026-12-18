@@ -22,6 +22,13 @@ Backup prévio dos artefatos afetados em
 Uso:
     python scripts/20_bert_ft_clean_multiseed.py                # seeds 42 7
     python scripts/20_bert_ft_clean_multiseed.py --seeds 42 7 2024
+
+Execução por semente (`--train-seed S`): treina UMA vez, com a semente S (a
+opção `--seeds` é ignorada), e grava só as próprias saídas na pasta da
+execução (`outputs/metrics/cinco_execucoes/seed_S/`): não faz backup, não
+junta linhas às tabelas de nome fixo e não toca no cache principal. O
+classificador treinado vai para
+`outputs/models/cinco_execucoes/bertimbau_ft_clean_seedS.pt`.
 """
 
 from __future__ import annotations
@@ -34,7 +41,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from _pipeline import prepare_through_features
+from _pipeline import (
+    RunManifest,
+    add_run_args,
+    in_run_mode,
+    prepare_through_features,
+    run_models_dir,
+    run_pred_dir,
+    train_seed_of,
+)
 from _training import make_predict_bert_ft, train_bert_classifier
 
 METRICS = ROOT / "outputs" / "metrics"
@@ -65,22 +80,36 @@ def main() -> int:
                    help="sementes do fine-tuning (protocolo: 42 7; a primeira é a principal)")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--skip-extrativa", action="store_true")
+    add_run_args(p)
     args = p.parse_args()
 
-    BACKUP.mkdir(exist_ok=True)
-    for f in AFFECTED:
-        if f.exists():
-            shutil.copy2(f, BACKUP / f.name)
-    MODELS.mkdir(parents=True, exist_ok=True)
-    PREDS.mkdir(parents=True, exist_ok=True)
+    run_mode = args.train_seed is not None
+    if not run_mode:
+        BACKUP.mkdir(exist_ok=True)
+        for f in AFFECTED:
+            if f.exists():
+                shutil.copy2(f, BACKUP / f.name)
 
     ctx = prepare_through_features(
         do_fakebr=True, do_extrativa=not args.skip_extrativa,
         fit_tfidf_vec=False,
+        train_seed=args.train_seed, run_root=args.run_root,
     )
     if "df_fakebr" not in ctx.extras:
         print("Fake.br não carregado. Ajuste `data.fakebr_local_path` no config.")
         return 1
+    man = RunManifest(ctx, "20_bert_ft_clean_multiseed", args)
+    # Execução por semente: uma semente só, a do treinamento.
+    seeds = [train_seed_of(ctx)] if in_run_mode(ctx) else list(args.seeds)
+    models_dir = run_models_dir(ctx)
+    preds_dir = run_pred_dir()
+    if in_run_mode(ctx):
+        from fakerecogna2.data import official_split_indices
+
+        man.check_partition(ctx.df, *official_split_indices(ctx.df, seed=ctx.seed))
+        for pname, txts in (("treino", ctx.X_train_text), ("validacao", ctx.X_val_text),
+                            ("teste", ctx.X_test_text)):
+            man.hash_texts(f"abstrativa_{pname}", txts)
 
     import numpy as np
     import pandas as pd
@@ -96,18 +125,20 @@ def main() -> int:
     from fakerecogna2.utils.io_utils import save_table
 
     # 1) Fine-tuning multi-semente INDEPENDENTE ------------------------------
-    train_bert_classifier(ctx, epochs=args.epochs, seeds=args.seeds)
+    train_bert_classifier(ctx, epochs=args.epochs, seeds=seeds)
     f1_iid_clean = float(f1_score(
         ctx.y_test, ctx.predictions["BERTimbau FT"], average="macro",
         zero_division=0,
     ))
-    print(f"\n[20] IID limpo (seed principal {args.seeds[0]}): "
+    print(f"\n[20] IID limpo (seed principal {seeds[0]}): "
           f"F1-macro={f1_iid_clean:.4f} (maio: 0.9621)")
+    man.note("f1_iid", f1_iid_clean)
+    man.note("epocas_rodadas", {"bert_ft": getattr(ctx.bert_clf, "epochs_run", None)})
 
     # 2) Checkpoint limpo (insumo da triangulação XAI) ------------------------
-    ckpt = MODELS / f"bertimbau_ft_clean_seed{args.seeds[0]}.pt"
+    ckpt = models_dir / f"bertimbau_ft_clean_seed{seeds[0]}.pt"
     torch.save(
-        {"state_dict": ctx.bert_clf.state_dict(), "seed": args.seeds[0],
+        {"state_dict": ctx.bert_clf.state_dict(), "seed": seeds[0],
          "epochs": args.epochs, "f1_iid": f1_iid_clean},
         ckpt,
     )
@@ -120,7 +151,7 @@ def main() -> int:
         "y_true": ctx.y_test,
         "y_pred": ctx.predictions["BERTimbau FT"],
         "p_fake": probs_iid[:, 1],
-    }).to_csv(PREDS / "preds_bert_ft_clean_iid.csv", index=False)
+    }).to_csv(preds_dir / "preds_bert_ft_clean_iid.csv", index=False)
 
     # 4) OOD direto com o modelo limpo ----------------------------------------
     predict_bert = make_predict_bert_ft(ctx, batch_size=32)
@@ -149,7 +180,7 @@ def main() -> int:
         pd.DataFrame({
             "y_true": r["y_true"], "y_pred": r["y_pred"],
             "p_fake": r["y_probs"][:, 1] if r.get("y_probs") is not None else np.nan,
-        }).to_csv(PREDS / f"preds_bert_ft_clean_ood_{suffix}.csv", index=False)
+        }).to_csv(preds_dir / f"preds_bert_ft_clean_ood_{suffix}.csv", index=False)
 
     # 5) Diagnóstico de erros + calibração OOD --------------------------------
     r_fbr = results[0]
@@ -164,6 +195,15 @@ def main() -> int:
     # 6) Merge nas tabelas canônicas (substitui só as linhas do BERT FT) ------
     rows_new = [{k: v for k, v in r.items()
                  if k not in ("y_true", "y_pred", "y_probs")} for r in results]
+    if in_run_mode(ctx):
+        # Execução por semente: grava só as próprias linhas, na pasta da
+        # execução; as tabelas de nome fixo não são lidas nem alteradas.
+        own = pd.DataFrame(rows_new)
+        own["iid_f1"] = f1_iid_clean
+        save_table(own, "17_cross_dataset_ood_bert_ft")
+        print(f"\n[20] Execução da semente {seeds[0]} concluída.")
+        print(own.to_string(index=False))
+        return man.finish(0)
     ood = pd.read_csv(METRICS / "17_cross_dataset_ood.csv")
     ood = ood[~ood["model"].isin([r["model"] for r in rows_new])]
     ood = pd.concat([pd.DataFrame(rows_new), ood], ignore_index=True)

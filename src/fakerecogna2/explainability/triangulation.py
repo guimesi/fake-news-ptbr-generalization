@@ -92,6 +92,7 @@ def run_triangulation(
     lime_num_samples: int = LIME_NUM_SAMPLES,
     seed: int = SEED,
     save_prefix: str | None = "24_xai_triangulation",
+    targets: list[tuple[int, str]] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Triangulação nos mesmos exemplos, sobre o MESMO modelo (BERTimbau FT).
 
@@ -101,6 +102,12 @@ def run_triangulation(
     o LIME também roda no Ens3 sobre os MESMOS exemplos (par
     LIME-Ens3 × LIME-BERT isola a diferença de modelo sob método fixo).
 
+    `targets` (lista de `(posição no teste, grupo)`) fixa as notícias em vez
+    de sorteá-las pelas células de `preds_bert`. Serve para explicar outro
+    treinamento do classificador nas MESMAS notícias: os grupos continuam os
+    da lista, e `preds_bert` (as predições do classificador explicado) dá a
+    classe-alvo do Integrated Gradients e a coluna `pred`.
+
     Returns:
         (df_por_exemplo, df_resumo_por_par, df_tokens_longos)
     """
@@ -108,11 +115,16 @@ def run_triangulation(
     from .integrated_gradients import compute_integrated_gradients
     from .lime_explainer import select_lime_targets_4cells
 
-    targets = select_lime_targets_4cells(
-        y_test, preds_bert, class_names, n_per_bucket=n_per_cell, seed=seed,
-    )
-    log.info(f"[triangulação] {len(targets)} exemplos "
-             f"({n_per_cell} por célula), top-{top_k} por método")
+    if targets is None:
+        targets = select_lime_targets_4cells(
+            y_test, preds_bert, class_names, n_per_bucket=n_per_cell, seed=seed,
+        )
+        log.info(f"[triangulação] {len(targets)} exemplos "
+                 f"({n_per_cell} por célula), top-{top_k} por método")
+    else:
+        targets = [(int(i), str(t)) for i, t in targets]
+        log.info(f"[triangulação] {len(targets)} exemplos de lista fixa, "
+                 f"top-{top_k} por método")
 
     rollout = AttentionRollout(bert_clf, tokenizer, device=device)
 

@@ -1,0 +1,13 @@
+{
+  "congelado_em": "2026-12-16T03:36:36",
+  "git_commit": "4a353fb964723ab48e5044591d53b92e60ef8c25",
+  "origens": {
+    "complementos": "outputs/metrics/cinco_execucoes/complementos",
+    "cinco_execucoes_epocas": "outputs/metrics/cinco_execucoes_epocas"
+  },
+  "n_arquivos": 79,
+  "conteudo": {
+    "complementos": "saídas do script 36 (conferências das limitações declaradas, grupo 2)",
+    "cinco_execucoes_epocas": "script 17 nas cinco sementes com --epochs-deep 30 --epochs-bert 10"
+  }
+}

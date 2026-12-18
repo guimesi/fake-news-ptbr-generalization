@@ -1,0 +1,91 @@
+tabela,comparacao,classificador,semente,n_noticias,n_mudam,acerto_para_erro_verdadeira,acerto_para_erro_falsa,erro_para_acerto_verdadeira,erro_para_acerto_falsa
+tabela_09,sensibilidade − original,TFIDF+LogReg,42,10471,44,0,25,0,19
+tabela_09,sensibilidade − original,TFIDF+LogReg,7,10471,44,0,25,0,19
+tabela_09,sensibilidade − original,TFIDF+LogReg,2024,10471,44,0,25,0,19
+tabela_09,sensibilidade − original,TFIDF+LogReg,123,10471,44,0,25,0,19
+tabela_09,sensibilidade − original,TFIDF+LogReg,999,10471,44,0,25,0,19
+tabela_09,sensibilidade − original,Ens2 (CNN+LSTM),42,10471,67,0,58,0,9
+tabela_09,sensibilidade − original,Ens2 (CNN+LSTM),7,10471,64,0,52,0,12
+tabela_09,sensibilidade − original,Ens2 (CNN+LSTM),2024,10471,75,0,61,0,14
+tabela_09,sensibilidade − original,Ens2 (CNN+LSTM),123,10471,58,0,50,0,8
+tabela_09,sensibilidade − original,Ens2 (CNN+LSTM),999,10471,61,0,50,0,11
+tabela_09,sensibilidade − original,BERTimbau FT,42,10471,54,0,45,0,9
+tabela_09,sensibilidade − original,BERTimbau FT,7,10471,53,0,44,0,9
+tabela_09,sensibilidade − original,BERTimbau FT,2024,10471,41,0,31,0,10
+tabela_09,sensibilidade − original,BERTimbau FT,123,10471,60,0,49,0,11
+tabela_09,sensibilidade − original,BERTimbau FT,999,10471,41,0,33,0,8
+tabela_09,retreino − original,TFIDF+LogReg,42,10471,109,11,45,18,35
+tabela_09,retreino − original,TFIDF+LogReg,7,10471,109,11,45,18,35
+tabela_09,retreino − original,TFIDF+LogReg,2024,10471,109,11,45,18,35
+tabela_09,retreino − original,TFIDF+LogReg,123,10471,109,11,45,18,35
+tabela_09,retreino − original,TFIDF+LogReg,999,10471,109,11,45,18,35
+tabela_09,retreino − original,Ens2 (CNN+LSTM),42,10471,288,90,68,53,77
+tabela_09,retreino − original,Ens2 (CNN+LSTM),7,10471,260,31,117,68,44
+tabela_09,retreino − original,Ens2 (CNN+LSTM),2024,10471,253,77,81,31,64
+tabela_09,retreino − original,Ens2 (CNN+LSTM),123,10471,274,58,88,74,54
+tabela_09,retreino − original,Ens2 (CNN+LSTM),999,10471,282,77,80,59,66
+tabela_09,retreino − original,BERTimbau FT,42,10471,179,44,59,34,42
+tabela_09,retreino − original,BERTimbau FT,7,10471,161,21,73,43,24
+tabela_09,retreino − original,BERTimbau FT,2024,10471,144,39,44,38,23
+tabela_09,retreino − original,BERTimbau FT,123,10471,196,76,43,21,56
+tabela_09,retreino − original,BERTimbau FT,999,10471,221,20,98,77,26
+tabela_10,sensibilidade − original,TFIDF+LogReg,42,10471,73,37,0,1,35
+tabela_10,sensibilidade − original,TFIDF+LogReg,7,10471,73,37,0,1,35
+tabela_10,sensibilidade − original,TFIDF+LogReg,2024,10471,73,37,0,1,35
+tabela_10,sensibilidade − original,TFIDF+LogReg,123,10471,73,37,0,1,35
+tabela_10,sensibilidade − original,TFIDF+LogReg,999,10471,73,37,0,1,35
+tabela_10,sensibilidade − original,Ens2 (CNN+LSTM),42,10471,95,55,15,3,22
+tabela_10,sensibilidade − original,Ens2 (CNN+LSTM),7,10471,100,55,17,8,20
+tabela_10,sensibilidade − original,Ens2 (CNN+LSTM),2024,10471,64,35,14,4,11
+tabela_10,sensibilidade − original,Ens2 (CNN+LSTM),123,10471,69,32,16,9,12
+tabela_10,sensibilidade − original,Ens2 (CNN+LSTM),999,10471,121,77,8,9,27
+tabela_10,sensibilidade − original,BERTimbau FT,42,10471,98,38,25,14,21
+tabela_10,sensibilidade − original,BERTimbau FT,7,10471,88,43,10,10,25
+tabela_10,sensibilidade − original,BERTimbau FT,2024,10471,96,56,9,12,19
+tabela_10,sensibilidade − original,BERTimbau FT,123,10471,73,35,18,8,12
+tabela_10,sensibilidade − original,BERTimbau FT,999,10471,88,50,14,11,13
+tabela_10,retreino − original,TFIDF+LogReg,42,10471,69,12,22,18,17
+tabela_10,retreino − original,TFIDF+LogReg,7,10471,69,12,22,18,17
+tabela_10,retreino − original,TFIDF+LogReg,2024,10471,69,12,22,18,17
+tabela_10,retreino − original,TFIDF+LogReg,123,10471,69,12,22,18,17
+tabela_10,retreino − original,TFIDF+LogReg,999,10471,69,12,22,18,17
+tabela_10,retreino − original,Ens2 (CNN+LSTM),42,10471,266,47,101,75,43
+tabela_10,retreino − original,Ens2 (CNN+LSTM),7,10471,229,57,60,60,52
+tabela_10,retreino − original,Ens2 (CNN+LSTM),2024,10471,206,60,54,29,63
+tabela_10,retreino − original,Ens2 (CNN+LSTM),123,10471,228,55,70,60,43
+tabela_10,retreino − original,Ens2 (CNN+LSTM),999,10471,245,43,84,73,45
+tabela_10,retreino − original,BERTimbau FT,42,10471,193,39,53,63,38
+tabela_10,retreino − original,BERTimbau FT,7,10471,171,39,37,52,43
+tabela_10,retreino − original,BERTimbau FT,2024,10471,213,35,76,74,28
+tabela_10,retreino − original,BERTimbau FT,123,10471,222,74,58,46,44
+tabela_10,retreino − original,BERTimbau FT,999,10471,192,53,50,50,39
+tabela_11,sensibilidade − original,TFIDF+LogReg,42,10471,216,86,60,27,43
+tabela_11,sensibilidade − original,TFIDF+LogReg,7,10471,216,86,60,27,43
+tabela_11,sensibilidade − original,TFIDF+LogReg,2024,10471,216,86,60,27,43
+tabela_11,sensibilidade − original,TFIDF+LogReg,123,10471,216,86,60,27,43
+tabela_11,sensibilidade − original,TFIDF+LogReg,999,10471,216,86,60,27,43
+tabela_11,sensibilidade − original,Ens2 (CNN+LSTM),42,10471,593,485,11,11,86
+tabela_11,sensibilidade − original,Ens2 (CNN+LSTM),7,10471,371,273,14,12,72
+tabela_11,sensibilidade − original,Ens2 (CNN+LSTM),2024,10471,301,213,17,8,63
+tabela_11,sensibilidade − original,Ens2 (CNN+LSTM),123,10471,351,271,14,7,59
+tabela_11,sensibilidade − original,Ens2 (CNN+LSTM),999,10471,425,333,18,14,60
+tabela_11,sensibilidade − original,BERTimbau FT,42,10471,438,342,12,10,74
+tabela_11,sensibilidade − original,BERTimbau FT,7,10471,1052,926,9,4,113
+tabela_11,sensibilidade − original,BERTimbau FT,2024,10471,672,561,11,16,84
+tabela_11,sensibilidade − original,BERTimbau FT,123,10471,531,426,11,13,81
+tabela_11,sensibilidade − original,BERTimbau FT,999,10471,477,377,14,19,67
+tabela_11,retreino − original,TFIDF+LogReg,42,10471,255,56,87,58,54
+tabela_11,retreino − original,TFIDF+LogReg,7,10471,255,56,87,58,54
+tabela_11,retreino − original,TFIDF+LogReg,2024,10471,255,56,87,58,54
+tabela_11,retreino − original,TFIDF+LogReg,123,10471,255,56,87,58,54
+tabela_11,retreino − original,TFIDF+LogReg,999,10471,255,56,87,58,54
+tabela_11,retreino − original,Ens2 (CNN+LSTM),42,10471,301,95,58,73,75
+tabela_11,retreino − original,Ens2 (CNN+LSTM),7,10471,278,70,71,79,58
+tabela_11,retreino − original,Ens2 (CNN+LSTM),2024,10471,284,62,88,55,79
+tabela_11,retreino − original,Ens2 (CNN+LSTM),123,10471,273,45,85,83,60
+tabela_11,retreino − original,Ens2 (CNN+LSTM),999,10471,300,86,71,78,65
+tabela_11,retreino − original,BERTimbau FT,42,10471,272,75,50,77,70
+tabela_11,retreino − original,BERTimbau FT,7,10471,298,39,116,88,55
+tabela_11,retreino − original,BERTimbau FT,2024,10471,282,74,74,99,35
+tabela_11,retreino − original,BERTimbau FT,123,10471,277,73,76,78,50
+tabela_11,retreino − original,BERTimbau FT,999,10471,286,79,52,100,55

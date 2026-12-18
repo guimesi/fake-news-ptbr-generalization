@@ -1,0 +1,82 @@
+{
+  "script": "30_direct_fakebr_ens2_baseline",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_7",
+  "argumentos": {
+    "epochs": 15,
+    "skip_ensemble": false,
+    "train_seed": 7,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-14T23:55:42",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "abstrativa_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "abstrativa_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "abstrativa_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "fakebr_bruto": {
+      "n": 7200,
+      "sha256": "61c1d63e3507f667910e9271820f3b191d313f7aa6b82b1b11e5a7718a9d7744"
+    },
+    "fakebr_avaliado": {
+      "n": 7200,
+      "sha256": "0b137338af73fda47a5e62e6471c1eda3a00d9089a7d2e78a731d9a63ee69a52"
+    }
+  },
+  "geradores": {
+    "antes_ens2": "a61e2546be49e238"
+  },
+  "valores": {
+    "epocas_rodadas": {
+      "ens2": {
+        "CNN": 13,
+        "LSTM": 9
+      }
+    },
+    "n_por_classificador": {
+      "pred_tfidf_logreg": 7200,
+      "prob_fake_tfidf_logreg": 7200,
+      "pred_ens2": 7200,
+      "prob_fake_ens2": 7200
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T00:00:34",
+  "duracao_min": 4.87
+}

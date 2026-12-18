@@ -14,6 +14,10 @@ regularidade do corpus por vez e, como eixo auxiliar, métricas de
 custo computacional (latência e memória), com geração automática de tabelas,
 figuras e relatório consolidado.
 
+Os valores de desempenho da dissertação são médias de cinco execuções, com
+sementes de treinamento diferentes e a mesma partição dos dados. As predições
+de cada execução para cada notícia estão em `outputs/freeze/`.
+
 Este README é o guia principal para entender, instalar, executar e auditar o
 experimento.
 
@@ -52,15 +56,18 @@ fact-checking presente nas notícias falsas.
 Para isso, o experimento combina três frentes:
 
 1. Medição cuidadosa do desempenho IID, com intervalos de confiança e testes de
-   significância pareados, para 17 configurações de modelo.
+   significância pareados, para 17 configurações de modelo, em cinco execuções
+   com sementes de treinamento diferentes.
 2. Generalização: avaliação entre corpora nos dois sentidos (FakeRecogna 2.0 e
    Fake.Br Corpus), splits por fonte, temporais e anti-viés (categoria por
    período) e perturbações adversariais.
 3. Mecanismos: experimentos que removem uma regularidade do corpus por vez
    (janela temporal, resumo das duas classes, mascaramento das pistas temporais
-   e dos nomes), sondas de atalho, auditoria lexical, auditoria de sobreposição
-   entre as versões Abstrativa e Extrativa e concordância entre três métodos de
-   explicabilidade (LIME, Integrated Gradients, Attention Rollout).
+   e dos nomes), mais a remoção conjunta e o comprimento igualado, sondas de
+   atalho nos dois corpora, auditoria lexical, auditoria de sobreposição entre
+   as versões Abstrativa e Extrativa, concordância entre três métodos de
+   explicabilidade (LIME, Integrated Gradients, Attention Rollout) e teste de
+   retirada das palavras que eles apontam.
 
 ## 2. Relação com o mestrado e o artigo
 
@@ -74,7 +81,8 @@ externo consiga reproduzir todos os experimentos relatados, inspecionar as
 decisões metodológicas e auditar os artefatos gerados.
 
 Nota: os números da dissertação vêm dos arquivos de `outputs/freeze/`,
-congelados em setembro e novembro de 2026 (ver a seção 11). O documento
+congelados em setembro, novembro e dezembro de 2026 (ver a seção 11). Os
+valores de desempenho são médias das cinco execuções de dezembro. O documento
 [`docs/origem_dos_resultados.md`](docs/origem_dos_resultados.md) indica o
 arquivo de origem de cada tabela, figura e número. As
 pastas `outputs/metrics/` e `outputs/figures/` não são versionadas: recebem as
@@ -140,6 +148,7 @@ parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
 ├── CITATION.cff, LICENSE
 ├── pyproject.toml, requirements.txt, .gitignore, .gitattributes
 ├── configs/config.yaml             parâmetros centralizados (seeds, splits, hparams, paths)
+├── configs/xai_targets_100.csv     lista fixa das cem notícias da explicabilidade
 ├── data/{raw,processed,interim}    caches locais de dados (gitignored)
 │   └── external/                   datasets externos (Fake.br-Corpus)
 ├── docs/experiment_overview.md     visão geral do pipeline, dos experimentos e dos números
@@ -147,16 +156,21 @@ parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
 ├── notebooks/demo.ipynb            tour curto da API (cerca de 5 min, sem treino pesado)
 ├── outputs/
 │   ├── freeze/                     insumos e resultados congelados (versionados; origem dos números da dissertação)
-│   │   ├── banca_2026-09/          tabelas, respostas por notícia e figuras dos experimentos da versão de defesa
+│   │   ├── banca_2026-09/          tabelas, respostas por notícia e figuras dos experimentos de setembro de 2026
+│   │   ├── cinco_execucoes_2026-12/              cinco execuções por semente: tabelas, respostas por notícia, manifestos e agregação
+│   │   ├── cinco_execucoes_2026-12_complementos/ conferências em CPU e sentido inverso com mais épocas
+│   │   ├── cinco_execucoes_2026-12_grupo3/       texto sem o pré-processamento, remoção conjunta, comprimento igualado, cem notícias
+│   │   ├── cinco_execucoes_2026-12_grupo3_referencia/  concordância esperada entre duas listas sorteadas
+│   │   ├── cinco_execucoes_2026-12_ano_fonte/    desempenho por ano de publicação e por fonte
 │   │   ├── metrics/                cópia das tabelas do run_all.py usadas na dissertação, com conferência SHA-256
-│   │   └── logs/                   registros de execução citados em docs/origem_dos_resultados.md
+│   │   └── logs/                   registros de execução de setembro de 2026
 │   ├── metrics/                    saídas de execução (não versionadas)
 │   ├── figures/                    figuras de execução (não versionadas)
 │   ├── logs/                       logs locais de execução (não versionados)
 │   ├── models/                     pesos gravados pelo script 20 (não versionados)
 │   ├── explanations/              reservado para artefatos de XAI
 │   └── .cache/                     results.json e results_multiseed.json (PersistentDict)
-├── scripts/                        33 executáveis numerados (00 a 32), run_all.py, 2 helpers e run_fechamento.ps1
+├── scripts/                        42 executáveis numerados (00 a 41), run_all.py, 2 helpers e 3 cadeias (.ps1)
 │   ├── 00_validate_environment.py  valida imports, GPU e modelo spaCy
 │   ├── 01_prepare_data.py          carregamento, integridade, preprocessing, splits
 │   ├── 02_preprocess_text.py       EDA lexical + embeddings BERTimbau + TF-IDF
@@ -190,8 +204,19 @@ parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
 │   ├── 30_direct_fakebr_ens2_baseline.py  ensemble CNN+LSTM e regressão logística no Fake.Br Corpus
 │   ├── 31_publications_query.py    contagem anual de publicações (OpenAlex e outras bases)
 │   ├── 32_figures_defesa.py        figuras da dissertação
+│   ├── 33_iid_five_runs.py         desempenho em distribuição, por semente (o BERTimbau ajustado vem do script 20)
+│   ├── 34_aggregate_five_runs.py   agregação das cinco execuções: média, desvio-padrão, intervalos, testes e conferências
+│   ├── 35_cv_main_classifiers.py   validação cruzada da regressão logística e do BERTimbau ajustado nas mesmas divisões
+│   ├── 36_limitation_checks.py     seis conferências em CPU, a partir das respostas gravadas ou com a regressão logística
+│   ├── 37_joint_removal_and_length.py  remoção conjunta e comprimento igualado
+│   ├── 38_fakebr_probes.py         sondas de atalho no Fake.Br Corpus
+│   ├── 39_bert_ft_original_text.py BERTimbau ajustado com o texto sem o pré-processamento
+│   ├── 40_xai_hundred.py           explicabilidade com cem notícias: lista, agregação e comparação com listas sorteadas
+│   ├── 41_year_source_five_runs.py desempenho por ano de publicação e por fonte nas cinco execuções
 │   ├── run_all.py                  pipeline completo em um único processo
 │   ├── run_fechamento.ps1          executa em sequência os scripts 19, 27, 20, 17 e 21
+│   ├── run_cinco_execucoes.ps1     cadeia retomável das cinco execuções (um processo por script e por semente)
+│   ├── run_grupo3.ps1              cadeia retomável dos scripts 39, 21 e 37 por semente e das três agregações
 │   ├── _pipeline.py                helpers de setup (não executável)
 │   └── _training.py                helpers de treino (não executável)
 ├── src/fakerecogna2/               pacote Python instalável
@@ -201,22 +226,28 @@ parte. Alguns arquivos congelados trazem títulos e trechos curtos de notícias
 │   ├── data/                       loading, integrity_checks, splits, anti_bias_splits,
 │   │                               fakebr_loader, version_leakage, pipeline
 │   ├── preprocessing/              text_cleaning, paraphrasing, equalizer, temporal_masking,
-│   │                               entity_masking, pipeline
+│   │                               entity_masking, joint_removal, length_equalization,
+│   │                               original_text, pipeline
 │   ├── features/                   embeddings (BERTimbau), dataloaders, vectorization, streaming
-│   ├── models/                     baselines, neural_models, training, ensembles,
+│   ├── models/                     baselines, neural_models, training, ensembles, ensemble_reuse,
 │   │                               bertimbau_finetune, plm_finetune, shortcut_probes
 │   ├── evaluation/                 metrics, bootstrap, calibration, cross_validation,
 │   │                               stress_tests, error_analysis, cross_dataset,
 │   │                               confusion_matrices, xai_error_integration, ablations, plots,
-│   │                               temporal_window
-│   ├── statistics/                 log_odds (prior de Dirichlet), significance_tests (McNemar + Holm)
+│   │                               temporal_window, limitation_checks, joint_length,
+│   │                               fakebr_probes, year_source
+│   ├── statistics/                 log_odds (prior de Dirichlet), significance_tests (McNemar + Holm),
+│   │                               multirun (várias execuções: desvio-padrão, intervalos, teste t pareado)
 │   ├── explainability/             lime_explainer, integrated_gradients, attention_rollout,
-│   │                               comparison, stability, triangulation
+│   │                               comparison, stability, triangulation, targets (lista fixa
+│   │                               de notícias), deletion (teste de retirada)
 │   ├── adversarial/                perturbations, back_translation, runner
 │   ├── deployment/                 benchmarks (latência, VRAM, disco, Pareto, auditoria de parâmetros)
-│   ├── reports/                    consolidated (tabela final, relatório MD e JSON)
-│   └── utils/                      seed, logging_utils, io_utils (PersistentDict), memory
-└── tests/                          pytest (59 testes, cerca de 12 s, offline e sem GPU)
+│   ├── reports/                    consolidated (tabela final, relatório MD e JSON), five_runs
+│   │                               (agregação das execuções por semente), xai_hundred
+│   └── utils/                      seed, logging_utils, io_utils (PersistentDict), memory,
+│                                   runs (manifesto de execução, SHA-256, cache de textos)
+└── tests/                          pytest (152 testes, cerca de 15 s, offline e sem GPU)
 ```
 
 ### Arquitetura em uma frase
@@ -270,7 +301,7 @@ consistente. Para reproduzir o experimento inteiro sem retrabalho, use o
 | `18_cross_dataset_direct_clean.py` | Reexecução da direção direta do Ens3 com backbone intocado (regrava só linhas/CMs do Ens3) | Fake.br-Corpus local; tabelas do `08` ou do `run_all.py` | `17_cross_dataset_ood` (linhas Ens3), `cm_ood_ens3_*` |
 | `19_freeze_artifacts.py` | Congela os insumos: posições das partições, impressão digital de cada texto, versões do ambiente, revisão do corpus, sobreposição entre corpora | git e rede (revisão no Hugging Face) | `outputs/freeze/` (regrava os arquivos) |
 | `20_bert_ft_clean_multiseed.py` | BERTimbau ajustado com sementes independentes (42 e 7) e avaliação do FakeRecogna 2.0 para o Fake.Br Corpus e para a Extrativa inteira | Fake.br-Corpus local; tabelas do `08` ou do `run_all.py` | `bertimbau_ft_multiseed`, `17_cross_dataset_ood` (linhas do BERTimbau), `17_calibration_ood_direct_bert`, `cm_ood_bertimbau_ft_*`, `preds_bert_ft_clean_*`; pesos em `outputs/models/` |
-| `21_xai_triangulation.py` | Concordância entre LIME, Integrated Gradients e Attention Rollout (Jaccard entre as listas de vinte palavras) | pesos gravados pelo `20` | `24_xai_triangulation_{summary,per_example,top_tokens}` |
+| `21_xai_triangulation.py` | Concordância entre LIME, Integrated Gradients e Attention Rollout (Jaccard entre as listas de vinte palavras); com `--targets-from`, usa uma lista fixa de notícias, e com `--deletion-test`, faz o teste de retirada das palavras apontadas | pesos gravados pelo `20` | `24_xai_triangulation_{summary,per_example,top_tokens}`; com `--deletion-test`, `24_xai_deletion_{per_example,summary}` |
 | `22_version_leakage_audit.py` | Auditoria de sobreposição entre as versões Abstrativa e Extrativa; classe por ano no corpus inteiro | nenhum (CPU) | `25_version_leakage_*`, `25_class_by_year_full`, `outputs/freeze/extrativa_eval_flags.csv` |
 | `23_temporal_window.py` | Janela temporal (2020 e 2021) e amostra de controle, desbalanceadas e balanceadas | nenhum | `26_temporal_window`, `26_temporal_window_conditions`, `preds_temporal_window_*` |
 | `24_temporal_masking.py` | Mascaramento das pistas temporais (sensibilidade e retreino) | nenhum | `27_temporal_masking`, `27_temporal_masking_coverage`, `preds_temporal_masking` |
@@ -281,8 +312,25 @@ consistente. Para reproduzir o experimento inteiro sem retrabalho, use o
 | `29_entity_masking.py` | Mascaramento dos nomes de pessoas, organizações e locais (spaCy), com sensibilidade e retreino | modelo spaCy `pt_core_news_sm` | `30_entity_masking`, `30_entity_masking_coverage`, `preds_entity_masking` |
 | `30_direct_fakebr_ens2_baseline.py` | *Ensemble* CNN+LSTM e regressão logística do FakeRecogna 2.0 para o Fake.Br Corpus, com calibração | Fake.br-Corpus local | `31_direct_fakebr_ens2_baseline`, `31_calibration_ood_direct_ens2_baseline`, `cm_ood_{ens2,tfidf_logreg}_fakebr_*`, `preds_direct_fakebr_ens2_baseline` |
 | `31_publications_query.py` | Contagem anual de publicações sobre fake news em português (OpenAlex, Crossref, Semantic Scholar, DBLP, arXiv) | rede; e-mail de contato opcional em `FAKERECOGNA_CONTACT_EMAIL` | `publicacoes_por_ano`, `publicacoes_consulta.json` (em `outputs/freeze/banca_2026-09/`) |
-| `32_figures_defesa.py` | Figuras da dissertação, a partir dos arquivos congelados | nenhum (CPU) | `outputs/figures/defesa/` e cópia em `outputs/freeze/banca_2026-09/figuras/` |
+| `32_figures_defesa.py` | Figuras da dissertação, a partir dos arquivos congelados; as das matrizes de confusão e das diferenças nos experimentos de remoção leem as cinco execuções (`--only` gera uma figura só) | nenhum (CPU) | `outputs/figures/defesa/` e cópia em `outputs/freeze/banca_2026-09/figuras/` |
+| `33_iid_five_runs.py` | Desempenho em distribuição em uma execução, com `--train-seed`: dezesseis classificadores (o BERTimbau ajustado vem do `20` da mesma semente) | nenhum | `33_iid_{baselines,deep,deep_single_trainings,plm_*}`, `preds_iid_*` |
+| `34_aggregate_five_runs.py` | Agregação das execuções por semente: média, desvio-padrão, intervalos de confiança, teste t pareado e teste de McNemar por execução, com correção de Holm, e conferências | saídas das execuções por semente em `outputs/metrics/cinco_execucoes/` (CPU) | `agregado/tabela_*`, `agregado/conferencias`, `agregado/epocas_rodadas` |
+| `35_cv_main_classifiers.py` | Validação cruzada da regressão logística e do BERTimbau ajustado nas mesmas cinco divisões do *ensemble* CNN+LSTM | nenhum (a coluna do *ensemble* vem de `outputs/freeze/metrics/13_cross_validation.csv`) | `validacao_cruzada/35_cv_main_classifiers`, `preds_cv_fold*` |
+| `36_limitation_checks.py` | Seis conferências: regressão logística treinada no Fake.Br Corpus, calibração e pares de notícias no Fake.Br Corpus, notícias com a mesma URL de origem, sonda do ano como categoria, janela temporal em 50 sorteios e sentido inverso com mais épocas | saídas das execuções por semente; Fake.br-Corpus local (CPU) | `complementos/36_*`, `preds_inverse_logreg_*` |
+| `37_joint_removal_and_length.py` | Remoção conjunta (resumo, pistas temporais e nomes no mesmo texto) e comprimento igualado, com sensibilidade e retreino; `--aggregate` reúne as sementes | modelo spaCy `pt_core_news_sm`; Fake.br-Corpus local | `37_joint_length`, `37_joint_coverage`, `37_length_equalization`, `37_length_probe`, `preds_joint_length*`; `agregado/37_*` |
+| `38_fakebr_probes.py` | Sondas de atalho no Fake.Br Corpus (comprimento, palavras, categoria e ano) | Fake.br-Corpus local (CPU) | `complementos/38_fakebr_*` |
+| `39_bert_ft_original_text.py` | BERTimbau ajustado com o texto sem o pré-processamento, avaliado no teste principal e no Fake.Br Corpus; `--aggregate` reúne as sementes | Fake.br-Corpus local | `39_original_text`, `39_original_text_tokens`, `preds_original_text_*`; `agregado/39_*` |
+| `40_xai_hundred.py` | Explicabilidade com cem notícias: monta a lista (`--make-targets`), agrega a concordância entre os métodos e o teste de retirada (`--aggregate`) e calcula a concordância esperada entre duas listas sorteadas (`--chance-reference`) | saídas do `21` por semente (CPU) | `configs/xai_targets_100.csv`, `agregado/40_xai_*`, `referencia_sorteio/40_xai_chance_*` |
+| `41_year_source_five_runs.py` | Desempenho por ano de publicação e por fonte nas cinco execuções, a partir das respostas gravadas | saídas das execuções por semente (CPU) | `41_by_year*`, `41_by_source*`, `41_single_years`, `41_coverage`, `41_test_news` |
 | `run_all.py` | Pipeline completo em um processo | nenhum | todas as saídas acima |
+
+**Execução por semente.** Os scripts 17, 20, 21, 23, 24, 25, 27, 29, 30, 33,
+37 e 39 aceitam `--train-seed S` e `--run-root PASTA`. Só o sorteio do
+treinamento muda: a partição continua a da semente 42. As saídas vão para
+`outputs/metrics/PASTA/seed_S/`, com as tabelas, as respostas por notícia em
+`predictions/` e um manifesto por script (argumentos, ambiente, soma SHA-256
+dos textos e épocas rodadas). Sem a opção, os scripts gravam nos nomes de
+sempre.
 
 Diferenças importantes entre os scripts isolados e o `run_all.py` estão
 documentadas nas docstrings de cada script. As mais relevantes:
@@ -410,6 +458,30 @@ execução parcial. A auditoria lexical no treinamento é o script 06 com as
 opções `--logodds-only` e `--train-only`. Os dois arquivos de origem que não
 têm script próprio estão na seção 8 de [`docs/origem_dos_resultados.md`](docs/origem_dos_resultados.md).
 
+**Cinco execuções e conferências (scripts 33 a 41).** As duas cadeias rodam um
+processo por script e por semente, gravam um registro por etapa e pulam o que
+já tem manifesto com estado "ok", de modo que podem ser retomadas:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_cinco_execucoes.ps1 -DryRun   # mostra as etapas
+powershell -ExecutionPolicy Bypass -File scripts\run_cinco_execucoes.ps1           # as cinco execuções e a agregação (GPU, 25 a 33 h)
+python scripts/17_cross_dataset_inverse.py --train-seed 42 --epochs-deep 30 --epochs-bert 10 --run-root cinco_execucoes_epocas   # repetir para cada semente
+python scripts/36_limitation_checks.py                                             # CPU
+powershell -ExecutionPolicy Bypass -File scripts\run_grupo3.ps1                    # scripts 39, 21 e 37 e as agregações (GPU, cerca de 8 h)
+python scripts/38_fakebr_probes.py                                                 # CPU
+python scripts/40_xai_hundred.py --chance-reference                                # CPU
+python scripts/41_year_source_five_runs.py                                         # CPU
+```
+
+A cadeia das cinco execuções roda os scripts 30, 20, 17, 29, 25, 24, 23, 27, 33
+e 21 em cada semente, depois o 35 e o 34. Os scripts 34, 36, 40 e 41 leem as
+saídas por semente em `outputs/metrics/`. Para refazer a agregação sem treinar,
+copie `outputs/freeze/cinco_execucoes_2026-12/` para
+`outputs/metrics/cinco_execucoes/` e rode o script 34: as tabelas de `agregado/`
+saem iguais às congeladas, e `conferencias.csv` fica sem a linha da conferência
+dos arquivos congelados. As cadeias não começam com código alterado fora do
+commit (a opção `-AllowDirty` libera).
+
 ## 10. Como reproduzir os experimentos
 
 ```powershell
@@ -463,8 +535,18 @@ arquivo de cada tabela, figura e número.
   `requirements.freeze.txt`), `extrativa_eval_flags.csv` (script 22) e
   `checksums_fakebr_size_normalized.csv` (SHA-256 de cada texto da versão
   truncada do Fake.Br Corpus, gravado em 28/11/2026).
-- `banca_2026-09/`: tabelas e respostas por notícia dos experimentos da
-  versão de defesa (`preds_*.csv`) e as figuras da dissertação em `figuras/`.
+- `banca_2026-09/`: tabelas e respostas por notícia dos experimentos de
+  setembro de 2026 (`preds_*.csv`) e as figuras da dissertação em `figuras/`.
+- `cinco_execucoes_2026-12/`: as cinco execuções de dezembro de 2026. Em
+  `seed_<S>/`, as tabelas, as respostas por notícia (`predictions/`) e um
+  manifesto por script, para cada semente; em `agregado/`, as médias, os
+  desvios-padrão, os intervalos de confiança, os testes e as conferências; em
+  `validacao_cruzada/`, os três classificadores principais nas mesmas divisões.
+- `cinco_execucoes_2026-12_complementos/`, `cinco_execucoes_2026-12_grupo3/`,
+  `cinco_execucoes_2026-12_grupo3_referencia/` e
+  `cinco_execucoes_2026-12_ano_fonte/`: conferências e experimentos feitos a
+  partir das cinco execuções (scripts 36 a 41). Cada uma das cinco pastas traz
+  `SHA256.csv`, com a soma de cada arquivo, e `manifesto_congelamento.json`.
 - `metrics/`: cópia das tabelas do `run_all.py` e dos demais arquivos de
   origem usados na dissertação, com a conferência das somas SHA-256 em
   `metrics/_conferencia.csv`.
@@ -543,7 +625,9 @@ novo):
 
 - Determinismo: `SEED=42`; multi-seed `SEEDS_MULTI=[42, 7, 2024]` (intervalos de
   confiança dos modelos neurais e baselines). O fine-tuning dos Transformers usa
-  por padrão as sementes `[42, 7]` (`--trans-seeds`).
+  por padrão as sementes `[42, 7]` (`--trans-seeds`). As cinco execuções da
+  dissertação usam as sementes de treinamento 42, 7, 2024, 123 e 999
+  (`--train-seed`), sempre com a partição da semente 42.
 - Splits: estratificado 70/10/20 (`test_size=0.20`, `val_size=0.10`), feito
   sobre a coluna pré-processada `text_proc` com estratificação por rótulo. Esse
   é o split usado no protocolo principal. Os splits temporal, por fonte
@@ -586,6 +670,9 @@ As 17 configurações de modelo:
 - [x] Protocolo de avaliação explícito (bootstrap, McNemar com correção de Holm,
   calibração, validação cruzada).
 - [x] Multi-seed com média e desvio para os modelos sensíveis a inicialização.
+- [x] Cinco execuções por semente de treinamento, com um manifesto por script
+  (argumentos, ambiente, soma SHA-256 dos textos, épocas rodadas) e as
+  respostas de cada classificador para cada notícia.
 - [x] Limites de versão das dependências em `pyproject.toml` e
   `requirements.txt`; versões exatas do ambiente usado em
   `outputs/freeze/requirements.freeze.txt`.
@@ -640,8 +727,10 @@ As 17 configurações de modelo:
   baixá-los na primeira chamada.
 - **Código de saída -1073740791 no Windows.** Com a saída redirecionada,
   scripts que usam CUDA podem terminar com esse código depois de gravar todas
-  as saídas. Os scripts 17, 20, 21, 23, 24, 25, 27, 29 e 30 terminam por
-  `os._exit`, que preserva o código real.
+  as saídas. Os scripts 17, 20, 21, 23, 24, 25, 27, 29, 30, 33 e 35 a 41
+  terminam por `os._exit`, que preserva o código real. O aborto ainda pode
+  ocorrer: as cadeias leem o manifesto e marcam a etapa como
+  `ok_aborto_ao_fechar` quando ele está "ok" e o código de saída não é zero.
 - **Caracteres quebrados no terminal Windows.** O pacote reconfigura a saída
   para UTF-8 ao importar. Para reforçar, defina
   `$env:PYTHONIOENCODING = "utf-8"` antes de rodar.
@@ -670,12 +759,16 @@ As 17 configurações de modelo:
 pytest tests/ -v
 ```
 
-São 59 testes que rodam offline, sem GPU, em cerca de 12 segundos. Cobrem:
+São 152 testes que rodam offline, sem GPU, em cerca de 15 segundos. Cobrem:
 importabilidade dos subpacotes, carregamento de `config.py`, instanciação do
 `ExperimentContext`, funções da API de `data/` com DataFrames sintéticos,
 métricas básicas (`standard_report`), as sondas de atalho, os mascaramentos das
 pistas temporais e dos nomes, a janela temporal, a auditoria de sobreposição
-entre versões (dados sintéticos) e a persistência do `PersistentDict`. Três
+entre versões (dados sintéticos), a persistência do `PersistentDict`, a
+estatística e a agregação das execuções por semente, as divisões da validação
+cruzada, as conferências do script 36, a remoção conjunta e o comprimento
+igualado, as sondas no Fake.Br Corpus, a explicabilidade com cem notícias e o
+desempenho por ano e por fonte. Três
 testes precisam dos dados `stopwords` do NLTK (ver a seção 7). Os
 dois testes que abrem subprocessos exigem o pacote instalado (`pip install -e .`)
 ou `PYTHONPATH` apontando para `src/`.
@@ -707,7 +800,9 @@ Applications, 2020). Alguns arquivos congelados trazem títulos e trechos curtos
 de notícias dos dois corpora: `outputs/freeze/extrativa_eval_flags.csv`
 (títulos de notícias verdadeiras do FakeRecogna 2.0, usados como chave de
 correspondência), `outputs/freeze/banca_2026-09/x12_*.csv` e
-`apendice_c_amostras.csv` (trechos de até 420 caracteres) e a Figura 8. Esses
+`apendice_c_amostras.csv` (trechos de até 420 caracteres) e a Figura 8. Os
+arquivos `24_xai_triangulation_top_tokens.csv` trazem as vinte palavras
+apontadas por cada método em cada notícia explicada. Esses
 textos pertencem aos veículos e às agências que os publicaram e seguem as
 condições dos corpora de origem; a licença MIT deste repositório cobre o
 código.

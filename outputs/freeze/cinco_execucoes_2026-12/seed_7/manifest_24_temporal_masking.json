@@ -1,0 +1,95 @@
+{
+  "script": "24_temporal_masking",
+  "parte": null,
+  "estado": "ok",
+  "semente_treinamento": 7,
+  "semente_particao": 42,
+  "pasta_execucao": "cinco_execucoes/seed_7",
+  "argumentos": {
+    "epochs": 15,
+    "bert_epochs": 10,
+    "bert_batch": 16,
+    "skip_ensemble": false,
+    "skip_bert": false,
+    "token": "datamask",
+    "train_seed": 7,
+    "run_root": "cinco_execucoes"
+  },
+  "inicio": "2026-12-15T05:25:19",
+  "git_commit": "bb0b01ebed08347e9bddacee2f670e0c8356c058",
+  "codigo_alterado_sem_commit": [],
+  "codigo_sha256": "d3f16ac5d87cd0bb90c8904aa0487d477383499679695c29fb74ffa881de66d0",
+  "codigo_n_arquivos": 112,
+  "ambiente": {
+    "python": "3.11.9",
+    "plataforma": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.8.0",
+    "torch": "2.11.0+cu128",
+    "cuda_disponivel": true,
+    "placa": "NVIDIA GeForce RTX 5080",
+    "cudnn": 91900,
+    "transformers": "5.9.0"
+  },
+  "conferencias": {
+    "particao": "identica",
+    "impressoes_digitais": "identicas",
+    "n_treino_validacao_teste": [
+      36645,
+      5236,
+      10471
+    ]
+  },
+  "textos_sha256": {
+    "orig_treino": {
+      "n": 36645,
+      "sha256": "63422006c1f3b558804eb4a09ac4e1296ceb683814e72e010d8e5b040a5d5770"
+    },
+    "orig_validacao": {
+      "n": 5236,
+      "sha256": "a40f94f43a6e933e8631518307363cead1f9d8250d5aea1bd826c58c61db47a7"
+    },
+    "orig_teste": {
+      "n": 10471,
+      "sha256": "2259362fd12667f0a199d74cbae24759a8ea69cd3a33e6a2c1e580bcb10a09e2"
+    },
+    "mask_treino": {
+      "n": 36645,
+      "sha256": "3a45bd2b094d54efa22a5792ce4b96be2a27b92a8122de684933734791b82673"
+    },
+    "mask_validacao": {
+      "n": 5236,
+      "sha256": "30bc3281ce77ce0e63732ac8f76cd87fb54d89571cea45e4e21c4bc8f0f009e1"
+    },
+    "mask_teste": {
+      "n": 10471,
+      "sha256": "e6077c8151b8953e2f9dc5f7ec3e5e0dd5bf4d6fc12956c0dc6b4c0a097a4cf5"
+    },
+    "rotulos_teste": {
+      "n": 10471,
+      "sha256": "038ca168c26f94783154677c983ad137379a65e7dd608a0c709e7b9da4c80360"
+    }
+  },
+  "geradores": {
+    "antes_ens2_original": "a61e2546be49e238",
+    "antes_ens2_retreino": "2b8b456ef130e206"
+  },
+  "valores": {
+    "epocas_rodadas": {
+      "ens2_original": {
+        "CNN": 13,
+        "LSTM": 9
+      },
+      "ens2_retrain": {
+        "CNN": 12,
+        "LSTM": 11
+      },
+      "bert_ft_original": 9,
+      "bert_ft_retrain": 10
+    }
+  },
+  "codigo_de_saida": 0,
+  "fim": "2026-12-15T06:03:46",
+  "duracao_min": 38.46
+}
